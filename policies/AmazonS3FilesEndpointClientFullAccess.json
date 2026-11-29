@@ -1,0 +1,41 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/AmazonS3FilesEndpointClientFullAccess",
+  "CreateDate": "2026-11-29T22:07:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/",
+  "PolicyId": "ANPAZKAPJZG4FXPEYW4Q3",
+  "PolicyName": "AmazonS3FilesEndpointClientFullAccess",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T22:07:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": [
+            "s3files-endpoint:ClientMount",
+            "s3files-endpoint:ClientRootAccess",
+            "s3files-endpoint:ClientWrite"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:s3files:*:*:file-system/*",
+          "Sid": "S3FilesEndpointClientPermissions"
+        },
+        {
+          "Action": [
+            "s3files:ClientMount",
+            "s3files:ClientRootAccess",
+            "s3files:ClientWrite",
+            "s3files:CreateMountSession"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:s3files:*:*:file-system/*",
+          "Sid": "S3FilesClientPermissions"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T22:07:08Z"
+}

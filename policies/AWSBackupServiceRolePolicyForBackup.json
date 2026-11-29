@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup",
   "CreateDate": "2019-01-10T21:01:28Z",
-  "DefaultVersionId": "v30",
+  "DefaultVersionId": "v31",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAIOOYZSLZZXWFJJ5N2",
   "PolicyName": "AWSBackupServiceRolePolicyForBackup",
   "PolicyVersion": {
-    "CreateDate": "2026-02-23T19:42:11Z",
+    "CreateDate": "2026-11-29T18:17:08Z",
     "Document": {
       "Statement": [
         {
@@ -225,6 +225,17 @@
             "arn:aws:ssm:*:*:document/AWSEC2-CreateVssSnapshot"
           ],
           "Sid": "SSMSendPermissions"
+        },
+        {
+          "Action": [
+            "backup-external:ListResourceTargets",
+            "backup-external:ListTags",
+            "backup-external:StartBackupJob",
+            "backup-external:StartCopyJob"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BackupExternalJobPermissions"
         },
         {
           "Action": [
@@ -648,7 +659,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v30"
+    "VersionId": "v31"
   },
-  "UpdateDate": "2026-02-23T19:42:11Z"
+  "UpdateDate": "2026-11-29T18:17:08Z"
 }

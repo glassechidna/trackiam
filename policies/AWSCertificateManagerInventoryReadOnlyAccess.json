@@ -1,0 +1,49 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerInventoryReadOnlyAccess",
+  "CreateDate": "2026-11-29T20:27:07Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/",
+  "PolicyId": "ANPAZKAPJZG4LBVWYHT7T",
+  "PolicyName": "AWSCertificateManagerInventoryReadOnlyAccess",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T20:27:07Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": [
+            "acm:GetInventoryConfiguration",
+            "acm:GetInventoryInsights",
+            "acm:ListInventoryFindings",
+            "acm:ListInventoryRelatedResources",
+            "acm:ListInventoryUsages",
+            "acm:SearchInventory"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "CertificateManagerInventoryReadOnly"
+        },
+        {
+          "Action": [
+            "organizations:DescribeAccount",
+            "organizations:DescribeOrganization",
+            "organizations:DescribeOrganizationalUnit",
+            "organizations:ListAWSServiceAccessForOrganization",
+            "organizations:ListAccounts",
+            "organizations:ListAccountsForParent",
+            "organizations:ListDelegatedAdministrators",
+            "organizations:ListOrganizationalUnitsForParent",
+            "organizations:ListRoots"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ReadOrganization"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T20:27:07Z"
+}

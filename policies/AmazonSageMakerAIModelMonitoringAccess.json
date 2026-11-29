@@ -1,0 +1,99 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAIModelMonitoringAccess",
+  "CreateDate": "2026-11-29T19:17:07Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/",
+  "PolicyId": "ANPAZKAPJZG4IOBARGMA5",
+  "PolicyName": "AmazonSageMakerAIModelMonitoringAccess",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T19:17:07Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "logs:DescribeLogGroups",
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "MonitoringLogDiscovery"
+        },
+        {
+          "Action": [
+            "cloudwatch:GetRecords",
+            "cloudwatch:GetTelemetryQueryResults",
+            "cloudwatch:ListTelemetryQuerySessions",
+            "cloudwatch:StartTelemetryQuery",
+            "cloudwatch:StartTelemetryQuerySession",
+            "cloudwatch:StopTelemetryQuerySession"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "MonitoringTelemetryQueries"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
+              "kms:EncryptionContext:aws:logs:arn": "arn:aws:logs:*:${aws:PrincipalAccount}:log-group:*",
+              "kms:ViaService": "logs.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "MonitoringCustomerKeyUse"
+        },
+        {
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents",
+            "logs:StartQuery"
+          ],
+          "Condition": {
+            "Null": {
+              "aws:ResourceTag/SageMakerModelMonitoring": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:logs:*:*:log-group:*",
+          "Sid": "MonitoringSourceLogs"
+        },
+        {
+          "Action": [
+            "logs:GetQueryResults",
+            "sagemaker:ListAssociations"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ModelMonitorListOperations"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T19:17:07Z"
+}

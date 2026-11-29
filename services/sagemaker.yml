@@ -353,6 +353,7 @@ Actions:
 
   # actions with no corresponding API
   - Name: sagemaker:AccessModelPackage
+  - Name: sagemaker:AddCandidate
   - Name: sagemaker:AddInferenceGateway
   - Name: sagemaker:AttachClusterNodeNetworkInterface
   - Name: sagemaker:AttachClusterNodeVolume
@@ -372,12 +373,15 @@ Actions:
   - Name: sagemaker:CreateClusterExtension
   - Name: sagemaker:CreateClusterSchedulerConfig
   - Name: sagemaker:CreateComputeQuota
+  - Name: sagemaker:CreateConversation
   - Name: sagemaker:CreateGlobalInferenceGateway
   - Name: sagemaker:CreateHubContentPresignedUrls
   - Name: sagemaker:CreateInferenceRouter
   - Name: sagemaker:CreateJob
+  - Name: sagemaker:CreateLeaderboard
   - Name: sagemaker:CreateLineageGroupPolicy
   - Name: sagemaker:CreateMlflowApp
+  - Name: sagemaker:CreateModelMonitorConfig
   - Name: sagemaker:CreatePartnerApp
   - Name: sagemaker:CreatePartnerAppPresignedUrl
   - Name: sagemaker:CreatePresignedMlflowAppUrl
@@ -388,15 +392,19 @@ Actions:
   - Name: sagemaker:DeleteAIBenchmarkJob
   - Name: sagemaker:DeleteAIRecommendationJob
   - Name: sagemaker:DeleteAIWorkloadConfig
+  - Name: sagemaker:DeleteCandidate
   - Name: sagemaker:DeleteClusterExtension
   - Name: sagemaker:DeleteClusterSchedulerConfig
   - Name: sagemaker:DeleteComputeQuota
+  - Name: sagemaker:DeleteConversation
   - Name: sagemaker:DeleteEndpointPolicy
   - Name: sagemaker:DeleteGlobalInferenceGateway
   - Name: sagemaker:DeleteInferenceRouter
   - Name: sagemaker:DeleteJob
+  - Name: sagemaker:DeleteLeaderboard
   - Name: sagemaker:DeleteLineageGroupPolicy
   - Name: sagemaker:DeleteMlflowApp
+  - Name: sagemaker:DeleteModelMonitorConfig
   - Name: sagemaker:DeletePartnerApp
   - Name: sagemaker:DeleteProcessingJob
   - Name: sagemaker:DeleteResourcePolicy
@@ -428,11 +436,18 @@ Actions:
   - Name: sagemaker:ExecuteSamplingOperation
   - Name: sagemaker:ExecuteTrainingOperation
   - Name: sagemaker:ExtendTrainingPlan
+  - Name: sagemaker:GetAgentSession
+  - Name: sagemaker:GetCandidate
   - Name: sagemaker:GetCapacityReservationUsage
+  - Name: sagemaker:GetConversation
   - Name: sagemaker:GetEndpointPolicy
+  - Name: sagemaker:GetLeaderboard
+  - Name: sagemaker:GetModelMonitorConfig
+  - Name: sagemaker:GetModelMonitorExecution
   - Name: sagemaker:GetResourcePolicy
   - Name: sagemaker:GetSamplingOperationResult
   - Name: sagemaker:GetTrainingOperationResult
+  - Name: sagemaker:InvokeAgent
   - Name: sagemaker:InvokeGlobalInferenceGateway
   - Name: sagemaker:InvokeGlobalInferenceGatewayWithResponseStream
   - Name: sagemaker:InvokeInferenceRouter
@@ -440,18 +455,23 @@ Actions:
   - Name: sagemaker:ListAIBenchmarkJobs
   - Name: sagemaker:ListAIRecommendationJobs
   - Name: sagemaker:ListAIWorkloadConfigs
+  - Name: sagemaker:ListCandidates
   - Name: sagemaker:ListCapacityReservations
   - Name: sagemaker:ListClusterEvents
   - Name: sagemaker:ListClusterExtensionVersions
   - Name: sagemaker:ListClusterExtensions
   - Name: sagemaker:ListClusterSchedulerConfigs
   - Name: sagemaker:ListComputeQuotas
+  - Name: sagemaker:ListConversations
   - Name: sagemaker:ListGlobalInferenceGateways
   - Name: sagemaker:ListInferenceGateways
   - Name: sagemaker:ListInferenceRouters
   - Name: sagemaker:ListJobSchemaVersions
   - Name: sagemaker:ListJobs
+  - Name: sagemaker:ListLeaderboards
   - Name: sagemaker:ListMlflowApps
+  - Name: sagemaker:ListModelMonitorConfigs
+  - Name: sagemaker:ListModelMonitorExecutions
   - Name: sagemaker:ListPartnerApps
   - Name: sagemaker:ListPipelineVersions
   - Name: sagemaker:ListRecords
@@ -461,6 +481,8 @@ Actions:
   - Name: sagemaker:ListTrainingPlans
   - Name: sagemaker:ListTrainingSessions
   - Name: sagemaker:ListUltraServersByReservedCapacity
+  - Name: sagemaker:MoveClusterNodesFrom
+  - Name: sagemaker:MoveClusterNodesTo
   - Name: sagemaker:PutEndpointPolicy
   - Name: sagemaker:PutLineageGroupPolicy
   - Name: sagemaker:PutResourcePolicy
@@ -471,6 +493,8 @@ Actions:
   - Name: sagemaker:SampleWithResponseStream
   - Name: sagemaker:SearchTrainingPlanOfferings
   - Name: sagemaker:SendSharedModelEvent
+  - Name: sagemaker:SendTurnAction
+  - Name: sagemaker:StartAgentSession
   - Name: sagemaker:StartClusterHealthCheck
   - Name: sagemaker:StartSession
   - Name: sagemaker:StopAIBenchmarkJob
@@ -478,15 +502,18 @@ Actions:
   - Name: sagemaker:StopJob
   - Name: sagemaker:StopTrainingSession
   - Name: sagemaker:TrainHubModel
+  - Name: sagemaker:UpdateAgentSession
   - Name: sagemaker:UpdateClusterExtension
   - Name: sagemaker:UpdateClusterInference
   - Name: sagemaker:UpdateClusterSchedulerConfig
   - Name: sagemaker:UpdateComputeQuota
+  - Name: sagemaker:UpdateConversation
   - Name: sagemaker:UpdateGlobalInferenceGateway
   - Name: sagemaker:UpdateHubContent
   - Name: sagemaker:UpdateHubContentReference
   - Name: sagemaker:UpdateInferenceRouter
   - Name: sagemaker:UpdateMlflowApp
+  - Name: sagemaker:UpdateModelMonitorConfig
   - Name: sagemaker:UpdatePartnerApp
   - Name: sagemaker:UpdatePipelineVersion
   - Name: sagemaker:UpdateReward

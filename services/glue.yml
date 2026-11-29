@@ -216,20 +216,29 @@ Actions:
 
   # actions with no corresponding API
   - Name: glue:AccessDataQualityRuntimeConfiguration
+  - Name: glue:AssociateGlossaryTerms
   - Name: glue:AuthorizeInboundIntegration
+  - Name: glue:BatchGetIterableForms
   - Name: glue:BatchGetStageFiles
   - Name: glue:CreateCatalog
   - Name: glue:CreateColumnStatisticsTaskSettings
   - Name: glue:CreateDataQualityEvaluationConfig
+  - Name: glue:CreateGlossary
+  - Name: glue:CreateGlossaryTerm
   - Name: glue:CreateGlueIdentityCenterConfiguration
   - Name: glue:CreateInboundIntegration
   - Name: glue:CreateIntegration
   - Name: glue:CreateIntegrationResourceProperty
   - Name: glue:CreateIntegrationTableProperties
+  - Name: glue:DeleteAsset
+  - Name: glue:DeleteAttachment
   - Name: glue:DeleteCatalog
   - Name: glue:DeleteColumnStatisticsTaskSettings
   - Name: glue:DeleteConnectionType
   - Name: glue:DeleteDataQualityEvaluationConfig
+  - Name: glue:DeleteFormType
+  - Name: glue:DeleteGlossary
+  - Name: glue:DeleteGlossaryTerm
   - Name: glue:DeleteGlueIdentityCenterConfiguration
   - Name: glue:DeleteIntegration
   - Name: glue:DeleteIntegrationResourceProperty
@@ -239,12 +248,16 @@ Actions:
   - Name: glue:DescribeEntity
   - Name: glue:DescribeInboundIntegrations
   - Name: glue:DescribeIntegrations
+  - Name: glue:DisassociateGlossaryTerms
   - Name: glue:FederateAuthorization
+  - Name: glue:GetAsset
+  - Name: glue:GetAssetType
   - Name: glue:GetCatalog
   - Name: glue:GetCatalogs
   - Name: glue:GetColumnStatisticsTaskSettings
   - Name: glue:GetCompletion
   - Name: glue:GetDashboardUrl
+  - Name: glue:GetDataCatalogExportConfiguration
   - Name: glue:GetDataPreviewStatement
   - Name: glue:GetDataQualityEvaluationConfig
   - Name: glue:GetDataQualityModel
@@ -253,12 +266,17 @@ Actions:
   - Name: glue:GetEnvironment
   - Name: glue:GetExecutors
   - Name: glue:GetExecutorsThreads
+  - Name: glue:GetFormType
   - Name: glue:GetGeneratedCode
+  - Name: glue:GetGlossary
+  - Name: glue:GetGlossaryTerm
   - Name: glue:GetGlueIdentityCenterConfiguration
   - Name: glue:GetIntegrationResourceProperty
   - Name: glue:GetIntegrationTableProperties
   - Name: glue:GetJobUpgradeAnalysis
+  - Name: glue:GetLineageNode
   - Name: glue:GetLogParsingStatus
+  - Name: glue:GetMaterializedViewRefreshTaskRun
   - Name: glue:GetNotebookInstanceStatus
   - Name: glue:GetQueries
   - Name: glue:GetQuery
@@ -274,42 +292,61 @@ Actions:
   - Name: glue:GetStorageUnit
   - Name: glue:GetSystemLogsForJobRun
   - Name: glue:GetSystemLogsForSession
+  - Name: glue:GetSystemTable
   - Name: glue:GlueNotebookAuthorize
   - Name: glue:GlueNotebookRefreshCredentials
+  - Name: glue:ListAssetTypes
   - Name: glue:ListConnectionTypes
   - Name: glue:ListDataQualityEvaluationConfigs
   - Name: glue:ListEntities
+  - Name: glue:ListFormTypes
+  - Name: glue:ListGlossaries
+  - Name: glue:ListGlossaryTerms
   - Name: glue:ListIntegrationResourceProperties
   - Name: glue:ListIntegrationTableProperties
+  - Name: glue:ListIterableForms
   - Name: glue:ListJobUpgradeAnalyses
+  - Name: glue:ListMaterializedViewRefreshTaskRuns
   - Name: glue:ManagedConnector
   - Name: glue:ModifyIntegration
   - Name: glue:NotifyEvent
   - Name: glue:PassConnection
+  - Name: glue:PostLineageEvent
   - Name: glue:PublishDataQuality
+  - Name: glue:PutAsset
+  - Name: glue:PutAttachment
+  - Name: glue:PutDataCatalogExportConfiguration
   - Name: glue:PutDataQualityProfileAnnotation
   - Name: glue:PutDataQualityStatisticAnnotation
+  - Name: glue:PutFormType
   - Name: glue:RefreshOAuth2Tokens
   - Name: glue:RegisterConnectionType
   - Name: glue:RenameTable
   - Name: glue:RequestLogParsing
   - Name: glue:RunDataPreviewStatement
+  - Name: glue:SearchAssets
   - Name: glue:SendFeedback
   - Name: glue:SendRecipeAction
   - Name: glue:StartColumnStatisticsTaskRunSchedule
   - Name: glue:StartCompletion
   - Name: glue:StartJobUpgradeAnalysis
+  - Name: glue:StartMaterializedViewRefreshTaskRun
   - Name: glue:StartNotebook
   - Name: glue:StopColumnStatisticsTaskRunSchedule
   - Name: glue:StopJobUpgradeAnalysis
+  - Name: glue:StopMaterializedViewRefreshTaskRun
   - Name: glue:TerminateNotebook
   - Name: glue:TestConnection
+  - Name: glue:UpdateAsset
   - Name: glue:UpdateCatalog
   - Name: glue:UpdateColumnStatisticsTaskSettings
   - Name: glue:UpdateDataQualityEvaluationConfig
+  - Name: glue:UpdateGlossary
+  - Name: glue:UpdateGlossaryTerm
   - Name: glue:UpdateGlueIdentityCenterConfiguration
   - Name: glue:UpdateIntegrationResourceProperty
   - Name: glue:UpdateIntegrationTableProperties
+  - Name: glue:UpdateSystemTable
   - Name: glue:UpgradeJob
   - Name: glue:UseGlueStudio
   - Name: glue:UseMLTransforms

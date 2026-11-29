@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSGlueConsoleFullAccess",
   "CreateDate": "2017-08-14T13:37:39Z",
-  "DefaultVersionId": "v15",
+  "DefaultVersionId": "v16",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJNZGDEOD7MISOVSVI",
   "PolicyName": "AWSGlueConsoleFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-09-10T20:27:08Z",
+    "CreateDate": "2026-11-29T22:47:08Z",
     "Document": {
       "Statement": [
         {
@@ -91,6 +91,19 @@
         },
         {
           "Action": [
+            "iam:CreateServiceLinkedRole"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "iam:AWSServiceName": "resource-explorer-2.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/resource-explorer-2.amazonaws.com/AWSServiceRoleForResourceExplorer",
+          "Sid": "ResourceExplorerServiceLinkedRole"
+        },
+        {
+          "Action": [
             "cloudformation:CreateStack",
             "cloudformation:DeleteStack"
           ],
@@ -153,6 +166,14 @@
         },
         {
           "Action": [
+            "aws-catalog:GetCatalogDiscovery"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "CatalogDiscoveryStatusForConsole"
+        },
+        {
+          "Action": [
             "cloudformation:DescribeStacks",
             "cloudformation:GetTemplateSummary",
             "cloudformation:ListStacks",
@@ -196,12 +217,28 @@
             "*"
           ],
           "Sid": "BaseAppPermissions"
+        },
+        {
+          "Action": [
+            "resource-explorer-2:CreateIndex"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:resource-explorer-2:*:*:index/*",
+          "Sid": "ResourceExplorerIndexForCatalogDiscovery"
+        },
+        {
+          "Action": [
+            "resource-explorer-2:CreateStreamingAccessForService"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ResourceExplorerStreamingAccessForCatalogDiscovery"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v15"
+    "VersionId": "v16"
   },
-  "UpdateDate": "2026-09-10T20:27:08Z"
+  "UpdateDate": "2026-11-29T22:47:08Z"
 }

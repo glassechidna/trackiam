@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSBackupOperatorAccess",
   "CreateDate": "2019-11-18T22:23:17Z",
-  "DefaultVersionId": "v29",
+  "DefaultVersionId": "v30",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4KHXVYMY4O",
   "PolicyName": "AWSBackupOperatorAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-05T18:57:08Z",
+    "CreateDate": "2026-11-29T18:17:07Z",
     "Document": {
       "Statement": [
         {
@@ -48,6 +48,12 @@
           "Effect": "Allow",
           "Resource": "arn:aws:s3:::*/*",
           "Sid": "S3GetObjectPermissions"
+        },
+        {
+          "Action": "backup-external:StartResourceProviderSync",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AwsBackupExternalResourceSync"
         },
         {
           "Action": "cloudwatch:GetMetricData",
@@ -99,6 +105,27 @@
             "arn:aws:ssm:*:*:document/AWSEC2-CreateVssSnapshot"
           ],
           "Sid": "SSMComandAccess"
+        },
+        {
+          "Action": [
+            "backup-external:GetActivationCredentials",
+            "backup-external:GetAgentDownload",
+            "backup-external:GetAgentUpgradeSettings",
+            "backup-external:GetAppliance",
+            "backup-external:GetApplianceSizingRecommendation",
+            "backup-external:GetNode",
+            "backup-external:GetResourceProvider",
+            "backup-external:GetResourceTarget",
+            "backup-external:ListAppliances",
+            "backup-external:ListDisks",
+            "backup-external:ListNodes",
+            "backup-external:ListResourceProviders",
+            "backup-external:ListResourceTargets",
+            "backup-external:ListTags"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AwsBackupExternalReadAccess"
         },
         {
           "Action": [
@@ -412,7 +439,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v29"
+    "VersionId": "v30"
   },
-  "UpdateDate": "2026-11-05T18:57:08Z"
+  "UpdateDate": "2026-11-29T18:17:07Z"
 }

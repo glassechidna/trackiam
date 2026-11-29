@@ -1,0 +1,548 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess",
+  "CreateDate": "2026-11-29T19:07:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/",
+  "PolicyId": "ANPAZKAPJZG4BSKSZNF34",
+  "PolicyName": "AmazonSageMakerAICoreAccess",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T19:07:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "athena:ListWorkGroups",
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AthenaListWorkGroups"
+        },
+        {
+          "Action": "ec2:CreateNetworkInterface",
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:TagKeys": [
+                "ManagedBySageMaker"
+              ]
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ec2:*:*:network-interface/*",
+          "Sid": "SandboxEniCreateTagged"
+        },
+        {
+          "Action": "ec2:CreateNetworkInterface",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:ec2:*:*:security-group/*",
+            "arn:aws:ec2:*:*:subnet/*"
+          ],
+          "Sid": "SandboxEniCreateNetwork"
+        },
+        {
+          "Action": "ec2:CreateNetworkInterfacePermission",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/ManagedBySageMaker": "",
+              "ec2:Permission": "INSTANCE-ATTACH"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ec2:*:*:network-interface/*",
+          "Sid": "SandboxEniAttachGrant"
+        },
+        {
+          "Action": "ec2:CreateTags",
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "ManagedBySageMaker"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestTag/ManagedBySageMaker": "",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "ec2:CreateAction": "CreateNetworkInterface"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ec2:*:*:network-interface/*",
+          "Sid": "SandboxEniTagOnCreate"
+        },
+        {
+          "Action": "ec2:DeleteNetworkInterface",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/ManagedBySageMaker": ""
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ec2:*:*:network-interface/*",
+          "Sid": "SandboxEniDelete"
+        },
+        {
+          "Action": "ec2:ModifyNetworkInterfaceAttribute",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/ManagedBySageMaker": ""
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ec2:*:*:network-interface/*",
+          "Sid": "SandboxEniModify"
+        },
+        {
+          "Action": "iam:GetRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:iam::*:role/*SageMaker*",
+            "arn:aws:iam::*:role/*Sagemaker*",
+            "arn:aws:iam::*:role/*sagemaker*"
+          ],
+          "Sid": "RoleInspection"
+        },
+        {
+          "Action": "iam:PassRole",
+          "Condition": {
+            "ArnLike": {
+              "iam:AssociatedResourceArn": "arn:aws:sagemaker:*:*:*"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "iam:PassedToService": [
+                "job.sagemaker.amazonaws.com",
+                "sagemaker.amazonaws.com"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:iam::*:role/service-role/*SageMaker*",
+            "arn:aws:iam::*:role/service-role/*Sagemaker*",
+            "arn:aws:iam::*:role/service-role/*sagemaker*"
+          ],
+          "Sid": "PassExecutionRoleToSageMaker"
+        },
+        {
+          "Action": "logs:StopQuery",
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "LogsInsightsQueryStop"
+        },
+        {
+          "Action": "s3:GetBucketLocation",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:s3:::*sagemaker*",
+          "Sid": "AthenaResultBucketLocation"
+        },
+        {
+          "Action": "sagemaker:AddTags",
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "sagemaker:domain-arn",
+                "sagemaker:project-id",
+                "sagemaker:space-arn",
+                "sagemaker:user-profile-arn"
+              ]
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "sagemaker:TaggingAction": "CreateApp"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*",
+          "Sid": "OwnAppTagOnCreate"
+        },
+        {
+          "Action": "sagemaker:AddTags",
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "sagemaker:project-id"
+              ]
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "sagemaker:TaggingAction": "CreateSpace"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:space/*",
+          "Sid": "SpaceProjectTagOnCreate"
+        },
+        {
+          "Action": "sagemaker:AddTags",
+          "Condition": {
+            "ForAllValues:StringLike": {
+              "aws:TagKeys": [
+                "studio:default-space:*"
+              ]
+            },
+            "ForAnyValue:StringLike": {
+              "aws:TagKeys": [
+                "studio:default-space:*"
+              ]
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:project/*",
+          "Sid": "ProjectDefaultSpaceTag"
+        },
+        {
+          "Action": "sagemaker:CreatePresignedDomainUrl",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+          "Sid": "OwnProfilePresignedUrl"
+        },
+        {
+          "Action": "sagemaker:ListConversations",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AgentConversationList"
+        },
+        {
+          "Action": "sagemaker:ListTags",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
+          "Sid": "StudioSpaceTagReads"
+        },
+        {
+          "Action": "servicequotas:GetServiceQuota",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:servicequotas:*:*:sagemaker/*",
+          "Sid": "SageMakerQuotaRead"
+        },
+        {
+          "Action": [
+            "athena:GetQueryExecution",
+            "athena:GetQueryResults",
+            "athena:GetWorkGroup",
+            "athena:StartQueryExecution"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:athena:*:*:workgroup/*",
+          "Sid": "AthenaWorkGroupQuery"
+        },
+        {
+          "Action": [
+            "bedrock:GetFoundationModel",
+            "bedrock:GetModelInvocationLoggingConfiguration",
+            "bedrock:ListFoundationModels",
+            "bedrock:ListInferenceProfiles"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BedrockModelDiscovery"
+        },
+        {
+          "Action": [
+            "bedrock:InvokeModel",
+            "bedrock:InvokeModelWithResponseStream"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:bedrock:*:*:inference-profile/*",
+            "arn:aws:bedrock:*:*:project/default"
+          ],
+          "Sid": "BedrockModelInvoke"
+        },
+        {
+          "Action": [
+            "cloudwatch:GetMetricData",
+            "cloudwatch:GetMetricStatistics",
+            "cloudwatch:ListMetrics"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "CloudWatchMetricReads"
+        },
+        {
+          "Action": [
+            "codecommit:CreateRepository",
+            "codecommit:GetRepository",
+            "codecommit:GitPull",
+            "codecommit:GitPush"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:codecommit:*:*:sagemaker-p-*",
+          "Sid": "GitRepoAccess"
+        },
+        {
+          "Action": [
+            "ec2:DescribeAvailabilityZones",
+            "ec2:DescribeDhcpOptions",
+            "ec2:DescribeNetworkInterfaces",
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVpcs"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "SandboxEniDescribe"
+        },
+        {
+          "Action": [
+            "ec2:DescribeCapacityReservations",
+            "ec2:DescribeInstanceTypes",
+            "pricing:GetProducts",
+            "servicequotas:GetAWSDefaultServiceQuota",
+            "servicequotas:GetRequestedServiceQuotaChange",
+            "servicequotas:ListAWSDefaultServiceQuotas"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "DeploymentLookups"
+        },
+        {
+          "Action": [
+            "glue:BatchGetIterableForms",
+            "glue:GetAsset",
+            "glue:GetFormType",
+            "glue:GetGlossary",
+            "glue:GetGlossaryTerm",
+            "glue:GetLineageNode",
+            "glue:ListFormTypes",
+            "glue:ListGlossaries",
+            "glue:ListGlossaryTerms",
+            "glue:ListIterableForms",
+            "glue:SearchAssets"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "DataCatalogAssetRead"
+        },
+        {
+          "Action": [
+            "glue:GetCatalog",
+            "glue:GetCatalogs",
+            "glue:GetDatabase",
+            "glue:GetDatabases",
+            "glue:GetPartition",
+            "glue:GetPartitions",
+            "glue:GetTable",
+            "glue:GetTables",
+            "glue:GetTags"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:glue:*:*:catalog",
+            "arn:aws:glue:*:*:catalog/*",
+            "arn:aws:glue:*:*:database/*",
+            "arn:aws:glue:*:*:table/*/*"
+          ],
+          "Sid": "DataCatalogRead"
+        },
+        {
+          "Action": [
+            "logs:FilterLogEvents",
+            "logs:GetQueryResults",
+            "logs:StartQuery"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:logs:*:*:log-group:/aws/sagemaker/*",
+          "Sid": "LogsInsightsQueries"
+        },
+        {
+          "Action": [
+            "sagemaker:CreateApp",
+            "sagemaker:CreateSpace",
+            "sagemaker:DeleteApp",
+            "sagemaker:UpdateSpace"
+          ],
+          "Condition": {
+            "ArnLike": {
+              "sagemaker:OwnerUserProfileArn": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "sagemaker:SpaceSharingType": "Private"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:sagemaker:*:*:app/${sagemaker:DomainId}/*/*/*",
+            "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*"
+          ],
+          "Sid": "OwnPrivateSpaceWrites"
+        },
+        {
+          "Action": [
+            "sagemaker:CreateConversation",
+            "sagemaker:DeleteConversation",
+            "sagemaker:GetConversation",
+            "sagemaker:InvokeAgent",
+            "sagemaker:SendTurnAction",
+            "sagemaker:UpdateConversation"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+          "Sid": "AgentConversations"
+        },
+        {
+          "Action": [
+            "sagemaker:DescribeApp",
+            "sagemaker:DescribeDomain",
+            "sagemaker:DescribeSpace",
+            "sagemaker:DescribeUserProfile"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:sagemaker:*:*:app/*",
+            "arn:aws:sagemaker:*:*:domain/*",
+            "arn:aws:sagemaker:*:*:space/*",
+            "arn:aws:sagemaker:*:*:user-profile/*"
+          ],
+          "Sid": "StudioSpaceReads"
+        },
+        {
+          "Action": [
+            "sagemaker:GetAgentSession",
+            "sagemaker:StartAgentSession",
+            "sagemaker:UpdateAgentSession"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+          "Sid": "AgentSession"
+        },
+        {
+          "Action": [
+            "sagemaker:ListApps",
+            "sagemaker:ListSpaces"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "StudioSpaceLists"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T19:07:08Z"
+}

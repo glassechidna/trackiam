@@ -6,6 +6,7 @@ Actions:
   - Name: s3tables:CreateTable
   - Name: s3tables:CreateTableBucket
   - Name: s3tables:DeleteNamespace
+  - Name: s3tables:DeleteStorageLensConfiguration
   - Name: s3tables:DeleteTable
   - Name: s3tables:DeleteTableBucket
   - Name: s3tables:DeleteTableBucketEncryption
@@ -15,7 +16,10 @@ Actions:
   - Name: s3tables:DeleteTablePolicy
   - Name: s3tables:DeleteTableReplication
   - Name: s3tables:DisassociateTableReplication
+  - Name: s3tables:GetChannel
   - Name: s3tables:GetNamespace
+  - Name: s3tables:GetStorageLensConfiguration
+  - Name: s3tables:GetStorageLensDashboard
   - Name: s3tables:GetTable
   - Name: s3tables:GetTableBucket
   - Name: s3tables:GetTableBucketEncryption
@@ -38,10 +42,12 @@ Actions:
   - Name: s3tables:GetTableReplicationStatus
   - Name: s3tables:GetTableStorageClass
   - Name: s3tables:ListNamespaces
+  - Name: s3tables:ListStorageLensConfigurations
   - Name: s3tables:ListTableBuckets
   - Name: s3tables:ListTableMigrations
   - Name: s3tables:ListTables
   - Name: s3tables:ListTagsForResource
+  - Name: s3tables:PutStorageLensConfiguration
   - Name: s3tables:PutTableBucketEncryption
   - Name: s3tables:PutTableBucketLogging
   - Name: s3tables:PutTableBucketMaintenanceConfiguration

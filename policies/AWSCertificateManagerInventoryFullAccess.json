@@ -1,0 +1,121 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerInventoryFullAccess",
+  "CreateDate": "2026-11-29T20:37:07Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/",
+  "PolicyId": "ANPAZKAPJZG4EEIGPFWLV",
+  "PolicyName": "AWSCertificateManagerInventoryFullAccess",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T20:37:07Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "iam:AWSServiceName": "inventory.acm.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/inventory.acm.amazonaws.com/AWSServiceRoleForCertificateManagerInventory",
+          "Sid": "CreateCertificateManagerInventoryServiceLinkedRole"
+        },
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "iam:AWSServiceName": "management.acm.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/management.acm.amazonaws.com/AWSServiceRoleForCertificateManagerOrganizationManagement",
+          "Sid": "CreateCertificateManagerOrganizationManagementServiceLinkedRole"
+        },
+        {
+          "Action": "organizations:EnableAWSServiceAccess",
+          "Condition": {
+            "StringEquals": {
+              "organizations:ServicePrincipal": "inventory.acm.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ManageCertificateManagerTrustedAccess"
+        },
+        {
+          "Action": [
+            "organizations:DeregisterDelegatedAdministrator",
+            "organizations:RegisterDelegatedAdministrator"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "organizations:ServicePrincipal": "inventory.acm.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:organizations::*:account/o-*/*",
+          "Sid": "ManageCertificateManagerDelegatedAdministrator"
+        },
+        {
+          "Action": [
+            "user-subscriptions:CreateClaim",
+            "user-subscriptions:DeleteClaim",
+            "user-subscriptions:ListApplicationClaims",
+            "user-subscriptions:UpdateClaim"
+          ],
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": "inventory.acm.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ManageCertificateManagerInventoryTier"
+        },
+        {
+          "Action": [
+            "acm:DeleteMemberCertificate",
+            "acm:DeleteMemberCertificateAuthority",
+            "acm:GetInventoryConfiguration",
+            "acm:GetInventoryInsights",
+            "acm:ListInventoryFindings",
+            "acm:ListInventoryRelatedResources",
+            "acm:ListInventoryUsages",
+            "acm:PutInventoryConfiguration",
+            "acm:RenewMemberCertificate",
+            "acm:RestoreMemberCertificateAuthority",
+            "acm:RevokeMemberCertificate",
+            "acm:RevokeMemberIssuedCertificate",
+            "acm:SearchInventory",
+            "acm:UpdateMemberCertificateAuthority",
+            "acm:UpdateMemberCertificateOptions"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "CertificateManagerInventoryFullAccess"
+        },
+        {
+          "Action": [
+            "organizations:DescribeAccount",
+            "organizations:DescribeOrganization",
+            "organizations:DescribeOrganizationalUnit",
+            "organizations:ListAWSServiceAccessForOrganization",
+            "organizations:ListAccounts",
+            "organizations:ListAccountsForParent",
+            "organizations:ListDelegatedAdministrators",
+            "organizations:ListOrganizationalUnitsForParent",
+            "organizations:ListRoots"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ReadOrganization"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T20:37:07Z"
+}

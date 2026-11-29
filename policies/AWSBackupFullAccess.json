@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSBackupFullAccess",
   "CreateDate": "2019-11-18T22:21:52Z",
-  "DefaultVersionId": "v31",
+  "DefaultVersionId": "v32",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4LL52EIPJX",
   "PolicyName": "AWSBackupFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-05T18:57:07Z",
+    "CreateDate": "2026-11-29T18:17:07Z",
     "Document": {
       "Statement": [
         {
@@ -164,6 +164,12 @@
             "arn:aws:redshift-serverless:*:*:snapshot/*"
           ],
           "Sid": "RedshiftServerlessDeletetPermissions"
+        },
+        {
+          "Action": "backup-external:*",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AwsBackupExternalAllAccessPermissions"
         },
         {
           "Action": "backup-storage:*",
@@ -530,7 +536,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v31"
+    "VersionId": "v32"
   },
-  "UpdateDate": "2026-11-05T18:57:07Z"
+  "UpdateDate": "2026-11-29T18:17:07Z"
 }

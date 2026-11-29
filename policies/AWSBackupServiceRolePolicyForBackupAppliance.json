@@ -1,0 +1,173 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackupAppliance",
+  "CreateDate": "2026-11-29T18:27:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/service-role/",
+  "PolicyId": "ANPAZKAPJZG4HNRVU22LN",
+  "PolicyName": "AWSBackupServiceRolePolicyForBackupAppliance",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T18:27:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "cloudwatch:PutMetricData",
+          "Condition": {
+            "StringEquals": {
+              "cloudwatch:namespace": "AWS/Backup/Appliance"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ApplianceCloudWatchMetricsAccess"
+        },
+        {
+          "Action": "kms:Decrypt",
+          "Condition": {
+            "StringLike": {
+              "kms:EncryptionContext:SecretARN": "arn:aws:secretsmanager:*:*:secret:*",
+              "kms:ViaService": "secretsmanager.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "ApplianceKMSViaSecretsManagerAccess"
+        },
+        {
+          "Action": "secretsmanager:GetSecretValue",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceTag/aws-backup-external-appliance": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:secretsmanager:*:*:secret:*",
+          "Sid": "ApplianceSecretsManagerReadAccess"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringLike": {
+              "kms:EncryptionContext:aws:local-vault:vault-id": [
+                "_DELETED_*_arn:aws:backup:*:*:backup-vault:*",
+                "arn:aws:backup:*:*:backup-vault:*"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "ApplianceKMSVaultKeyAccess"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringLike": {
+              "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::*",
+              "kms:ViaService": "s3.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "ApplianceKMSViaS3Access"
+        },
+        {
+          "Action": [
+            "s3:AbortMultipartUpload",
+            "s3:ListMultipartUploadParts",
+            "s3:PutObject"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:s3:::*/backup/*",
+            "arn:aws:s3:::*/restore/*"
+          ],
+          "Sid": "ApplianceS3SameAccountAccess"
+        },
+        {
+          "Action": [
+            "s3:AbortMultipartUpload",
+            "s3:ListMultipartUploadParts",
+            "s3:PutObject"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:s3:::*/backup/*",
+            "arn:aws:s3:::*/restore/*"
+          ],
+          "Sid": "ApplianceS3SameOrgAccess"
+        },
+        {
+          "Action": [
+            "sqs:ChangeMessageVisibility",
+            "sqs:DeleteMessage",
+            "sqs:GetQueueAttributes",
+            "sqs:GetQueueUrl",
+            "sqs:ReceiveMessage"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceTag/aws-backup-external-appliance": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sqs:*:*:backup-appliance-*-commands",
+          "Sid": "ApplianceSQSAccess"
+        },
+        {
+          "Action": "backup-external:AppliancePlatform",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ApplianceBackupControlPlaneAccess"
+        },
+        {
+          "Action": "kms:DescribeKey",
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "ApplianceKMSReadAccess"
+        },
+        {
+          "Action": [
+            "backup-storage:CommitBackupJob",
+            "backup-storage:DeleteChunk",
+            "backup-storage:DeleteObject",
+            "backup-storage:DescribeBackupJob",
+            "backup-storage:GetChunk",
+            "backup-storage:GetChunks",
+            "backup-storage:GetObjectMetadata",
+            "backup-storage:ListChunks",
+            "backup-storage:ListInProcessChunks",
+            "backup-storage:ListInProcessObjects",
+            "backup-storage:ListObjects",
+            "backup-storage:NotifyObjectComplete",
+            "backup-storage:PutChunks",
+            "backup-storage:PutObject",
+            "backup-storage:StartObject"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ApplianceBackupDataPlaneAccess"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T18:27:08Z"
+}

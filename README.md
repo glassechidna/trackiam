@@ -11,18 +11,18 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 475
-* Unique actions: 23791
-* Managed policies: 1631
+* Unique services: 480
+* Unique actions: 24027
+* Managed policies: 1643
 
 Most common managed policy name prefixes:
 
 | Policy ARN | Count |
 | ------ | ----- |
-| `arn:aws:iam::aws:policy/AWS*` | 435 |
-| `arn:aws:iam::aws:policy/Amazon*` | 389 |
-| `arn:aws:iam::aws:policy/aws-service-role/*` | 380 |
-| `arn:aws:iam::aws:policy/service-role/*` | 233 |
+| `arn:aws:iam::aws:policy/AWS*` | 437 |
+| `arn:aws:iam::aws:policy/Amazon*` | 397 |
+| `arn:aws:iam::aws:policy/aws-service-role/*` | 381 |
+| `arn:aws:iam::aws:policy/service-role/*` | 234 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 179 |
 
@@ -37,11 +37,11 @@ The following table summarises the AWS APIs.
 | Service | Action/API pairs | APIs without actions | Actions without APIs |
 | ------ | ----- | ----- | ----- |
 | [`ec2`](services/ec2.yml) | 625 | 0 | 209 |
-| [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 139 |
+| [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 166 |
 | [`iot`](services/iot.yml) | 262 | 3 | 31 |
 | [`chime`](services/chime.yml) | 259 | 0 | 57 |
 | [`connect`](services/connect.yml) | 256 | 0 | 138 |
-| [`glue`](services/glue.yml) | 214 | 4 | 98 |
+| [`glue`](services/glue.yml) | 214 | 4 | 135 |
 | [`ses`](services/ses.yml) | 193 | 0 | 41 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 16 |
@@ -53,7 +53,7 @@ The following table summarises the AWS APIs.
 | [`datazone`](services/datazone.yml) | 123 | 0 | 155 |
 | [`mobiletargeting`](services/mobiletargeting.yml) | 122 | 0 | 1 |
 | [`servicecatalog`](services/servicecatalog.yml) | 114 | 0 | 3 |
-| [`s3`](services/s3.yml) | 113 | 60 | 67 |
+| [`s3`](services/s3.yml) | 113 | 60 | 70 |
 | [`iotwireless`](services/iotwireless.yml) | 112 | 0 | 1 |
 | [`greengrass`](services/greengrass.yml) | 111 | 0 | 1 |
 | [`cloudfront`](services/cloudfront.yml) | 110 | 1 | 63 |
@@ -64,13 +64,13 @@ The following table summarises the AWS APIs.
 | [`dms`](services/dms.yml) | 92 | 14 | 33 |
 | [`medialive`](services/medialive.yml) | 92 | 0 | 33 |
 | [`config`](services/config.yml) | 92 | 0 | 11 |
-| [`backup`](services/backup.yml) | 91 | 0 | 31 |
+| [`backup`](services/backup.yml) | 91 | 0 | 32 |
 | [`storagegateway`](services/storagegateway.yml) | 90 | 0 | 7 |
-| [`workspaces`](services/workspaces.yml) | 88 | 0 | 18 |
+| [`workspaces`](services/workspaces.yml) | 88 | 0 | 56 |
 | [`es`](services/es.yml) | 87 | 0 | 51 |
 | [`sms-voice`](services/sms-voice.yml) | 87 | 0 | 28 |
 | [`proton`](services/proton.yml) | 87 | 0 | 24 |
-| [`networkmanager`](services/networkmanager.yml) | 85 | 0 | 24 |
+| [`networkmanager`](services/networkmanager.yml) | 85 | 0 | 49 |
 | [`comprehend`](services/comprehend.yml) | 85 | 0 | 0 |
 | [`iotsitewise`](services/iotsitewise.yml) | 84 | 0 | 67 |
 | [`workmail`](services/workmail.yml) | 84 | 0 | 42 |
@@ -190,7 +190,7 @@ The following table summarises the AWS APIs.
 | [`route53-recovery-readiness`](services/route53-recovery-readiness.yml) | 32 | 0 | 0 |
 | [`payment-cryptography`](services/payment-cryptography.yml) | 31 | 0 | 16 |
 | [`outposts`](services/outposts.yml) | 31 | 0 | 13 |
-| [`elasticfilesystem`](services/elasticfilesystem.yml) | 31 | 0 | 7 |
+| [`elasticfilesystem`](services/elasticfilesystem.yml) | 31 | 0 | 8 |
 | [`migrationhub-orchestrator`](services/migrationhub-orchestrator.yml) | 31 | 0 | 3 |
 | [`ssm-incidents`](services/ssm-incidents.yml) | 31 | 0 | 0 |
 | [`securitylake`](services/securitylake.yml) | 31 | 0 | 0 |
@@ -236,12 +236,12 @@ The following table summarises the AWS APIs.
 | [`refactor-spaces`](services/refactor-spaces.yml) | 24 | 0 | 0 |
 | [`apptest`](services/apptest.yml) | 24 | 0 | 0 |
 | [`controltower`](services/controltower.yml) | 23 | 0 | 42 |
+| [`ecr-public`](services/ecr-public.yml) | 23 | 0 | 20 |
 | [`qapps`](services/qapps.yml) | 23 | 0 | 16 |
 | [`secretsmanager`](services/secretsmanager.yml) | 23 | 0 | 4 |
 | [`mq`](services/mq.yml) | 23 | 0 | 4 |
 | [`cognito-identity`](services/cognito-identity.yml) | 23 | 0 | 3 |
 | [`emr-containers`](services/emr-containers.yml) | 23 | 0 | 2 |
-| [`ecr-public`](services/ecr-public.yml) | 23 | 0 | 0 |
 | [`codeguru-profiler`](services/codeguru-profiler.yml) | 23 | 0 | 0 |
 | [`acm-pca`](services/acm-pca.yml) | 23 | 0 | 0 |
 | [`connect-campaigns`](services/connect-campaigns.yml) | 22 | 0 | 18 |
@@ -281,7 +281,7 @@ The following table summarises the AWS APIs.
 | [`thinclient`](services/thinclient.yml) | 16 | 0 | 2 |
 | [`internetmonitor`](services/internetmonitor.yml) | 16 | 0 | 1 |
 | [`simspaceweaver`](services/simspaceweaver.yml) | 16 | 0 | 0 |
-| [`acm`](services/acm.yml) | 15 | 0 | 27 |
+| [`acm`](services/acm.yml) | 15 | 0 | 42 |
 | [`application-signals`](services/application-signals.yml) | 15 | 0 | 17 |
 | [`oam`](services/oam.yml) | 15 | 0 | 0 |
 | [`health`](services/health.yml) | 14 | 0 | 12 |
@@ -372,8 +372,8 @@ The following table summarises the AWS APIs.
 | [`aws-external-anthropic`](services/aws-external-anthropic.yml) | 0 | 0 | 83 |
 | [`sqlworkbench`](services/sqlworkbench.yml) | 0 | 0 | 79 |
 | [`transform-custom`](services/transform-custom.yml) | 0 | 0 | 74 |
+| [`s3tables`](services/s3tables.yml) | 0 | 0 | 68 |
 | [`iq`](services/iq.yml) | 0 | 0 | 63 |
-| [`s3tables`](services/s3tables.yml) | 0 | 0 | 62 |
 | [`sagemaker-mlflow`](services/sagemaker-mlflow.yml) | 0 | 0 | 61 |
 | [`observabilityadmin`](services/observabilityadmin.yml) | 0 | 0 | 58 |
 | [`sso-directory`](services/sso-directory.yml) | 0 | 0 | 57 |
@@ -393,6 +393,7 @@ The following table summarises the AWS APIs.
 | [`bedrock-mantle`](services/bedrock-mantle.yml) | 0 | 0 | 38 |
 | [`bcm-pricing-calculator`](services/bcm-pricing-calculator.yml) | 0 | 0 | 37 |
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
+| [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
 | [`continuum`](services/continuum.yml) | 0 | 0 | 33 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
 | [`payments`](services/payments.yml) | 0 | 0 | 32 |
@@ -410,11 +411,11 @@ The following table summarises the AWS APIs.
 | [`invoicing`](services/invoicing.yml) | 0 | 0 | 26 |
 | [`user-subscriptions`](services/user-subscriptions.yml) | 0 | 0 | 25 |
 | [`security-ir`](services/security-ir.yml) | 0 | 0 | 25 |
+| [`s3files`](services/s3files.yml) | 0 | 0 | 25 |
 | [`mpa`](services/mpa.yml) | 0 | 0 | 25 |
 | [`arc-region-switch`](services/arc-region-switch.yml) | 0 | 0 | 25 |
 | [`agentaccess-mcp`](services/agentaccess-mcp.yml) | 0 | 0 | 25 |
 | [`vendor-insights`](services/vendor-insights.yml) | 0 | 0 | 24 |
-| [`s3files`](services/s3files.yml) | 0 | 0 | 24 |
 | [`evs`](services/evs.yml) | 0 | 0 | 24 |
 | [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 24 |
 | [`s3vectors`](services/s3vectors.yml) | 0 | 0 | 22 |
@@ -424,6 +425,7 @@ The following table summarises the AWS APIs.
 | [`osm`](services/osm.yml) | 0 | 0 | 20 |
 | [`freertos`](services/freertos.yml) | 0 | 0 | 20 |
 | [`kafka-cluster`](services/kafka-cluster.yml) | 0 | 0 | 19 |
+| [`credentialbroker`](services/credentialbroker.yml) | 0 | 0 | 19 |
 | [`codewhisperer`](services/codewhisperer.yml) | 0 | 0 | 19 |
 | [`monitron`](services/monitron.yml) | 0 | 0 | 18 |
 | [`elemental-support-cases`](services/elemental-support-cases.yml) | 0 | 0 | 17 |
@@ -478,9 +480,11 @@ The following table summarises the AWS APIs.
 | [`iotjobsdata`](services/iotjobsdata.yml) | 0 | 0 | 4 |
 | [`codedeploy-commands-secure`](services/codedeploy-commands-secure.yml) | 0 | 0 | 4 |
 | [`a2c`](services/a2c.yml) | 0 | 0 | 4 |
+| [`s3files-endpoint`](services/s3files-endpoint.yml) | 0 | 0 | 3 |
 | [`resource-explorer`](services/resource-explorer.yml) | 0 | 0 | 3 |
 | [`mapcredits`](services/mapcredits.yml) | 0 | 0 | 3 |
 | [`identitystore-auth`](services/identitystore-auth.yml) | 0 | 0 | 3 |
+| [`elasticfilesystem-endpoint`](services/elasticfilesystem-endpoint.yml) | 0 | 0 | 3 |
 | [`eks-mcp`](services/eks-mcp.yml) | 0 | 0 | 3 |
 | [`bedrock-websearch`](services/bedrock-websearch.yml) | 0 | 0 | 3 |
 | [`awsconnector`](services/awsconnector.yml) | 0 | 0 | 3 |
@@ -492,6 +496,7 @@ The following table summarises the AWS APIs.
 | [`ecs-mcp`](services/ecs-mcp.yml) | 0 | 0 | 2 |
 | [`consolidatedbilling`](services/consolidatedbilling.yml) | 0 | 0 | 2 |
 | [`consoleapp`](services/consoleapp.yml) | 0 | 0 | 2 |
+| [`aws-catalog`](services/aws-catalog.yml) | 0 | 0 | 2 |
 | [`application-signals-mcp`](services/application-signals-mcp.yml) | 0 | 0 | 2 |
 | [`workload-telemetry`](services/workload-telemetry.yml) | 0 | 0 | 1 |
 | [`wam`](services/wam.yml) | 0 | 0 | 1 |
@@ -516,14 +521,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4059 |
-| `Get` | 3660 |
-| `Delete` | 2713 |
-| `Create` | 2570 |
-| `Update` | 2251 |
-| `Describe` | 1992 |
-| `Put` | 649 |
-| `Start` | 595 |
-| `Batch` | 346 |
-| `Tag` | 333 |
+| `List` | 4098 |
+| `Get` | 3707 |
+| `Delete` | 2740 |
+| `Create` | 2591 |
+| `Update` | 2268 |
+| `Describe` | 1997 |
+| `Put` | 660 |
+| `Start` | 606 |
+| `Batch` | 354 |
+| `Tag` | 335 |
 

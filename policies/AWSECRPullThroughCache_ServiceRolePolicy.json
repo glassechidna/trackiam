@@ -1,15 +1,29 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSECRPullThroughCache_ServiceRolePolicy",
   "CreateDate": "2021-11-26T21:51:09Z",
-  "DefaultVersionId": "v4",
+  "DefaultVersionId": "v5",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4G6RNU4BVN",
   "PolicyName": "AWSECRPullThroughCache_ServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-05-12T18:12:08Z",
+    "CreateDate": "2026-11-29T20:07:08Z",
     "Document": {
       "Statement": [
+        {
+          "Action": [
+            "ecr-public:GetAuthorizationToken",
+            "sts:GetServiceBearerToken"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ECRPublicPremiumAuth"
+        },
         {
           "Action": [
             "ecr:BatchCheckLayerAvailability",
@@ -44,12 +58,18 @@
           "Effect": "Allow",
           "Resource": "arn:aws:secretsmanager:*:*:secret:ecr-pullthroughcache/*",
           "Sid": "SecretsManager"
+        },
+        {
+          "Action": "ecr-public:GetPremiumImage",
+          "Effect": "Allow",
+          "Resource": "arn:aws:ecr-public:::entitled-repository/*",
+          "Sid": "ECRPublicPremiumPull"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v4"
+    "VersionId": "v5"
   },
-  "UpdateDate": "2026-05-12T18:12:08Z"
+  "UpdateDate": "2026-11-29T20:07:08Z"
 }

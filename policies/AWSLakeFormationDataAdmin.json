@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSLakeFormationDataAdmin",
   "CreateDate": "2019-08-08T17:33:44Z",
-  "DefaultVersionId": "v6",
+  "DefaultVersionId": "v7",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4OWCH3ENIA",
   "PolicyName": "AWSLakeFormationDataAdmin",
   "PolicyVersion": {
-    "CreateDate": "2026-02-12T18:02:56Z",
+    "CreateDate": "2026-11-29T19:27:07Z",
     "Document": {
       "Statement": [
         {
@@ -55,17 +55,42 @@
         },
         {
           "Action": [
+            "identitystore:DescribeGroup",
+            "identitystore:GetUserId",
+            "identitystore:ListGroupMembershipsForMember",
+            "identitystore:ListGroups",
+            "identitystore:ListUsers"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:identitystore::*:identitystore/*",
+            "arn:aws:identitystore:::group/*",
+            "arn:aws:identitystore:::membership/*",
+            "arn:aws:identitystore:::user/*"
+          ],
+          "Sid": "AWSLakeFormationIdentityStoreRead"
+        },
+        {
+          "Action": [
             "lakeformation:PutDataLakeSettings"
           ],
           "Effect": "Deny",
           "Resource": "*",
           "Sid": "AWSLakeFormationDataAdminDeny"
+        },
+        {
+          "Action": [
+            "sso:ListInstances"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AWSLakeFormationIdentityCenterDiscovery"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v6"
+    "VersionId": "v7"
   },
-  "UpdateDate": "2026-02-12T18:02:56Z"
+  "UpdateDate": "2026-11-29T19:27:07Z"
 }

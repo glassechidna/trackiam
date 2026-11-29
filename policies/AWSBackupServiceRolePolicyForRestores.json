@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores",
   "CreateDate": "2019-01-12T00:23:54Z",
-  "DefaultVersionId": "v36",
+  "DefaultVersionId": "v37",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAJZCCL6F2WPVOUXZKI",
   "PolicyName": "AWSBackupServiceRolePolicyForRestores",
   "PolicyVersion": {
-    "CreateDate": "2026-08-27T23:57:07Z",
+    "CreateDate": "2026-11-29T18:17:07Z",
     "Document": {
       "Statement": [
         {
@@ -36,6 +36,23 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "KMSCreateGrantPermissions"
+        },
+        {
+          "Action": [
+            "ec2:AttachVolume",
+            "ec2:DetachVolume"
+          ],
+          "Condition": {
+            "Null": {
+              "aws:ResourceTag/aws:backup:source-resource": "false"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:ec2:*:*:instance/*",
+            "arn:aws:ec2:*:*:volume/*"
+          ],
+          "Sid": "EC2AttachDetachVolumePermissions"
         },
         {
           "Action": [
@@ -102,6 +119,22 @@
           "Effect": "Allow",
           "Resource": "arn:aws:ec2:*::snapshot/*",
           "Sid": "EC2DeleteAndRestorePermissions"
+        },
+        {
+          "Action": [
+            "ec2:ModifyInstanceAttribute"
+          ],
+          "Condition": {
+            "Null": {
+              "aws:ResourceTag/aws:backup:source-resource": "false"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:ec2:*:*:instance/*",
+            "arn:aws:ec2:*:*:volume/*"
+          ],
+          "Sid": "EC2ModifyInstanceAttributePermissions"
         },
         {
           "Action": [
@@ -208,6 +241,12 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "KMSPermissions"
+        },
+        {
+          "Action": "backup-external:StartRestoreJob",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BackupExternalRestoreJobPermissions"
         },
         {
           "Action": "ds:DescribeDirectories",
@@ -611,7 +650,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v36"
+    "VersionId": "v37"
   },
-  "UpdateDate": "2026-08-27T23:57:07Z"
+  "UpdateDate": "2026-11-29T18:17:07Z"
 }

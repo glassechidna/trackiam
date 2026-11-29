@@ -1,0 +1,43 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/aws-service-role/SSEConnectServiceRolePolicy",
+  "CreateDate": "2026-11-29T19:57:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/aws-service-role/",
+  "PolicyId": "ANPAZKAPJZG4FL5PUOWDJ",
+  "PolicyName": "SSEConnectServiceRolePolicy",
+  "PolicyVersion": {
+    "CreateDate": "2026-11-29T19:57:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": [
+            "secretsmanager:DescribeSecret",
+            "secretsmanager:GetSecretValue"
+          ],
+          "Condition": {
+            "Null": {
+              "aws:ResourceTag/created_by": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:secretsmanager:*:*:secret:sse-connect-*-key-*",
+          "Sid": "ReadPartnerApiKeySecret"
+        },
+        {
+          "Action": "secretsmanager:ListSecrets",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ListSecretsForNameResolution"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-11-29T19:57:08Z"
+}
