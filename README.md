@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 475
-* Unique actions: 23785
+* Unique actions: 23791
 * Managed policies: 1631
 
 Most common managed policy name prefixes:
@@ -418,6 +418,7 @@ The following table summarises the AWS APIs.
 | [`evs`](services/evs.yml) | 0 | 0 | 24 |
 | [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 24 |
 | [`s3vectors`](services/s3vectors.yml) | 0 | 0 | 22 |
+| [`backup-storage`](services/backup-storage.yml) | 0 | 0 | 21 |
 | [`signin`](services/signin.yml) | 0 | 0 | 20 |
 | [`pcs`](services/pcs.yml) | 0 | 0 | 20 |
 | [`osm`](services/osm.yml) | 0 | 0 | 20 |
@@ -432,7 +433,6 @@ The following table summarises the AWS APIs.
 | [`groundtruthlabeling`](services/groundtruthlabeling.yml) | 0 | 0 | 16 |
 | [`airflow-serverless`](services/airflow-serverless.yml) | 0 | 0 | 16 |
 | [`bcm-dashboards`](services/bcm-dashboards.yml) | 0 | 0 | 15 |
-| [`backup-storage`](services/backup-storage.yml) | 0 | 0 | 15 |
 | [`workspaces-instances`](services/workspaces-instances.yml) | 0 | 0 | 14 |
 | [`ssm-quicksetup`](services/ssm-quicksetup.yml) | 0 | 0 | 14 |
 | [`purchase-orders`](services/purchase-orders.yml) | 0 | 0 | 14 |
@@ -516,13 +516,13 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4057 |
-| `Get` | 3659 |
-| `Delete` | 2711 |
+| `List` | 4059 |
+| `Get` | 3660 |
+| `Delete` | 2713 |
 | `Create` | 2570 |
 | `Update` | 2251 |
 | `Describe` | 1992 |
-| `Put` | 648 |
+| `Put` | 649 |
 | `Start` | 595 |
 | `Batch` | 346 |
 | `Tag` | 333 |
