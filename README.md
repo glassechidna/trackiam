@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 480
-* Unique actions: 24037
+* Unique actions: 24042
 * Managed policies: 1644
 
 Most common managed policy name prefixes:
@@ -128,7 +128,7 @@ The following table summarises the AWS APIs.
 | [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 15 |
 | [`wafv2`](services/wafv2.yml) | 54 | 0 | 15 |
 | [`kms`](services/kms.yml) | 52 | 1 | 6 |
-| [`profile`](services/profile.yml) | 52 | 0 | 65 |
+| [`profile`](services/profile.yml) | 52 | 0 | 70 |
 | [`kafka`](services/kafka.yml) | 52 | 0 | 21 |
 | [`vpc-lattice`](services/vpc-lattice.yml) | 51 | 1 | 24 |
 | [`mediaconnect`](services/mediaconnect.yml) | 51 | 0 | 44 |
@@ -521,14 +521,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4098 |
-| `Get` | 3709 |
-| `Delete` | 2740 |
+| `List` | 4099 |
+| `Get` | 3710 |
+| `Delete` | 2741 |
 | `Create` | 2593 |
 | `Update` | 2268 |
 | `Describe` | 1997 |
-| `Put` | 661 |
+| `Put` | 662 |
 | `Start` | 606 |
-| `Batch` | 354 |
+| `Batch` | 355 |
 | `Tag` | 335 |
 
