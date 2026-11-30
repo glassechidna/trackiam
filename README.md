@@ -12,8 +12,8 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 480
-* Unique actions: 24027
-* Managed policies: 1643
+* Unique actions: 24037
+* Managed policies: 1644
 
 Most common managed policy name prefixes:
 
@@ -24,7 +24,7 @@ Most common managed policy name prefixes:
 | `arn:aws:iam::aws:policy/aws-service-role/*` | 381 |
 | `arn:aws:iam::aws:policy/service-role/*` | 234 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
-| Other | 179 |
+| Other | 180 |
 
 The following table summarises the AWS APIs. 
 
@@ -118,7 +118,7 @@ The following table summarises the AWS APIs.
 | [`robomaker`](services/robomaker.yml) | 57 | 0 | 2 |
 | [`dynamodb`](services/dynamodb.yml) | 56 | 5 | 29 |
 | [`ecs`](services/ecs.yml) | 56 | 0 | 36 |
-| [`elasticmapreduce`](services/elasticmapreduce.yml) | 56 | 0 | 32 |
+| [`elasticmapreduce`](services/elasticmapreduce.yml) | 56 | 0 | 34 |
 | [`eks`](services/eks.yml) | 56 | 0 | 18 |
 | [`globalaccelerator`](services/globalaccelerator.yml) | 56 | 0 | 0 |
 | [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 78 |
@@ -360,7 +360,7 @@ The following table summarises the AWS APIs.
 | [`elastic-inference`](services/elastic-inference.yml) | 0 | 6 | 0 |
 | [`application-cost-profiler`](services/application-cost-profiler.yml) | 0 | 6 | 0 |
 | [`awsssoportal`](services/awsssoportal.yml) | 0 | 4 | 0 |
-| [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 269 |
+| [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 277 |
 | [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 210 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 106 |
@@ -522,12 +522,12 @@ Most common action prefixes:
 | Prefix | Count |
 | ------ | ----- |
 | `List` | 4098 |
-| `Get` | 3707 |
+| `Get` | 3709 |
 | `Delete` | 2740 |
-| `Create` | 2591 |
+| `Create` | 2593 |
 | `Update` | 2268 |
 | `Describe` | 1997 |
-| `Put` | 660 |
+| `Put` | 661 |
 | `Start` | 606 |
 | `Batch` | 354 |
 | `Tag` | 335 |

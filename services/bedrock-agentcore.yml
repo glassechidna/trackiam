@@ -4,10 +4,13 @@ Actions:
   - Name: bedrock-agentcore:AddDatasetExamples
   - Name: bedrock-agentcore:AllowVendedLogDeliveryForResource
   - Name: bedrock-agentcore:AuthorizeAction
+  - Name: bedrock-agentcore:AuthorizePaymentIntent
   - Name: bedrock-agentcore:BatchCreateMemoryRecords
   - Name: bedrock-agentcore:BatchDeleteMemoryRecords
   - Name: bedrock-agentcore:BatchPutGatewayRateLimits
   - Name: bedrock-agentcore:BatchUpdateMemoryRecords
+  - Name: bedrock-agentcore:CancelPaymentIntent
+  - Name: bedrock-agentcore:CapturePaymentIntent
   - Name: bedrock-agentcore:CompleteResourceTokenAuth
   - Name: bedrock-agentcore:ConnectBrowserAutomationStream
   - Name: bedrock-agentcore:ConnectBrowserLiveViewStream
@@ -17,6 +20,7 @@ Actions:
   - Name: bedrock-agentcore:CreateApiKeyCredentialProvider
   - Name: bedrock-agentcore:CreateBrowser
   - Name: bedrock-agentcore:CreateBrowserProfile
+  - Name: bedrock-agentcore:CreateBuyerApprovalUrl
   - Name: bedrock-agentcore:CreateCapacityProvider
   - Name: bedrock-agentcore:CreateCodeInterpreter
   - Name: bedrock-agentcore:CreateConfigurationBundle
@@ -37,6 +41,7 @@ Actions:
   - Name: bedrock-agentcore:CreatePaymentConnector
   - Name: bedrock-agentcore:CreatePaymentCredentialProvider
   - Name: bedrock-agentcore:CreatePaymentInstrument
+  - Name: bedrock-agentcore:CreatePaymentIntent
   - Name: bedrock-agentcore:CreatePaymentManager
   - Name: bedrock-agentcore:CreatePaymentSession
   - Name: bedrock-agentcore:CreatePolicy
@@ -123,6 +128,7 @@ Actions:
   - Name: bedrock-agentcore:GetPaymentCredentialProvider
   - Name: bedrock-agentcore:GetPaymentInstrument
   - Name: bedrock-agentcore:GetPaymentInstrumentBalance
+  - Name: bedrock-agentcore:GetPaymentIntent
   - Name: bedrock-agentcore:GetPaymentManager
   - Name: bedrock-agentcore:GetPaymentSession
   - Name: bedrock-agentcore:GetPolicy
@@ -144,6 +150,7 @@ Actions:
   - Name: bedrock-agentcore:GetWorkloadAccessTokenForUserId
   - Name: bedrock-agentcore:GetWorkloadIdentity
   - Name: bedrock-agentcore:IngestData
+  - Name: bedrock-agentcore:InitiatePaymentIntent
   - Name: bedrock-agentcore:InvokeAgentRuntime
   - Name: bedrock-agentcore:InvokeAgentRuntimeCommand
   - Name: bedrock-agentcore:InvokeAgentRuntimeCommandShell
@@ -220,6 +227,7 @@ Actions:
   - Name: bedrock-agentcore:PutSystemLogEvents
   - Name: bedrock-agentcore:ResetTokenVaultKeyMaterial
   - Name: bedrock-agentcore:RetrieveMemoryRecords
+  - Name: bedrock-agentcore:RotatePaymentConnectorCredentials
   - Name: bedrock-agentcore:SaveBrowserSessionProfile
   - Name: bedrock-agentcore:SearchRegistryRecords
   - Name: bedrock-agentcore:SetTokenVaultCMK

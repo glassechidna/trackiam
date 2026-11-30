@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/CustomerProfilesServiceLinkedRolePolicy",
   "CreateDate": "2023-03-07T22:56:52Z",
-  "DefaultVersionId": "v3",
+  "DefaultVersionId": "v4",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4GN7CNQPYF",
   "PolicyName": "CustomerProfilesServiceLinkedRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-03-05T21:12:08Z",
+    "CreateDate": "2026-11-30T04:57:08Z",
     "Document": {
       "Statement": [
         {
@@ -40,6 +40,7 @@
         },
         {
           "Action": [
+            "profile:BatchGetIntentForProfile",
             "profile:BatchGetProfile",
             "profile:GetCalculatedAttributeForProfile",
             "profile:GetProfileRecommendations",
@@ -52,7 +53,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v3"
+    "VersionId": "v4"
   },
-  "UpdateDate": "2026-03-05T21:12:08Z"
+  "UpdateDate": "2026-11-30T04:57:08Z"
 }
