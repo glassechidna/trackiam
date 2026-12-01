@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSWAFFullAccess",
   "CreateDate": "2015-10-06T20:44:00Z",
-  "DefaultVersionId": "v18",
+  "DefaultVersionId": "v19",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJMIKIAFXZEGOLRH7C",
   "PolicyName": "AWSWAFFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-05T22:17:08Z",
+    "CreateDate": "2026-11-30T20:47:08Z",
     "Document": {
       "Statement": [
         {
@@ -42,6 +42,24 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "AllowListActionsForAmplify"
+        },
+        {
+          "Action": [
+            "amplifygen3:AssociateWebACL",
+            "amplifygen3:DisassociateWebACL",
+            "amplifygen3:GetWebACLForResource"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:amplifygen3:*:*:app/*",
+          "Sid": "AllowActionsForAmplifyGen3"
+        },
+        {
+          "Action": [
+            "amplifygen3:ListResourcesForWebACL"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowListActionsForAmplifyGen3"
         },
         {
           "Action": [
@@ -145,6 +163,16 @@
         },
         {
           "Action": [
+            "elasticloadbalancing:CreateProxyWafAssociation",
+            "elasticloadbalancing:DeleteProxyWafAssociation",
+            "elasticloadbalancing:GetProxyWafAssociation"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowActionsForELBProxy"
+        },
+        {
+          "Action": [
             "elasticloadbalancing:CreateWebACLAssociation",
             "elasticloadbalancing:DeleteWebACLAssociation",
             "elasticloadbalancing:GetLoadBalancerWebACL",
@@ -161,6 +189,14 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "AllowListActionsForALB"
+        },
+        {
+          "Action": [
+            "elasticloadbalancing:ListProxyWafAssociations"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowListActionsForELBProxy"
         },
         {
           "Action": [
@@ -269,7 +305,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v18"
+    "VersionId": "v19"
   },
-  "UpdateDate": "2026-11-05T22:17:08Z"
+  "UpdateDate": "2026-11-30T20:47:08Z"
 }

@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy",
   "CreateDate": "2026-03-26T03:42:09Z",
-  "DefaultVersionId": "v16",
+  "DefaultVersionId": "v17",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4KEX6FTLTS",
   "PolicyName": "AIDevOpsAgentAccessPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-14T00:07:09Z",
+    "CreateDate": "2026-11-30T20:27:07Z",
     "Document": {
       "Statement": [
         {
@@ -23,6 +23,22 @@
           "Effect": "Allow",
           "Resource": "arn:aws:s3:::*",
           "Sid": "AllowListBucketAWSLogs"
+        },
+        {
+          "Action": [
+            "finops-agent:CancelTurn",
+            "finops-agent:CreateConversation",
+            "finops-agent:CreateTurn",
+            "finops-agent:GetTurn"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:finops-agent:*:*:agentspace/*",
+          "Sid": "AIOPSFinOpsAgentAccess"
         },
         {
           "Action": [
@@ -709,6 +725,7 @@
             "networkmanager:GetNetworkResourceRelationships",
             "networkmanager:GetNetworkResources",
             "networkmanager:GetNetworkRoutes",
+            "networkmanager:GetNetworkScope",
             "networkmanager:GetSiteToSiteVpnAttachment",
             "networkmanager:GetSites",
             "networkmanager:GetTransitGatewayPeering",
@@ -716,6 +733,7 @@
             "networkmanager:GetTransitGatewayRouteTableAttachment",
             "networkmanager:GetVpcAttachment",
             "networkmanager:List*",
+            "networkmanager:QueryTopology",
             "networkmonitor:GetMonitor",
             "networkmonitor:GetProbe",
             "networkmonitor:ListMonitors",
@@ -993,6 +1011,8 @@
             "wafv2:GetWebACL",
             "wafv2:GetWebACLForResource",
             "wafv2:List*",
+            "wellarchitected:GetAgent*",
+            "wellarchitected:ListAgent*",
             "wisdom:Get*",
             "wisdom:List*",
             "wisdom:Query*",
@@ -1060,7 +1080,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v16"
+    "VersionId": "v17"
   },
-  "UpdateDate": "2026-11-14T00:07:09Z"
+  "UpdateDate": "2026-11-30T20:27:07Z"
 }

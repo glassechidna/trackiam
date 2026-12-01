@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAIDevOpsPolicy",
   "CreateDate": "2026-02-16T14:27:07Z",
-  "DefaultVersionId": "v3",
+  "DefaultVersionId": "v4",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4NGASD5CCH",
   "PolicyName": "AWSServiceRoleForAIDevOpsPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-09T20:07:07Z",
+    "CreateDate": "2026-11-30T20:17:08Z",
     "Document": {
       "Statement": [
         {
@@ -35,6 +35,36 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "sid1"
+        },
+        {
+          "Action": [
+            "networkmanager:AssociateNetworkScopePrincipal",
+            "networkmanager:DeleteNetworkScope",
+            "networkmanager:DisassociateNetworkScopePrincipal"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "networkmanager:ManagedBy": "aidevops.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+          "Sid": "ManageAIDevOpsManagedNetworkScopes"
+        },
+        {
+          "Action": [
+            "networkmanager:GetNetworkScope",
+            "networkmanager:ListNetworkScopePrincipals"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:networkmanager:*:*:network-scope/*",
+          "Sid": "ReadAIDevOpsManagedNetworkScopes"
         },
         {
           "Action": [
@@ -110,7 +140,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v3"
+    "VersionId": "v4"
   },
-  "UpdateDate": "2026-11-09T20:07:07Z"
+  "UpdateDate": "2026-11-30T20:17:08Z"
 }

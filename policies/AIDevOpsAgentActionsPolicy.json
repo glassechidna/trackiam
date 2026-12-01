@@ -1,15 +1,66 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy",
   "CreateDate": "2026-06-23T22:27:27Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4CFKTYWRT7",
   "PolicyName": "AIDevOpsAgentActionsPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-08-19T22:47:28Z",
+    "CreateDate": "2026-11-30T21:37:08Z",
     "Document": {
       "Statement": [
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:CalledViaLast": "internetmonitor.amazonaws.com",
+              "iam:AWSServiceName": "internetmonitor.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/internetmonitor.amazonaws.com/AWSServiceRoleForInternetMonitor",
+          "Sid": "AIDevOpsElevatedCreateInternetMonitorSLR"
+        },
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:CalledViaLast": "networkflowmonitor.amazonaws.com",
+              "iam:AWSServiceName": [
+                "networkflowmonitor.amazonaws.com",
+                "topology.networkflowmonitor.amazonaws.com"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:iam::*:role/aws-service-role/networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor",
+            "arn:aws:iam::*:role/aws-service-role/topology.networkflowmonitor.amazonaws.com/AWSServiceRoleForNetworkFlowMonitor_Topology"
+          ],
+          "Sid": "AIDevOpsElevatedCreateNetworkFlowMonitorSLR"
+        },
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:CalledViaLast": "networkmonitor.amazonaws.com",
+              "iam:AWSServiceName": "networkmonitor.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/networkmonitor.amazonaws.com/AWSServiceRoleForNetworkMonitor",
+          "Sid": "AIDevOpsElevatedCreateNetworkMonitorSLR"
+        },
+        {
+          "Action": "iam:GetRole",
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor",
+            "arn:aws:iam::*:role/AWSServiceRoleForNetworkFlowMonitor_Topology"
+          ],
+          "Sid": "AIDevOpsElevatedGetNetworkObservabilitySLRs"
+        },
         {
           "Action": [
             "account:GetAccountInformation",
@@ -45,7 +96,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-08-19T22:47:28Z"
+  "UpdateDate": "2026-11-30T21:37:08Z"
 }

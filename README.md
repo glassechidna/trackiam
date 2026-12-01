@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 480
-* Unique actions: 24042
+* Unique actions: 24053
 * Managed policies: 1644
 
 Most common managed policy name prefixes:
@@ -125,7 +125,7 @@ The following table summarises the AWS APIs.
 | [`qbusiness`](services/qbusiness.yml) | 55 | 0 | 38 |
 | [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 14 |
 | [`organizations`](services/organizations.yml) | 55 | 0 | 8 |
-| [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 15 |
+| [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 17 |
 | [`wafv2`](services/wafv2.yml) | 54 | 0 | 15 |
 | [`kms`](services/kms.yml) | 52 | 1 | 6 |
 | [`profile`](services/profile.yml) | 52 | 0 | 70 |
@@ -133,7 +133,7 @@ The following table summarises the AWS APIs.
 | [`vpc-lattice`](services/vpc-lattice.yml) | 51 | 1 | 24 |
 | [`mediaconnect`](services/mediaconnect.yml) | 51 | 0 | 44 |
 | [`iotfleetwise`](services/iotfleetwise.yml) | 50 | 2 | 6 |
-| [`drs`](services/drs.yml) | 50 | 0 | 60 |
+| [`drs`](services/drs.yml) | 50 | 0 | 61 |
 | [`codebuild`](services/codebuild.yml) | 50 | 0 | 17 |
 | [`license-manager`](services/license-manager.yml) | 50 | 0 | 12 |
 | [`finspace`](services/finspace.yml) | 50 | 0 | 9 |
@@ -387,6 +387,7 @@ The following table summarises the AWS APIs.
 | [`apiportal`](services/apiportal.yml) | 0 | 0 | 46 |
 | [`notifications`](services/notifications.yml) | 0 | 0 | 44 |
 | [`rtbfabric`](services/rtbfabric.yml) | 0 | 0 | 43 |
+| [`payments`](services/payments.yml) | 0 | 0 | 40 |
 | [`appmesh-preview`](services/appmesh-preview.yml) | 0 | 0 | 39 |
 | [`social-messaging`](services/social-messaging.yml) | 0 | 0 | 38 |
 | [`neptune-graph`](services/neptune-graph.yml) | 0 | 0 | 38 |
@@ -396,7 +397,6 @@ The following table summarises the AWS APIs.
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
 | [`continuum`](services/continuum.yml) | 0 | 0 | 33 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
-| [`payments`](services/payments.yml) | 0 | 0 | 32 |
 | [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 32 |
 | [`dsql`](services/dsql.yml) | 0 | 0 | 31 |
 | [`honeycode`](services/honeycode.yml) | 0 | 0 | 30 |
@@ -521,11 +521,11 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4099 |
-| `Get` | 3710 |
-| `Delete` | 2741 |
-| `Create` | 2593 |
-| `Update` | 2268 |
+| `List` | 4101 |
+| `Get` | 3712 |
+| `Delete` | 2743 |
+| `Create` | 2595 |
+| `Update` | 2269 |
 | `Describe` | 1997 |
 | `Put` | 662 |
 | `Start` | 606 |
