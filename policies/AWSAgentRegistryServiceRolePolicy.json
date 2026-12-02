@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSAgentRegistryServiceRolePolicy",
   "CreateDate": "2026-08-06T14:27:17Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4PFFBTXAWO",
   "PolicyName": "AWSAgentRegistryServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-08-21T16:57:22Z",
+    "CreateDate": "2026-12-01T12:47:07Z",
     "Document": {
       "Statement": [
         {
@@ -28,6 +28,36 @@
             "arn:aws:agent-registry:*:*:registry/*"
           ],
           "Sid": "AllowRegistryRecordReadWrite"
+        },
+        {
+          "Action": [
+            "bedrock-agentcore:GetAgentRuntime",
+            "bedrock-agentcore:QuarantineAgentRuntime",
+            "bedrock-agentcore:UnquarantineAgentRuntime"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:bedrock-agentcore:*:*:runtime/*",
+          "Sid": "AllowAgentRuntimeQuarantine"
+        },
+        {
+          "Action": [
+            "bedrock-agentcore:GetGateway"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:bedrock-agentcore:*:*:gateway/*"
+          ],
+          "Sid": "AllowBedrockAgentCoreGatewayRead"
         },
         {
           "Action": [
@@ -66,6 +96,36 @@
         },
         {
           "Action": [
+            "eks:DescribePodIdentityAssociation"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:eks:*:*:podidentityassociation/*/*"
+          ],
+          "Sid": "AllowEksPodIdentityAssociationDescribe"
+        },
+        {
+          "Action": [
+            "eks:ListPodIdentityAssociations"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:eks:*:*:cluster/*"
+          ],
+          "Sid": "AllowEksPodIdentityAssociationList"
+        },
+        {
+          "Action": [
             "iam:CreateServiceLinkedRole"
           ],
           "Condition": {
@@ -90,6 +150,14 @@
         },
         {
           "Action": [
+            "eks:ListClusters"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowEksClusterList"
+        },
+        {
+          "Action": [
             "organizations:DescribeAccount",
             "organizations:DescribeOrganization",
             "organizations:ListAccounts",
@@ -103,7 +171,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-08-21T16:57:22Z"
+  "UpdateDate": "2026-12-01T12:47:07Z"
 }

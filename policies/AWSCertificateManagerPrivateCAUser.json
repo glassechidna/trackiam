@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAUser",
   "CreateDate": "2018-10-23T16:53:33Z",
-  "DefaultVersionId": "v7",
+  "DefaultVersionId": "v8",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJBXCSJJULLMRWSNII",
   "PolicyName": "AWSCertificateManagerPrivateCAUser",
   "PolicyVersion": {
-    "CreateDate": "2026-02-12T17:58:48Z",
+    "CreateDate": "2026-12-01T14:27:08Z",
     "Document": {
       "Statement": [
         {
@@ -41,6 +41,8 @@
         {
           "Action": [
             "acm-pca:GetCertificate",
+            "acm-pca:ListCertificateAuthorityAssociations",
+            "acm-pca:ListCertificateAuthorityReplicas",
             "acm-pca:ListPermissions",
             "acm-pca:RevokeCertificate"
           ],
@@ -58,7 +60,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v7"
+    "VersionId": "v8"
   },
-  "UpdateDate": "2026-02-12T17:58:48Z"
+  "UpdateDate": "2026-12-01T14:27:08Z"
 }

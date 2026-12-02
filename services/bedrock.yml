@@ -100,6 +100,10 @@ Actions:
   # actions with no corresponding API
   - Name: bedrock:AgenticRetrieveStream
   - Name: bedrock:AllowVendedLogDeliveryForResource
+  - Name: bedrock:ArchiveAnthropicAgent
+  - Name: bedrock:ArchiveAnthropicMemoryStore
+  - Name: bedrock:ArchiveAnthropicSession
+  - Name: bedrock:ArchiveAnthropicSessionThread
   - Name: bedrock:ArchiveProject
   - Name: bedrock:AssociateAgentCollaborator
   - Name: bedrock:AssociateThirdPartyKnowledgeBase
@@ -112,6 +116,12 @@ Actions:
   - Name: bedrock:CopyBlueprintStage
   - Name: bedrock:CountTokens
   - Name: bedrock:CreateAdvancedPromptOptimizationJob
+  - Name: bedrock:CreateAnthropicAgent
+  - Name: bedrock:CreateAnthropicMemory
+  - Name: bedrock:CreateAnthropicMemoryStore
+  - Name: bedrock:CreateAnthropicSession
+  - Name: bedrock:CreateAnthropicSessionAttachment
+  - Name: bedrock:CreateAnthropicSessionConnection
   - Name: bedrock:CreateAutomatedReasoningPolicy
   - Name: bedrock:CreateAutomatedReasoningPolicyTestCase
   - Name: bedrock:CreateAutomatedReasoningPolicyVersion
@@ -135,7 +145,11 @@ Actions:
   - Name: bedrock:CreateRetrievalInstruction
   - Name: bedrock:CreateRetrievalInstructionVersion
   - Name: bedrock:CreateSession
+  - Name: bedrock:CreateSmartRouter
   - Name: bedrock:DeleteAccountDataRetentionStorage
+  - Name: bedrock:DeleteAnthropicMemory
+  - Name: bedrock:DeleteAnthropicMemoryStore
+  - Name: bedrock:DeleteAnthropicSession
   - Name: bedrock:DeleteAutomatedReasoningPolicy
   - Name: bedrock:DeleteAutomatedReasoningPolicyBuildWorkflow
   - Name: bedrock:DeleteAutomatedReasoningPolicyTestCase
@@ -157,6 +171,7 @@ Actions:
   - Name: bedrock:DeleteResourcePolicy
   - Name: bedrock:DeleteRetrievalInstruction
   - Name: bedrock:DeleteSession
+  - Name: bedrock:DeleteSmartRouter
   - Name: bedrock:DeregisterMarketplaceModelEndpoint
   - Name: bedrock:DetectGeneratedContent
   - Name: bedrock:DisassociateAgentCollaborator
@@ -167,6 +182,20 @@ Actions:
   - Name: bedrock:GetAccountDataRetentionStorage
   - Name: bedrock:GetAdvancedPromptOptimizationJob
   - Name: bedrock:GetAgentCollaborator
+  - Name: bedrock:GetAnthropicAgent
+  - Name: bedrock:GetAnthropicEncryptionConfiguration
+  - Name: bedrock:GetAnthropicMemories
+  - Name: bedrock:GetAnthropicMemory
+  - Name: bedrock:GetAnthropicMemoryStore
+  - Name: bedrock:GetAnthropicMemoryVersion
+  - Name: bedrock:GetAnthropicMemoryVersions
+  - Name: bedrock:GetAnthropicSession
+  - Name: bedrock:GetAnthropicSessionEvents
+  - Name: bedrock:GetAnthropicSessionEventsWithResponseStream
+  - Name: bedrock:GetAnthropicSessionThread
+  - Name: bedrock:GetAnthropicSessionThreadEvents
+  - Name: bedrock:GetAnthropicSessionThreadEventsWithResponseStream
+  - Name: bedrock:GetAnthropicSessionThreads
   - Name: bedrock:GetAsyncInvoke
   - Name: bedrock:GetAutomatedReasoningPolicy
   - Name: bedrock:GetAutomatedReasoningPolicyAnnotations
@@ -207,6 +236,7 @@ Actions:
   - Name: bedrock:GetResourcePolicy
   - Name: bedrock:GetRetrievalInstruction
   - Name: bedrock:GetSession
+  - Name: bedrock:GetSmartRouter
   - Name: bedrock:GetTrustedAccessProgram
   - Name: bedrock:GetTrustedAccessProgramAccountEnrollment
   - Name: bedrock:GetTrustedAccessProgramOrganizationEnrollment
@@ -225,6 +255,10 @@ Actions:
   - Name: bedrock:InvokeTool
   - Name: bedrock:ListAdvancedPromptOptimizationJobs
   - Name: bedrock:ListAgentCollaborators
+  - Name: bedrock:ListAnthropicAgentVersions
+  - Name: bedrock:ListAnthropicAgents
+  - Name: bedrock:ListAnthropicMemoryStores
+  - Name: bedrock:ListAnthropicSessions
   - Name: bedrock:ListAsyncInvokes
   - Name: bedrock:ListAutomatedReasoningPolicies
   - Name: bedrock:ListAutomatedReasoningPolicyBuildWorkflows
@@ -255,10 +289,12 @@ Actions:
   - Name: bedrock:ListRetrievalInstructionVersions
   - Name: bedrock:ListRetrievalInstructions
   - Name: bedrock:ListSessions
+  - Name: bedrock:ListSmartRouters
   - Name: bedrock:ListTrustedAccessPrograms
   - Name: bedrock:OptimizePrompt
   - Name: bedrock:PutAccountDataRetention
   - Name: bedrock:PutAccountDataRetentionStorage
+  - Name: bedrock:PutAnthropicEncryptionConfiguration
   - Name: bedrock:PutEnforcedGuardrailConfiguration
   - Name: bedrock:PutFoundationModelEntitlement
   - Name: bedrock:PutInvocationStep
@@ -269,9 +305,13 @@ Actions:
   - Name: bedrock:PutTrustedAccessProgramOrganizationEnrollment
   - Name: bedrock:PutTrustedAccessProgramProjectEnrollment
   - Name: bedrock:PutUseCaseForModelAccess
+  - Name: bedrock:RedactAnthropicMemoryVersion
   - Name: bedrock:RegisterMarketplaceModelEndpoint
   - Name: bedrock:RenderPrompt
   - Name: bedrock:Rerank
+  - Name: bedrock:SelectModel
+  - Name: bedrock:SendAnthropicSessionEvents
+  - Name: bedrock:SendKnowledgeBaseEntities
   - Name: bedrock:StartAutomatedReasoningPolicyBuildWorkflow
   - Name: bedrock:StartAutomatedReasoningPolicyTestWorkflow
   - Name: bedrock:StartFlowExecution
@@ -283,6 +323,10 @@ Actions:
   - Name: bedrock:StopIngestionJob
   - Name: bedrock:StopModelInvocationJob
   - Name: bedrock:UpdateAgentCollaborator
+  - Name: bedrock:UpdateAnthropicAgent
+  - Name: bedrock:UpdateAnthropicMemory
+  - Name: bedrock:UpdateAnthropicMemoryStore
+  - Name: bedrock:UpdateAnthropicSession
   - Name: bedrock:UpdateAutomatedReasoningPolicy
   - Name: bedrock:UpdateAutomatedReasoningPolicyAnnotations
   - Name: bedrock:UpdateAutomatedReasoningPolicyTestCase
@@ -294,6 +338,7 @@ Actions:
   - Name: bedrock:UpdateProject
   - Name: bedrock:UpdateRetrievalInstruction
   - Name: bedrock:UpdateSession
+  - Name: bedrock:UpdateSmartRouter
   - Name: bedrock:ValidateFlowDefinition
 
   # APIs without an IAM action

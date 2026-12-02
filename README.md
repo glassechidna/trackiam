@@ -11,8 +11,8 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 480
-* Unique actions: 24053
+* Unique services: 482
+* Unique actions: 24238
 * Managed policies: 1644
 
 Most common managed policy name prefixes:
@@ -46,7 +46,7 @@ The following table summarises the AWS APIs.
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 16 |
 | [`lightsail`](services/lightsail.yml) | 161 | 0 | 0 |
-| [`iam`](services/iam.yml) | 159 | 0 | 34 |
+| [`iam`](services/iam.yml) | 159 | 0 | 66 |
 | [`ssm`](services/ssm.yml) | 140 | 0 | 26 |
 | [`lex`](services/lex.yml) | 139 | 2 | 13 |
 | [`redshift`](services/redshift.yml) | 133 | 0 | 35 |
@@ -60,7 +60,7 @@ The following table summarises the AWS APIs.
 | [`gamelift`](services/gamelift.yml) | 108 | 0 | 13 |
 | [`cognito-idp`](services/cognito-idp.yml) | 103 | 0 | 49 |
 | [`deadline`](services/deadline.yml) | 102 | 0 | 19 |
-| [`bedrock`](services/bedrock.yml) | 97 | 2 | 197 |
+| [`bedrock`](services/bedrock.yml) | 97 | 2 | 242 |
 | [`dms`](services/dms.yml) | 92 | 14 | 33 |
 | [`medialive`](services/medialive.yml) | 92 | 0 | 33 |
 | [`config`](services/config.yml) | 92 | 0 | 11 |
@@ -96,7 +96,7 @@ The following table summarises the AWS APIs.
 | [`wellarchitected`](services/wellarchitected.yml) | 72 | 0 | 41 |
 | [`mgn`](services/mgn.yml) | 70 | 0 | 77 |
 | [`route53`](services/route53.yml) | 70 | 0 | 17 |
-| [`athena`](services/athena.yml) | 68 | 0 | 18 |
+| [`athena`](services/athena.yml) | 68 | 0 | 19 |
 | [`route53resolver`](services/route53resolver.yml) | 68 | 0 | 3 |
 | [`ds`](services/ds.yml) | 67 | 0 | 24 |
 | [`elasticloadbalancing`](services/elasticloadbalancing.yml) | 66 | 0 | 35 |
@@ -123,7 +123,7 @@ The following table summarises the AWS APIs.
 | [`globalaccelerator`](services/globalaccelerator.yml) | 56 | 0 | 0 |
 | [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 78 |
 | [`qbusiness`](services/qbusiness.yml) | 55 | 0 | 38 |
-| [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 14 |
+| [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 20 |
 | [`organizations`](services/organizations.yml) | 55 | 0 | 8 |
 | [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 17 |
 | [`wafv2`](services/wafv2.yml) | 54 | 0 | 15 |
@@ -238,12 +238,12 @@ The following table summarises the AWS APIs.
 | [`controltower`](services/controltower.yml) | 23 | 0 | 42 |
 | [`ecr-public`](services/ecr-public.yml) | 23 | 0 | 20 |
 | [`qapps`](services/qapps.yml) | 23 | 0 | 16 |
+| [`acm-pca`](services/acm-pca.yml) | 23 | 0 | 5 |
 | [`secretsmanager`](services/secretsmanager.yml) | 23 | 0 | 4 |
 | [`mq`](services/mq.yml) | 23 | 0 | 4 |
 | [`cognito-identity`](services/cognito-identity.yml) | 23 | 0 | 3 |
 | [`emr-containers`](services/emr-containers.yml) | 23 | 0 | 2 |
 | [`codeguru-profiler`](services/codeguru-profiler.yml) | 23 | 0 | 0 |
-| [`acm-pca`](services/acm-pca.yml) | 23 | 0 | 0 |
 | [`connect-campaigns`](services/connect-campaigns.yml) | 22 | 0 | 18 |
 | [`migrationhub-strategy`](services/migrationhub-strategy.yml) | 22 | 0 | 9 |
 | [`lookoutvision`](services/lookoutvision.yml) | 22 | 0 | 3 |
@@ -321,7 +321,7 @@ The following table summarises the AWS APIs.
 | [`polly`](services/polly.yml) | 9 | 0 | 7 |
 | [`managedblockchain-query`](services/managedblockchain-query.yml) | 9 | 0 | 0 |
 | [`kendra-ranking`](services/kendra-ranking.yml) | 9 | 0 | 0 |
-| [`sts`](services/sts.yml) | 8 | 0 | 10 |
+| [`sts`](services/sts.yml) | 8 | 0 | 13 |
 | [`tag`](services/tag.yml) | 8 | 0 | 1 |
 | [`iotfleethub`](services/iotfleethub.yml) | 8 | 0 | 0 |
 | [`dlm`](services/dlm.yml) | 8 | 0 | 0 |
@@ -360,7 +360,7 @@ The following table summarises the AWS APIs.
 | [`elastic-inference`](services/elastic-inference.yml) | 0 | 6 | 0 |
 | [`application-cost-profiler`](services/application-cost-profiler.yml) | 0 | 6 | 0 |
 | [`awsssoportal`](services/awsssoportal.yml) | 0 | 4 | 0 |
-| [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 277 |
+| [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 279 |
 | [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 210 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 106 |
@@ -373,6 +373,7 @@ The following table summarises the AWS APIs.
 | [`sqlworkbench`](services/sqlworkbench.yml) | 0 | 0 | 79 |
 | [`transform-custom`](services/transform-custom.yml) | 0 | 0 | 74 |
 | [`s3tables`](services/s3tables.yml) | 0 | 0 | 68 |
+| [`context`](services/context.yml) | 0 | 0 | 66 |
 | [`iq`](services/iq.yml) | 0 | 0 | 63 |
 | [`sagemaker-mlflow`](services/sagemaker-mlflow.yml) | 0 | 0 | 61 |
 | [`observabilityadmin`](services/observabilityadmin.yml) | 0 | 0 | 58 |
@@ -380,6 +381,7 @@ The following table summarises the AWS APIs.
 | [`health-agent`](services/health-agent.yml) | 0 | 0 | 56 |
 | [`route53globalresolver`](services/route53globalresolver.yml) | 0 | 0 | 54 |
 | [`q`](services/q.yml) | 0 | 0 | 54 |
+| [`continuum`](services/continuum.yml) | 0 | 0 | 52 |
 | [`wickr`](services/wickr.yml) | 0 | 0 | 48 |
 | [`network-security-manager`](services/network-security-manager.yml) | 0 | 0 | 48 |
 | [`finops-agent`](services/finops-agent.yml) | 0 | 0 | 48 |
@@ -395,9 +397,8 @@ The following table summarises the AWS APIs.
 | [`bcm-pricing-calculator`](services/bcm-pricing-calculator.yml) | 0 | 0 | 37 |
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
-| [`continuum`](services/continuum.yml) | 0 | 0 | 33 |
+| [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 35 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
-| [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 32 |
 | [`dsql`](services/dsql.yml) | 0 | 0 | 31 |
 | [`honeycode`](services/honeycode.yml) | 0 | 0 | 30 |
 | [`gameliftstreams`](services/gameliftstreams.yml) | 0 | 0 | 30 |
@@ -484,6 +485,7 @@ The following table summarises the AWS APIs.
 | [`resource-explorer`](services/resource-explorer.yml) | 0 | 0 | 3 |
 | [`mapcredits`](services/mapcredits.yml) | 0 | 0 | 3 |
 | [`identitystore-auth`](services/identitystore-auth.yml) | 0 | 0 | 3 |
+| [`greenlight`](services/greenlight.yml) | 0 | 0 | 3 |
 | [`elasticfilesystem-endpoint`](services/elasticfilesystem-endpoint.yml) | 0 | 0 | 3 |
 | [`eks-mcp`](services/eks-mcp.yml) | 0 | 0 | 3 |
 | [`bedrock-websearch`](services/bedrock-websearch.yml) | 0 | 0 | 3 |
@@ -521,14 +523,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4101 |
-| `Get` | 3712 |
-| `Delete` | 2743 |
-| `Create` | 2595 |
-| `Update` | 2269 |
+| `List` | 4130 |
+| `Get` | 3756 |
+| `Delete` | 2763 |
+| `Create` | 2617 |
+| `Update` | 2283 |
 | `Describe` | 1997 |
-| `Put` | 662 |
-| `Start` | 606 |
+| `Put` | 668 |
+| `Start` | 610 |
 | `Batch` | 355 |
-| `Tag` | 335 |
+| `Tag` | 339 |
 
