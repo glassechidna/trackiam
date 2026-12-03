@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 482
-* Unique actions: 24238
+* Unique actions: 24273
 * Managed policies: 1644
 
 Most common managed policy name prefixes:
@@ -44,7 +44,7 @@ The following table summarises the AWS APIs.
 | [`glue`](services/glue.yml) | 214 | 4 | 135 |
 | [`ses`](services/ses.yml) | 193 | 0 | 41 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
-| [`rds`](services/rds.yml) | 162 | 0 | 16 |
+| [`rds`](services/rds.yml) | 162 | 0 | 44 |
 | [`lightsail`](services/lightsail.yml) | 161 | 0 | 0 |
 | [`iam`](services/iam.yml) | 159 | 0 | 66 |
 | [`ssm`](services/ssm.yml) | 140 | 0 | 26 |
@@ -363,7 +363,7 @@ The following table summarises the AWS APIs.
 | [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 279 |
 | [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 210 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
-| [`aidevops`](services/aidevops.yml) | 0 | 0 | 106 |
+| [`aidevops`](services/aidevops.yml) | 0 | 0 | 113 |
 | [`odb`](services/odb.yml) | 0 | 0 | 96 |
 | [`assurance`](services/assurance.yml) | 0 | 0 | 96 |
 | [`a4b`](services/a4b.yml) | 0 | 0 | 96 |
@@ -523,12 +523,12 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4130 |
-| `Get` | 3756 |
-| `Delete` | 2763 |
-| `Create` | 2617 |
-| `Update` | 2283 |
-| `Describe` | 1997 |
+| `List` | 4131 |
+| `Get` | 3757 |
+| `Delete` | 2769 |
+| `Create` | 2622 |
+| `Update` | 2284 |
+| `Describe` | 2005 |
 | `Put` | 668 |
 | `Start` | 610 |
 | `Batch` | 355 |
