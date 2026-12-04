@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 482
-* Unique actions: 24273
+* Unique actions: 24294
 * Managed policies: 1644
 
 Most common managed policy name prefixes:
@@ -93,7 +93,7 @@ The following table summarises the AWS APIs.
 | [`sso`](services/sso.yml) | 73 | 0 | 53 |
 | [`imagebuilder`](services/imagebuilder.yml) | 73 | 0 | 4 |
 | [`frauddetector`](services/frauddetector.yml) | 73 | 0 | 1 |
-| [`wellarchitected`](services/wellarchitected.yml) | 72 | 0 | 41 |
+| [`wellarchitected`](services/wellarchitected.yml) | 72 | 0 | 42 |
 | [`mgn`](services/mgn.yml) | 70 | 0 | 77 |
 | [`route53`](services/route53.yml) | 70 | 0 | 17 |
 | [`athena`](services/athena.yml) | 68 | 0 | 19 |
@@ -128,7 +128,7 @@ The following table summarises the AWS APIs.
 | [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 17 |
 | [`wafv2`](services/wafv2.yml) | 54 | 0 | 15 |
 | [`kms`](services/kms.yml) | 52 | 1 | 6 |
-| [`profile`](services/profile.yml) | 52 | 0 | 70 |
+| [`profile`](services/profile.yml) | 52 | 0 | 74 |
 | [`kafka`](services/kafka.yml) | 52 | 0 | 21 |
 | [`vpc-lattice`](services/vpc-lattice.yml) | 51 | 1 | 24 |
 | [`mediaconnect`](services/mediaconnect.yml) | 51 | 0 | 44 |
@@ -394,6 +394,7 @@ The following table summarises the AWS APIs.
 | [`social-messaging`](services/social-messaging.yml) | 0 | 0 | 38 |
 | [`neptune-graph`](services/neptune-graph.yml) | 0 | 0 | 38 |
 | [`bedrock-mantle`](services/bedrock-mantle.yml) | 0 | 0 | 38 |
+| [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 37 |
 | [`bcm-pricing-calculator`](services/bcm-pricing-calculator.yml) | 0 | 0 | 37 |
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
@@ -418,7 +419,6 @@ The following table summarises the AWS APIs.
 | [`agentaccess-mcp`](services/agentaccess-mcp.yml) | 0 | 0 | 25 |
 | [`vendor-insights`](services/vendor-insights.yml) | 0 | 0 | 24 |
 | [`evs`](services/evs.yml) | 0 | 0 | 24 |
-| [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 24 |
 | [`s3vectors`](services/s3vectors.yml) | 0 | 0 | 22 |
 | [`backup-storage`](services/backup-storage.yml) | 0 | 0 | 21 |
 | [`signin`](services/signin.yml) | 0 | 0 | 20 |
@@ -477,6 +477,7 @@ The following table summarises the AWS APIs.
 | [`inspector2-telemetry`](services/inspector2-telemetry.yml) | 0 | 0 | 5 |
 | [`geo-routes`](services/geo-routes.yml) | 0 | 0 | 5 |
 | [`appstudio`](services/appstudio.yml) | 0 | 0 | 5 |
+| [`startups`](services/startups.yml) | 0 | 0 | 4 |
 | [`ssmmessages`](services/ssmmessages.yml) | 0 | 0 | 4 |
 | [`iotjobsdata`](services/iotjobsdata.yml) | 0 | 0 | 4 |
 | [`codedeploy-commands-secure`](services/codedeploy-commands-secure.yml) | 0 | 0 | 4 |
@@ -504,7 +505,6 @@ The following table summarises the AWS APIs.
 | [`wam`](services/wam.yml) | 0 | 0 | 1 |
 | [`vpce`](services/vpce.yml) | 0 | 0 | 1 |
 | [`verified-access`](services/verified-access.yml) | 0 | 0 | 1 |
-| [`startups`](services/startups.yml) | 0 | 0 | 1 |
 | [`serviceextract`](services/serviceextract.yml) | 0 | 0 | 1 |
 | [`sagemaker-unified-studio-mcp`](services/sagemaker-unified-studio-mcp.yml) | 0 | 0 | 1 |
 | [`sagemaker-data-science-assistant`](services/sagemaker-data-science-assistant.yml) | 0 | 0 | 1 |
@@ -523,14 +523,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4131 |
-| `Get` | 3757 |
-| `Delete` | 2769 |
-| `Create` | 2622 |
-| `Update` | 2284 |
+| `List` | 4137 |
+| `Get` | 3761 |
+| `Delete` | 2772 |
+| `Create` | 2626 |
+| `Update` | 2287 |
 | `Describe` | 2005 |
 | `Put` | 668 |
-| `Start` | 610 |
+| `Start` | 611 |
 | `Batch` | 355 |
 | `Tag` | 339 |
 

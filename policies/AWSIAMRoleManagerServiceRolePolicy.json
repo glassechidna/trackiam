@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSIAMRoleManagerServiceRolePolicy",
   "CreateDate": "2026-07-15T23:57:12Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4BMZGSGCMD",
   "PolicyName": "AWSIAMRoleManagerServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-08-05T19:42:25Z",
+    "CreateDate": "2026-12-04T18:57:07Z",
     "Document": {
       "Statement": [
         {
@@ -29,12 +29,20 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "ManageServiceLinkedAnalyzer"
+        },
+        {
+          "Action": [
+            "access-analyzer:ListAnalyzers"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "ListAnalyzers"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-08-05T19:42:25Z"
+  "UpdateDate": "2026-12-04T18:57:07Z"
 }
