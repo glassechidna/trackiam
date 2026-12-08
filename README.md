@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 483
-* Unique actions: 24318
+* Unique actions: 24321
 * Managed policies: 1646
 
 Most common managed policy name prefixes:
@@ -87,7 +87,7 @@ The following table summarises the AWS APIs.
 | [`appstream`](services/appstream.yml) | 75 | 0 | 15 |
 | [`elasticache`](services/elasticache.yml) | 75 | 0 | 2 |
 | [`rekognition`](services/rekognition.yml) | 75 | 0 | 1 |
-| [`logs`](services/logs.yml) | 74 | 0 | 59 |
+| [`logs`](services/logs.yml) | 74 | 0 | 62 |
 | [`guardduty`](services/guardduty.yml) | 74 | 0 | 30 |
 | [`opsworks`](services/opsworks.yml) | 74 | 0 | 0 |
 | [`sso`](services/sso.yml) | 73 | 0 | 53 |
@@ -524,7 +524,7 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4142 |
+| `List` | 4143 |
 | `Get` | 3766 |
 | `Delete` | 2774 |
 | `Create` | 2628 |
@@ -532,6 +532,6 @@ Most common action prefixes:
 | `Describe` | 2005 |
 | `Put` | 668 |
 | `Start` | 612 |
-| `Batch` | 355 |
+| `Batch` | 357 |
 | `Tag` | 340 |
 
