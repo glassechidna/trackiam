@@ -11,9 +11,9 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 483
-* Unique actions: 24321
-* Managed policies: 1646
+* Unique services: 484
+* Unique actions: 24342
+* Managed policies: 1647
 
 Most common managed policy name prefixes:
 
@@ -21,7 +21,7 @@ Most common managed policy name prefixes:
 | ------ | ----- |
 | `arn:aws:iam::aws:policy/AWS*` | 437 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
-| `arn:aws:iam::aws:policy/aws-service-role/*` | 381 |
+| `arn:aws:iam::aws:policy/aws-service-role/*` | 382 |
 | `arn:aws:iam::aws:policy/service-role/*` | 236 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
@@ -36,11 +36,11 @@ The following table summarises the AWS APIs.
 
 | Service | Action/API pairs | APIs without actions | Actions without APIs |
 | ------ | ----- | ----- | ----- |
-| [`ec2`](services/ec2.yml) | 625 | 0 | 209 |
+| [`ec2`](services/ec2.yml) | 625 | 0 | 216 |
 | [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 166 |
 | [`iot`](services/iot.yml) | 262 | 3 | 31 |
 | [`chime`](services/chime.yml) | 259 | 0 | 57 |
-| [`connect`](services/connect.yml) | 256 | 0 | 138 |
+| [`connect`](services/connect.yml) | 256 | 0 | 141 |
 | [`glue`](services/glue.yml) | 214 | 4 | 135 |
 | [`ses`](services/ses.yml) | 193 | 0 | 41 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
@@ -65,7 +65,7 @@ The following table summarises the AWS APIs.
 | [`medialive`](services/medialive.yml) | 92 | 0 | 33 |
 | [`config`](services/config.yml) | 92 | 0 | 11 |
 | [`backup`](services/backup.yml) | 91 | 0 | 32 |
-| [`storagegateway`](services/storagegateway.yml) | 90 | 0 | 7 |
+| [`storagegateway`](services/storagegateway.yml) | 90 | 0 | 8 |
 | [`workspaces`](services/workspaces.yml) | 88 | 0 | 56 |
 | [`es`](services/es.yml) | 87 | 0 | 51 |
 | [`sms-voice`](services/sms-voice.yml) | 87 | 0 | 28 |
@@ -160,7 +160,7 @@ The following table summarises the AWS APIs.
 | [`swf`](services/swf.yml) | 39 | 0 | 12 |
 | [`ssm-contacts`](services/ssm-contacts.yml) | 39 | 0 | 1 |
 | [`mechanicalturk`](services/mechanicalturk.yml) | 39 | 0 | 0 |
-| [`cloudwatch`](services/cloudwatch.yml) | 38 | 0 | 163 |
+| [`cloudwatch`](services/cloudwatch.yml) | 38 | 0 | 158 |
 | [`memorydb`](services/memorydb.yml) | 38 | 0 | 9 |
 | [`appmesh`](services/appmesh.yml) | 38 | 0 | 4 |
 | [`aoss`](services/aoss.yml) | 37 | 0 | 20 |
@@ -284,7 +284,7 @@ The following table summarises the AWS APIs.
 | [`acm`](services/acm.yml) | 15 | 0 | 42 |
 | [`application-signals`](services/application-signals.yml) | 15 | 0 | 17 |
 | [`oam`](services/oam.yml) | 15 | 0 | 0 |
-| [`health`](services/health.yml) | 14 | 0 | 12 |
+| [`health`](services/health.yml) | 14 | 0 | 13 |
 | [`osis`](services/osis.yml) | 14 | 0 | 9 |
 | [`codeguru-reviewer`](services/codeguru-reviewer.yml) | 14 | 0 | 3 |
 | [`serverlessrepo`](services/serverlessrepo.yml) | 14 | 0 | 1 |
@@ -443,6 +443,7 @@ The following table summarises the AWS APIs.
 | [`elemental-appliances-software`](services/elemental-appliances-software.yml) | 0 | 0 | 14 |
 | [`bcm-data-hub`](services/bcm-data-hub.yml) | 0 | 0 | 14 |
 | [`application-transformation`](services/application-transformation.yml) | 0 | 0 | 14 |
+| [`account-resolution-center`](services/account-resolution-center.yml) | 0 | 0 | 14 |
 | [`supportplans`](services/supportplans.yml) | 0 | 0 | 13 |
 | [`support-console`](services/support-console.yml) | 0 | 0 | 13 |
 | [`interconnect`](services/interconnect.yml) | 0 | 0 | 13 |
@@ -524,14 +525,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4143 |
-| `Get` | 3766 |
+| `List` | 4148 |
+| `Get` | 3768 |
 | `Delete` | 2774 |
-| `Create` | 2628 |
-| `Update` | 2290 |
-| `Describe` | 2005 |
+| `Create` | 2629 |
+| `Update` | 2291 |
+| `Describe` | 2007 |
 | `Put` | 668 |
-| `Start` | 612 |
-| `Batch` | 357 |
+| `Start` | 615 |
+| `Batch` | 358 |
 | `Tag` | 340 |
 

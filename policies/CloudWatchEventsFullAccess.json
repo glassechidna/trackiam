@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/CloudWatchEventsFullAccess",
   "CreateDate": "2016-01-14T18:37:08Z",
-  "DefaultVersionId": "v5",
+  "DefaultVersionId": "v6",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJZLOYLNHESMYOJAFU",
   "PolicyName": "CloudWatchEventsFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-02-12T18:00:32Z",
+    "CreateDate": "2026-12-08T21:17:08Z",
     "Document": {
       "Statement": [
         {
@@ -35,7 +35,18 @@
         {
           "Action": "iam:PassRole",
           "Condition": {
-            "StringEquals": {
+            "StringLike": {
+              "iam:PassedToService": "events.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/*",
+          "Sid": "IAMPassRoleAccessForEventBridge"
+        },
+        {
+          "Action": "iam:PassRole",
+          "Condition": {
+            "StringLike": {
               "iam:PassedToService": "pipes.amazonaws.com"
             }
           },
@@ -46,7 +57,7 @@
         {
           "Action": "iam:PassRole",
           "Condition": {
-            "StringEquals": {
+            "StringLike": {
               "iam:PassedToService": "scheduler.amazonaws.com"
             }
           },
@@ -82,12 +93,24 @@
           "Effect": "Allow",
           "Resource": "arn:aws:secretsmanager:*:*:secret:events!*",
           "Sid": "SecretsManagerAccessForApiDestinations"
+        },
+        {
+          "Action": [
+            "secretsmanager:CreateSecret",
+            "secretsmanager:DeleteSecret",
+            "secretsmanager:GetSecretValue",
+            "secretsmanager:PutSecretValue",
+            "secretsmanager:UpdateSecret"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:secretsmanager:*:*:secret:events-webhook!*",
+          "Sid": "SecretsManagerAccessForWebhookEvents"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v5"
+    "VersionId": "v6"
   },
-  "UpdateDate": "2026-02-12T18:00:32Z"
+  "UpdateDate": "2026-12-08T21:17:08Z"
 }

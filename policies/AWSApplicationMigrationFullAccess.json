@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSApplicationMigrationFullAccess",
   "CreateDate": "2021-04-07T06:56:05Z",
-  "DefaultVersionId": "v15",
+  "DefaultVersionId": "v16",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4HPQNMM2HL",
   "PolicyName": "AWSApplicationMigrationFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-09T08:37:08Z",
+    "CreateDate": "2026-12-08T11:57:07Z",
     "Document": {
       "Statement": [
         {
@@ -36,6 +36,19 @@
               "aws:CalledVia": [
                 "mgn.amazonaws.com"
               ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+          "Sid": "FSxCreateVolumeSVM"
+        },
+        {
+          "Action": "fsx:CreateVolume",
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": [
+                "mgn.amazonaws.com"
+              ]
             },
             "Null": {
               "aws:RequestTag/AWSApplicationMigrationServiceManaged": "false"
@@ -43,10 +56,28 @@
           },
           "Effect": "Allow",
           "Resource": [
-            "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
             "arn:aws:fsx:*:*:volume/*/*"
           ],
           "Sid": "FSxCreateVolume"
+        },
+        {
+          "Action": "fsx:CreateVolume",
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": [
+                "mgn.amazonaws.com"
+              ]
+            },
+            "Null": {
+              "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "false"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:fsx:*:*:snapshot/*/*",
+            "arn:aws:fsx:*:*:volume/*/*"
+          ],
+          "Sid": "FSxCreateVolumeCloneSource"
         },
         {
           "Action": "iam:PassRole",
@@ -141,6 +172,21 @@
           "Effect": "Allow",
           "Resource": "arn:aws:fsx:*:*:volume/*/*",
           "Sid": "FSxDeleteVolumeAndTag"
+        },
+        {
+          "Action": [
+            "fsx:DescribeFileSystems"
+          ],
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": [
+                "mgn.amazonaws.com"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "FSxDescribeFileSystemsViaMgn"
         },
         {
           "Action": [
@@ -404,7 +450,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v15"
+    "VersionId": "v16"
   },
-  "UpdateDate": "2026-11-09T08:37:08Z"
+  "UpdateDate": "2026-12-08T11:57:07Z"
 }

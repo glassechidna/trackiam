@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchInternetMonitorServiceRolePolicy",
   "CreateDate": "2022-11-27T17:46:24Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4JXY6SBQJJ",
   "PolicyName": "CloudWatchInternetMonitorServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2023-07-20T04:46:37Z",
+    "CreateDate": "2026-12-08T21:17:08Z",
     "Document": {
       "Statement": [
         {
@@ -29,6 +29,7 @@
           "Action": [
             "cloudfront:GetDistribution",
             "ec2:DescribeNetworkInterfaces",
+            "ec2:DescribeSecondaryNetworks",
             "ec2:DescribeVpcs",
             "elasticloadbalancing:DescribeLoadBalancers",
             "workspaces:DescribeWorkspaceDirectories"
@@ -49,7 +50,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2023-07-20T04:46:37Z"
+  "UpdateDate": "2026-12-08T21:17:08Z"
 }

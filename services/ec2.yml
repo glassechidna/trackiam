@@ -628,6 +628,7 @@ Actions:
   # actions with no corresponding API
   - Name: ec2:AcceptCapacityReservationBillingOwnership
   - Name: ec2:AcceptTransitGatewayClientVpnAttachment
+  - Name: ec2:AcceptTransitGatewaySseConnectAttachment
   - Name: ec2:AssociateApplicationStatusCheck
   - Name: ec2:AssociateCapacityReservationBillingOwner
   - Name: ec2:AssociateRouteServer
@@ -665,6 +666,7 @@ Actions:
   - Name: ec2:CreateSecondarySubnet
   - Name: ec2:CreateTransitGatewayMeteringPolicy
   - Name: ec2:CreateTransitGatewayMeteringPolicyEntry
+  - Name: ec2:CreateTransitGatewayNetworkFunctionAttachment
   - Name: ec2:CreateTransitGatewayPolicyTableEntry
   - Name: ec2:CreateVpcBlockPublicAccessExclusion
   - Name: ec2:CreateVpcEncryptionControl
@@ -692,6 +694,7 @@ Actions:
   - Name: ec2:DeleteTransitGatewayClientVpnAttachment
   - Name: ec2:DeleteTransitGatewayMeteringPolicy
   - Name: ec2:DeleteTransitGatewayMeteringPolicyEntry
+  - Name: ec2:DeleteTransitGatewayNetworkFunctionAttachment
   - Name: ec2:DeleteTransitGatewayPolicyTableEntry
   - Name: ec2:DeleteVpcBlockPublicAccessExclusion
   - Name: ec2:DeleteVpcEncryptionControl
@@ -733,6 +736,7 @@ Actions:
   - Name: ec2:DescribeSecurityGroupVpcAssociations
   - Name: ec2:DescribeServiceLinkVirtualInterfaces
   - Name: ec2:DescribeTransitGatewayMeteringPolicies
+  - Name: ec2:DescribeTransitGatewayNetworkFunctionAttachments
   - Name: ec2:DescribeVerifiedAccessInstanceWebAclAssociations
   - Name: ec2:DescribeVpcBlockPublicAccessExclusions
   - Name: ec2:DescribeVpcBlockPublicAccessOptions
@@ -761,6 +765,7 @@ Actions:
   - Name: ec2:EnableIpamPolicy
   - Name: ec2:EnableRouteServerPropagation
   - Name: ec2:ExportVerifiedAccessInstanceClientConfiguration
+  - Name: ec2:FailoverVolumes
   - Name: ec2:GetActiveVpnTunnelStatus
   - Name: ec2:GetAllowedImagesSettings
   - Name: ec2:GetCapacityManagerAttributes
@@ -815,6 +820,7 @@ Actions:
   - Name: ec2:ModifyRouteServer
   - Name: ec2:ModifyTransitGatewayAttachmentNatConfiguration
   - Name: ec2:ModifyTransitGatewayMeteringPolicy
+  - Name: ec2:ModifyTransitGatewayNetworkFunctionAttachment
   - Name: ec2:ModifyTransitGatewayPolicyTableEntry
   - Name: ec2:ModifyVpcBlockPublicAccessExclusion
   - Name: ec2:ModifyVpcBlockPublicAccessOptions
@@ -826,6 +832,7 @@ Actions:
   - Name: ec2:PutResourcePolicy
   - Name: ec2:RejectCapacityReservationBillingOwnership
   - Name: ec2:RejectTransitGatewayClientVpnAttachment
+  - Name: ec2:RejectTransitGatewaySseConnectAttachment
   - Name: ec2:ReplaceImageCriteriaInAllowedImagesSettings
   - Name: ec2:ReplaceImageInstanceTypeSpecification
   - Name: ec2:RestoreVolumeFromRecycleBin

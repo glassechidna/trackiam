@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectSynchronizationServiceRolePolicy",
   "CreateDate": "2023-10-27T22:38:25Z",
-  "DefaultVersionId": "v8",
+  "DefaultVersionId": "v9",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4J2PE2WH3Y",
   "PolicyName": "AmazonConnectSynchronizationServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-06T19:27:07Z",
+    "CreateDate": "2026-12-08T17:27:08Z",
     "Document": {
       "Statement": [
         {
@@ -20,6 +20,79 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "AllowPutMetricsForConnectNamespace"
+        },
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "iam:AWSServiceName": "profile.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/profile.amazonaws.com/AWSServiceRoleForProfile_*",
+          "Sid": "AllowCustomerProfilesServiceLinkedRoleCreation"
+        },
+        {
+          "Action": "kms:CreateGrant",
+          "Condition": {
+            "Bool": {
+              "kms:GrantIsForAWSResource": "true"
+            },
+            "ForAllValues:StringEquals": {
+              "kms:EncryptionContextKeys": [
+                "aws:profile:domain"
+              ],
+              "kms:GrantOperations": [
+                "Decrypt"
+              ]
+            },
+            "Null": {
+              "kms:EncryptionContextKeys": "false",
+              "kms:GrantOperations": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "kms:GrantConstraintType": "EncryptionContextSubset"
+            },
+            "StringLike": {
+              "kms:ViaService": "profile.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "AllowKmsGrantCreationForCustomerProfilesAppFlow"
+        },
+        {
+          "Action": "kms:CreateGrant",
+          "Condition": {
+            "Bool": {
+              "kms:GrantIsForAWSResource": "true"
+            },
+            "ForAllValues:StringEquals": {
+              "kms:EncryptionContextKeys": [
+                "aws:profile:domain"
+              ],
+              "kms:GrantOperations": [
+                "Decrypt",
+                "GenerateDataKey",
+                "RetireGrant"
+              ]
+            },
+            "Null": {
+              "kms:EncryptionContextKeys": "false",
+              "kms:GrantOperations": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "kms:GrantConstraintType": "EncryptionContextEquals"
+            },
+            "StringLike": {
+              "kms:ViaService": "profile.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "AllowKmsGrantCreationForCustomerProfilesDomain"
         },
         {
           "Action": "kms:CreateGrant",
@@ -164,6 +237,20 @@
               "aws:ResourceAccount": "${aws:PrincipalAccount}"
             },
             "StringLike": {
+              "kms:ViaService": "profile.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "AllowKmsKeyValidationForCustomerProfilesReplicaResources"
+        },
+        {
+          "Action": "kms:DescribeKey",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
               "kms:ViaService": [
                 "wisdom.*.amazonaws.com"
               ]
@@ -208,6 +295,31 @@
           "Effect": "Allow",
           "Resource": "arn:aws:app-integrations:*:*:application-association/*",
           "Sid": "AllowAppIntegrationsScopedToApplicationAssociations"
+        },
+        {
+          "Action": [
+            "kms:Decrypt",
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "kms:EncryptionContextKeys": [
+                "aws:profile:domain"
+              ]
+            },
+            "Null": {
+              "kms:EncryptionContextKeys": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
+              "kms:ViaService": "profile.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "AllowKmsCryptoForCustomerProfilesReplicaResources"
         },
         {
           "Action": [
@@ -262,6 +374,46 @@
           "Effect": "Allow",
           "Resource": "arn:aws:kms:*:*:key/*",
           "Sid": "AllowKmsCryptoForQinConnectReplicaKnowledgeBase"
+        },
+        {
+          "Action": [
+            "profile:CreateCalculatedAttributeDefinition",
+            "profile:CreateDomain",
+            "profile:CreateDomainLayout",
+            "profile:DeleteCalculatedAttributeDefinition",
+            "profile:DeleteDomain",
+            "profile:DeleteDomainLayout",
+            "profile:DeleteIntegration",
+            "profile:DeleteProfileObjectType",
+            "profile:GetCalculatedAttributeDefinition",
+            "profile:GetDomain",
+            "profile:GetDomainLayout",
+            "profile:GetDomainReplicaDefinition",
+            "profile:GetIntegration",
+            "profile:GetProfileObjectType",
+            "profile:ListCalculatedAttributeDefinitions",
+            "profile:ListDomainLayouts",
+            "profile:ListProfileObjectTypes",
+            "profile:ListTagsForResource",
+            "profile:PutIntegration",
+            "profile:PutProfileObjectType",
+            "profile:TagResource",
+            "profile:UntagResource",
+            "profile:UpdateCalculatedAttributeDefinition",
+            "profile:UpdateDomain",
+            "profile:UpdateDomainLayout"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:profile:*:*:/domains/*",
+            "arn:aws:profile:*:*:domains/*"
+          ],
+          "Sid": "AllowCustomerProfilesScopedToDomains"
         },
         {
           "Action": [
@@ -336,6 +488,12 @@
           "Sid": "AllowWisdomActions"
         },
         {
+          "Action": "profile:ListAccountIntegrations",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowCustomerProfilesListAccountIntegrations"
+        },
+        {
           "Action": [
             "app-integrations:ListApplicationAssociations",
             "app-integrations:ListApplications"
@@ -353,6 +511,7 @@
             "connect:*MetricData*",
             "connect:*RealtimeContact*",
             "connect:*UserData*",
+            "connect:AssociateCustomerProfilesDomain",
             "connect:BatchGetAttachedFileMetadata",
             "connect:ClaimPhoneNumber",
             "connect:CompleteAttachedFileUpload",
@@ -364,6 +523,7 @@
             "connect:DeleteAttachedFile",
             "connect:DeleteInstance",
             "connect:DeleteTrafficDistributionGroup",
+            "connect:DisassociateCustomerProfilesDomain",
             "connect:GetAttachedFile",
             "connect:GetFederationToken",
             "connect:GetTrafficDistribution",
@@ -414,7 +574,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v8"
+    "VersionId": "v9"
   },
-  "UpdateDate": "2026-11-06T19:27:07Z"
+  "UpdateDate": "2026-12-08T17:27:08Z"
 }
