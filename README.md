@@ -11,9 +11,9 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 482
-* Unique actions: 24294
-* Managed policies: 1644
+* Unique services: 483
+* Unique actions: 24318
+* Managed policies: 1646
 
 Most common managed policy name prefixes:
 
@@ -22,7 +22,7 @@ Most common managed policy name prefixes:
 | `arn:aws:iam::aws:policy/AWS*` | 437 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
 | `arn:aws:iam::aws:policy/aws-service-role/*` | 381 |
-| `arn:aws:iam::aws:policy/service-role/*` | 234 |
+| `arn:aws:iam::aws:policy/service-role/*` | 236 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
 
@@ -46,7 +46,7 @@ The following table summarises the AWS APIs.
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 44 |
 | [`lightsail`](services/lightsail.yml) | 161 | 0 | 0 |
-| [`iam`](services/iam.yml) | 159 | 0 | 66 |
+| [`iam`](services/iam.yml) | 159 | 0 | 67 |
 | [`ssm`](services/ssm.yml) | 140 | 0 | 26 |
 | [`lex`](services/lex.yml) | 139 | 2 | 13 |
 | [`redshift`](services/redshift.yml) | 133 | 0 | 35 |
@@ -124,7 +124,7 @@ The following table summarises the AWS APIs.
 | [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 78 |
 | [`qbusiness`](services/qbusiness.yml) | 55 | 0 | 38 |
 | [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 20 |
-| [`organizations`](services/organizations.yml) | 55 | 0 | 8 |
+| [`organizations`](services/organizations.yml) | 55 | 0 | 9 |
 | [`lakeformation`](services/lakeformation.yml) | 54 | 1 | 17 |
 | [`wafv2`](services/wafv2.yml) | 54 | 0 | 15 |
 | [`kms`](services/kms.yml) | 52 | 1 | 6 |
@@ -202,7 +202,7 @@ The following table summarises the AWS APIs.
 | [`rolesanywhere`](services/rolesanywhere.yml) | 30 | 0 | 0 |
 | [`lookoutmetrics`](services/lookoutmetrics.yml) | 30 | 0 | 0 |
 | [`timestream`](services/timestream.yml) | 29 | 1 | 8 |
-| [`mediaconvert`](services/mediaconvert.yml) | 29 | 0 | 3 |
+| [`mediaconvert`](services/mediaconvert.yml) | 29 | 0 | 5 |
 | [`voiceid`](services/voiceid.yml) | 29 | 0 | 2 |
 | [`detective`](services/detective.yml) | 28 | 1 | 8 |
 | [`cloudsearch`](services/cloudsearch.yml) | 28 | 1 | 4 |
@@ -247,7 +247,7 @@ The following table summarises the AWS APIs.
 | [`connect-campaigns`](services/connect-campaigns.yml) | 22 | 0 | 18 |
 | [`migrationhub-strategy`](services/migrationhub-strategy.yml) | 22 | 0 | 9 |
 | [`lookoutvision`](services/lookoutvision.yml) | 22 | 0 | 3 |
-| [`aws-marketplace`](services/aws-marketplace.yml) | 21 | 1 | 94 |
+| [`aws-marketplace`](services/aws-marketplace.yml) | 21 | 1 | 96 |
 | [`mgh`](services/mgh.yml) | 21 | 0 | 25 |
 | [`resource-explorer-2`](services/resource-explorer-2.yml) | 21 | 0 | 16 |
 | [`qldb`](services/qldb.yml) | 21 | 0 | 14 |
@@ -361,7 +361,7 @@ The following table summarises the AWS APIs.
 | [`application-cost-profiler`](services/application-cost-profiler.yml) | 0 | 6 | 0 |
 | [`awsssoportal`](services/awsssoportal.yml) | 0 | 4 | 0 |
 | [`bedrock-agentcore`](services/bedrock-agentcore.yml) | 0 | 0 | 279 |
-| [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 210 |
+| [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 211 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 113 |
 | [`odb`](services/odb.yml) | 0 | 0 | 96 |
@@ -431,6 +431,7 @@ The following table summarises the AWS APIs.
 | [`monitron`](services/monitron.yml) | 0 | 0 | 18 |
 | [`elemental-support-cases`](services/elemental-support-cases.yml) | 0 | 0 | 17 |
 | [`ds-data`](services/ds-data.yml) | 0 | 0 | 17 |
+| [`cloudextensions`](services/cloudextensions.yml) | 0 | 0 | 17 |
 | [`bugbust`](services/bugbust.yml) | 0 | 0 | 17 |
 | [`nova-act`](services/nova-act.yml) | 0 | 0 | 16 |
 | [`groundtruthlabeling`](services/groundtruthlabeling.yml) | 0 | 0 | 16 |
@@ -523,14 +524,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4137 |
-| `Get` | 3761 |
-| `Delete` | 2772 |
-| `Create` | 2626 |
-| `Update` | 2287 |
+| `List` | 4142 |
+| `Get` | 3766 |
+| `Delete` | 2774 |
+| `Create` | 2628 |
+| `Update` | 2290 |
 | `Describe` | 2005 |
 | `Put` | 668 |
-| `Start` | 611 |
+| `Start` | 612 |
 | `Batch` | 355 |
-| `Tag` | 339 |
+| `Tag` | 340 |
 

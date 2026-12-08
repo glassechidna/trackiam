@@ -1,0 +1,53 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/service-role/AWSGlueCatalogSyncServiceRole",
+  "CreateDate": "2026-12-07T17:17:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/service-role/",
+  "PolicyId": "ANPAZKAPJZG4FYLNU7TU6",
+  "PolicyName": "AWSGlueCatalogSyncServiceRole",
+  "PolicyVersion": {
+    "CreateDate": "2026-12-07T17:17:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "glue:GetCatalog",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:glue:*:*:catalog",
+            "arn:aws:glue:*:*:catalog/*"
+          ],
+          "Sid": "ReadFederatedCatalog"
+        },
+        {
+          "Action": "glue:PostLineageEvent",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PublishLineageEvents"
+        },
+        {
+          "Action": [
+            "logs:CreateLogGroup",
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:logs:*:*:log-group:/aws-glue/crawlers",
+            "arn:aws:logs:*:*:log-group:/aws-glue/crawlers:*"
+          ],
+          "Sid": "WriteCrawlerLogs"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-12-07T17:17:08Z"
+}

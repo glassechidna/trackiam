@@ -1,0 +1,44 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/service-role/AWSPaymentsManagerServiceRolePolicy",
+  "CreateDate": "2026-12-07T18:27:07Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/service-role/",
+  "PolicyId": "ANPAZKAPJZG4K3D2QFJFL",
+  "PolicyName": "AWSPaymentsManagerServiceRolePolicy",
+  "PolicyVersion": {
+    "CreateDate": "2026-12-07T18:27:07Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": [
+            "invoicing:ListInvoiceSummaries",
+            "payments:GetPaymentStatus"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BillingAndPaymentsRead"
+        },
+        {
+          "Action": [
+            "support:AddAttachmentsToSet",
+            "support:AddCommunicationToCase",
+            "support:CreateCase",
+            "support:DescribeCases",
+            "support:DescribeCreateCaseOptions",
+            "support:DescribeServices",
+            "support:DescribeSeverityLevels",
+            "support:UploadAttachment"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "SupportCases"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-12-07T18:27:07Z"
+}

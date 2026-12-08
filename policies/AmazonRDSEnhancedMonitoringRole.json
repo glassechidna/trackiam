@@ -1,18 +1,19 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole",
   "CreateDate": "2015-11-11T19:58:29Z",
-  "DefaultVersionId": "v1",
+  "DefaultVersionId": "v2",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAJV7BS425S4PTSSVGK",
   "PolicyName": "AmazonRDSEnhancedMonitoringRole",
   "PolicyVersion": {
-    "CreateDate": "2015-11-11T19:58:29Z",
+    "CreateDate": "2026-12-07T19:17:07Z",
     "Document": {
       "Statement": [
         {
           "Action": [
             "logs:CreateLogGroup",
+            "logs:DescribeLogStreams",
             "logs:PutRetentionPolicy"
           ],
           "Effect": "Allow",
@@ -38,7 +39,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v1"
+    "VersionId": "v2"
   },
-  "UpdateDate": "2015-11-11T19:58:29Z"
+  "UpdateDate": "2026-12-07T19:17:07Z"
 }
