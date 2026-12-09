@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSTransformServerMigrationAgentPolicy",
   "CreateDate": "2026-08-06T15:27:14Z",
-  "DefaultVersionId": "v4",
+  "DefaultVersionId": "v5",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4KVIHBDOCE",
   "PolicyName": "AWSTransformServerMigrationAgentPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-12T06:37:07Z",
+    "CreateDate": "2026-12-09T07:57:06Z",
     "Document": {
       "Statement": [
         {
@@ -50,11 +50,48 @@
             }
           },
           "Effect": "Allow",
+          "Resource": "arn:aws:fsx:*:*:volume/*/*",
+          "Sid": "FsxViaMgnCreateVolume"
+        },
+        {
+          "Action": "fsx:CreateVolume",
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": [
+                "mgn.amazonaws.com"
+              ]
+            },
+            "Null": {
+              "aws:ResourceTag/AWSApplicationMigrationServiceManaged": "false"
+            },
+            "StringEquals": {
+              "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
           "Resource": [
-            "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+            "arn:aws:fsx:*:*:snapshot/*/*",
             "arn:aws:fsx:*:*:volume/*/*"
           ],
-          "Sid": "FsxViaMgnCreateVolume"
+          "Sid": "FsxViaMgnCreateVolumeCloneSource"
+        },
+        {
+          "Action": "fsx:CreateVolume",
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": [
+                "mgn.amazonaws.com"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+          "Sid": "FsxViaMgnCreateVolumeSvm"
         },
         {
           "Action": "mgn:StartRemoteSourceActionJob",
@@ -1080,6 +1117,39 @@
         },
         {
           "Action": [
+            "ssm:GetParameters"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:ViaAWSService": "true"
+            },
+            "StringEquals": {
+              "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ssm:*::parameter/aws/service/*",
+          "Sid": "SsmViaAwsServicePublicImageParameterReadOnly"
+        },
+        {
+          "Action": [
+            "ssm:GetParameters"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:ViaAWSService": "true"
+            },
+            "StringEquals": {
+              "aws:RequestedRegion": "${aws:PrincipalTag/TargetRegion}",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:ssm:*:*:parameter/*",
+          "Sid": "SsmViaAwsServiceImageParameterReadOnly"
+        },
+        {
+          "Action": [
             "ssm:ListDocuments"
           ],
           "Condition": {
@@ -1230,7 +1300,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v4"
+    "VersionId": "v5"
   },
-  "UpdateDate": "2026-11-12T06:37:07Z"
+  "UpdateDate": "2026-12-09T07:57:06Z"
 }

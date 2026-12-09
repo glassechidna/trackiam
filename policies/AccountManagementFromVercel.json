@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AccountManagementFromVercel",
   "CreateDate": "2025-12-11T16:34:19Z",
-  "DefaultVersionId": "v5",
+  "DefaultVersionId": "v6",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4JAHPPZRBR",
   "PolicyName": "AccountManagementFromVercel",
   "PolicyVersion": {
-    "CreateDate": "2026-10-08T13:47:08Z",
+    "CreateDate": "2026-12-09T14:17:06Z",
     "Document": {
       "Statement": [
         {
@@ -69,6 +69,28 @@
         },
         {
           "Action": [
+            "iam:AttachRolePolicy",
+            "iam:CreateRole",
+            "iam:DeleteRole",
+            "iam:DeleteRolePolicy",
+            "iam:DetachRolePolicy",
+            "iam:GetRole",
+            "iam:PutRolePolicy"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceTag/VercelInstallId": "${aws:PrincipalTag/VercelInstallId}",
+              "iam:PermissionsBoundary": [
+                "arn:aws:iam::partner:policy/permissions-boundary/vercel.com/VercelMarketplaceServiceRoleBoundary_2026_10_26"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/Vercel/Service_2026_10_26",
+          "Sid": "ManageServiceRole20261026"
+        },
+        {
+          "Action": [
             "iam:TagRole"
           ],
           "Condition": {
@@ -79,7 +101,8 @@
           "Effect": "Allow",
           "Resource": [
             "arn:aws:iam::*:role/Vercel/Service_2026_04_16",
-            "arn:aws:iam::*:role/Vercel/Service_2026_10_05"
+            "arn:aws:iam::*:role/Vercel/Service_2026_10_05",
+            "arn:aws:iam::*:role/Vercel/Service_2026_10_26"
           ],
           "Sid": "TagManageServiceRole"
         },
@@ -100,7 +123,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v5"
+    "VersionId": "v6"
   },
-  "UpdateDate": "2026-10-08T13:47:08Z"
+  "UpdateDate": "2026-12-09T14:17:06Z"
 }

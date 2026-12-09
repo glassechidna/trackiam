@@ -12,14 +12,14 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 484
-* Unique actions: 24349
-* Managed policies: 1647
+* Unique actions: 24350
+* Managed policies: 1648
 
 Most common managed policy name prefixes:
 
 | Policy ARN | Count |
 | ------ | ----- |
-| `arn:aws:iam::aws:policy/AWS*` | 437 |
+| `arn:aws:iam::aws:policy/AWS*` | 438 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
 | `arn:aws:iam::aws:policy/aws-service-role/*` | 382 |
 | `arn:aws:iam::aws:policy/service-role/*` | 236 |
@@ -37,7 +37,7 @@ The following table summarises the AWS APIs.
 | Service | Action/API pairs | APIs without actions | Actions without APIs |
 | ------ | ----- | ----- | ----- |
 | [`ec2`](services/ec2.yml) | 625 | 0 | 216 |
-| [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 166 |
+| [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 167 |
 | [`iot`](services/iot.yml) | 262 | 3 | 31 |
 | [`chime`](services/chime.yml) | 259 | 0 | 57 |
 | [`connect`](services/connect.yml) | 256 | 0 | 141 |
@@ -75,7 +75,7 @@ The following table summarises the AWS APIs.
 | [`iotsitewise`](services/iotsitewise.yml) | 84 | 0 | 67 |
 | [`workmail`](services/workmail.yml) | 84 | 0 | 42 |
 | [`omics`](services/omics.yml) | 82 | 0 | 26 |
-| [`cloudformation`](services/cloudformation.yml) | 82 | 0 | 22 |
+| [`cloudformation`](services/cloudformation.yml) | 82 | 0 | 25 |
 | [`waf-regional`](services/waf-regional.yml) | 81 | 0 | 0 |
 | [`macie2`](services/macie2.yml) | 81 | 0 | 0 |
 | [`securityhub`](services/securityhub.yml) | 79 | 0 | 62 |
@@ -87,7 +87,7 @@ The following table summarises the AWS APIs.
 | [`appstream`](services/appstream.yml) | 75 | 0 | 15 |
 | [`elasticache`](services/elasticache.yml) | 75 | 0 | 2 |
 | [`rekognition`](services/rekognition.yml) | 75 | 0 | 1 |
-| [`logs`](services/logs.yml) | 74 | 0 | 62 |
+| [`logs`](services/logs.yml) | 74 | 0 | 59 |
 | [`guardduty`](services/guardduty.yml) | 74 | 0 | 30 |
 | [`opsworks`](services/opsworks.yml) | 74 | 0 | 0 |
 | [`sso`](services/sso.yml) | 73 | 0 | 53 |
@@ -525,14 +525,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4149 |
-| `Get` | 3772 |
-| `Delete` | 2774 |
+| `List` | 4148 |
+| `Get` | 3773 |
+| `Delete` | 2775 |
 | `Create` | 2629 |
-| `Update` | 2291 |
+| `Update` | 2292 |
 | `Describe` | 2007 |
-| `Put` | 669 |
+| `Put` | 670 |
 | `Start` | 616 |
-| `Batch` | 358 |
+| `Batch` | 356 |
 | `Tag` | 340 |
 

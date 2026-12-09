@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/AWSApplicationMigrationFSxProxyPolicy",
   "CreateDate": "2026-05-31T13:12:14Z",
-  "DefaultVersionId": "v3",
+  "DefaultVersionId": "v4",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAZKAPJZG4NQPHG73TS",
   "PolicyName": "AWSApplicationMigrationFSxProxyPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-10-25T09:47:07Z",
+    "CreateDate": "2026-12-09T08:37:07Z",
     "Document": {
       "Statement": [
         {
@@ -123,6 +123,7 @@
         },
         {
           "Action": [
+            "fsx:DescribeFileSystems",
             "fsx:DescribeSnapshots",
             "fsx:DescribeStorageVirtualMachines",
             "fsx:DescribeVolumes"
@@ -135,7 +136,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v3"
+    "VersionId": "v4"
   },
-  "UpdateDate": "2026-10-25T09:47:07Z"
+  "UpdateDate": "2026-12-09T08:37:07Z"
 }
