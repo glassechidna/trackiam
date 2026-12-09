@@ -1,17 +1,32 @@
 {
   "Arn": "arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess",
   "CreateDate": "2020-03-07T00:11:02Z",
-  "DefaultVersionId": "v9",
+  "DefaultVersionId": "v10",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4FI27MEARJ",
   "PolicyName": "ComputeOptimizerReadOnlyAccess",
   "PolicyVersion": {
-    "CreateDate": "2024-11-20T21:08:59Z",
+    "CreateDate": "2026-12-08T22:57:08Z",
     "Document": {
       "Statement": [
         {
           "Action": [
+            "aco-automation:GetAutomationEvent",
+            "aco-automation:GetAutomationRule",
+            "aco-automation:GetEnrollmentConfiguration",
+            "aco-automation:ListAccounts",
+            "aco-automation:ListAutomationEventSteps",
+            "aco-automation:ListAutomationEventSummaries",
+            "aco-automation:ListAutomationEvents",
+            "aco-automation:ListAutomationRulePreview",
+            "aco-automation:ListAutomationRulePreviewSummaries",
+            "aco-automation:ListAutomationRules",
+            "aco-automation:ListOrganizationEnrollmentConfigurations",
+            "aco-automation:ListOrganizationalUnits",
+            "aco-automation:ListRecommendedActionSummaries",
+            "aco-automation:ListRecommendedActions",
+            "aco-automation:ListTagsForResource",
             "autoscaling:DescribeAutoScalingGroups",
             "autoscaling:DescribeAutoScalingInstances",
             "cloudwatch:GetMetricData",
@@ -40,7 +55,13 @@
             "lambda:ListProvisionedConcurrencyConfigs",
             "organizations:DescribeAccount",
             "organizations:DescribeOrganization",
+            "organizations:DescribeOrganizationalUnit",
             "organizations:ListAccounts",
+            "organizations:ListAccountsForParent",
+            "organizations:ListDelegatedAdministrators",
+            "organizations:ListOrganizationalUnitsForParent",
+            "organizations:ListRoots",
+            "pi:GetResourceMetrics",
             "rds:DescribeDBClusters",
             "rds:DescribeDBInstances"
           ],
@@ -52,7 +73,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v9"
+    "VersionId": "v10"
   },
-  "UpdateDate": "2024-11-20T21:08:59Z"
+  "UpdateDate": "2026-12-08T22:57:08Z"
 }

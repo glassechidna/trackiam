@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 484
-* Unique actions: 24342
+* Unique actions: 24349
 * Managed policies: 1647
 
 Most common managed policy name prefixes:
@@ -121,7 +121,7 @@ The following table summarises the AWS APIs.
 | [`elasticmapreduce`](services/elasticmapreduce.yml) | 56 | 0 | 34 |
 | [`eks`](services/eks.yml) | 56 | 0 | 18 |
 | [`globalaccelerator`](services/globalaccelerator.yml) | 56 | 0 | 0 |
-| [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 78 |
+| [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 82 |
 | [`qbusiness`](services/qbusiness.yml) | 55 | 0 | 38 |
 | [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 20 |
 | [`organizations`](services/organizations.yml) | 55 | 0 | 9 |
@@ -172,7 +172,7 @@ The following table summarises the AWS APIs.
 | [`shield`](services/shield.yml) | 36 | 0 | 4 |
 | [`entityresolution`](services/entityresolution.yml) | 36 | 0 | 4 |
 | [`sms`](services/sms.yml) | 35 | 0 | 2 |
-| [`cases`](services/cases.yml) | 34 | 0 | 9 |
+| [`cases`](services/cases.yml) | 34 | 0 | 11 |
 | [`ram`](services/ram.yml) | 34 | 0 | 5 |
 | [`m2`](services/m2.yml) | 34 | 0 | 3 |
 | [`route53domains`](services/route53domains.yml) | 34 | 0 | 2 |
@@ -407,10 +407,10 @@ The following table summarises the AWS APIs.
 | [`s3express`](services/s3express.yml) | 0 | 0 | 28 |
 | [`one`](services/one.yml) | 0 | 0 | 28 |
 | [`transform`](services/transform.yml) | 0 | 0 | 27 |
+| [`invoicing`](services/invoicing.yml) | 0 | 0 | 27 |
 | [`end-user-messaging`](services/end-user-messaging.yml) | 0 | 0 | 27 |
 | [`aco-automation`](services/aco-automation.yml) | 0 | 0 | 27 |
 | [`s3-object-lambda`](services/s3-object-lambda.yml) | 0 | 0 | 26 |
-| [`invoicing`](services/invoicing.yml) | 0 | 0 | 26 |
 | [`user-subscriptions`](services/user-subscriptions.yml) | 0 | 0 | 25 |
 | [`security-ir`](services/security-ir.yml) | 0 | 0 | 25 |
 | [`s3files`](services/s3files.yml) | 0 | 0 | 25 |
@@ -525,14 +525,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4148 |
-| `Get` | 3768 |
+| `List` | 4149 |
+| `Get` | 3772 |
 | `Delete` | 2774 |
 | `Create` | 2629 |
 | `Update` | 2291 |
 | `Describe` | 2007 |
-| `Put` | 668 |
-| `Start` | 615 |
+| `Put` | 669 |
+| `Start` | 616 |
 | `Batch` | 358 |
 | `Tag` | 340 |
 
