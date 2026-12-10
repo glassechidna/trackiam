@@ -2,19 +2,32 @@ Actions:
 
   # actions with no corresponding API
   - Name: continuum:AssociateCollector
+  - Name: continuum:BatchDeletePentests
+  - Name: continuum:BatchGetPentestFindings
+  - Name: continuum:BatchGetPentestJobContentMetadata
+  - Name: continuum:BatchGetPentestJobTasks
+  - Name: continuum:BatchGetPentestJobs
+  - Name: continuum:BatchGetPentestLoginValidationRuns
+  - Name: continuum:BatchGetPentestThreatModelRuns
+  - Name: continuum:BatchGetPentestThreats
+  - Name: continuum:BatchGetPentests
+  - Name: continuum:BatchGetTargetDomains
   - Name: continuum:CreateCodeFinding
   - Name: continuum:CreateCodeScan
   - Name: continuum:CreateCollector
   - Name: continuum:CreateEnvironment
   - Name: continuum:CreateIntegration
   - Name: continuum:CreatePackageDecision
+  - Name: continuum:CreatePentest
   - Name: continuum:CreateSupplyChainPolicy
   - Name: continuum:CreateSupplyChainPolicyException
+  - Name: continuum:CreateTargetDomain
   - Name: continuum:DeleteCollector
   - Name: continuum:DeleteEnvironment
   - Name: continuum:DeleteIntegration
   - Name: continuum:DeleteSupplyChainPolicy
   - Name: continuum:DeleteSupplyChainPolicyException
+  - Name: continuum:DeleteTargetDomain
   - Name: continuum:DisassociateCollector
   - Name: continuum:GetCodeFinding
   - Name: continuum:GetCodeIssue
@@ -41,15 +54,39 @@ Actions:
   - Name: continuum:ListEnvironments
   - Name: continuum:ListIntegrations
   - Name: continuum:ListPackageDecisions
+  - Name: continuum:ListPentestActorMessages
+  - Name: continuum:ListPentestDiscoveredDomains
+  - Name: continuum:ListPentestDiscoveredEndpoints
+  - Name: continuum:ListPentestFindings
+  - Name: continuum:ListPentestIntegratedResources
+  - Name: continuum:ListPentestJobTasks
+  - Name: continuum:ListPentestJobs
+  - Name: continuum:ListPentestResourcesFromIntegration
+  - Name: continuum:ListPentestThreatModelRuns
+  - Name: continuum:ListPentestThreats
+  - Name: continuum:ListPentests
   - Name: continuum:ListSupplyChainPolicies
   - Name: continuum:ListSupplyChainPolicyExceptions
   - Name: continuum:ListTagsForResource
+  - Name: continuum:ListTargetDomains
   - Name: continuum:PutResourcePolicy
   - Name: continuum:StartIntegrationAuthorization
+  - Name: continuum:StartPentestCodeRemediation
+  - Name: continuum:StartPentestJob
+  - Name: continuum:StartPentestLoginValidationRun
+  - Name: continuum:StartPentestThreatModelRun
+  - Name: continuum:StopPentestJob
+  - Name: continuum:StopPentestThreatModelRun
   - Name: continuum:TagResource
   - Name: continuum:UntagResource
   - Name: continuum:UpdateCollector
   - Name: continuum:UpdateEnvironment
   - Name: continuum:UpdateIntegration
+  - Name: continuum:UpdatePentest
+  - Name: continuum:UpdatePentestDiscoveredDomains
+  - Name: continuum:UpdatePentestFinding
+  - Name: continuum:UpdatePentestIntegratedResources
   - Name: continuum:UpdateSupplyChainPolicy
   - Name: continuum:UpdateSupplyChainPolicyException
+  - Name: continuum:UpdateTargetDomain
+  - Name: continuum:VerifyTargetDomain

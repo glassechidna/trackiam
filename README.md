@@ -11,8 +11,8 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 484
-* Unique actions: 24350
+* Unique services: 486
+* Unique actions: 24427
 * Managed policies: 1648
 
 Most common managed policy name prefixes:
@@ -364,9 +364,10 @@ The following table summarises the AWS APIs.
 | [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 211 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 113 |
-| [`odb`](services/odb.yml) | 0 | 0 | 96 |
+| [`odb`](services/odb.yml) | 0 | 0 | 98 |
 | [`assurance`](services/assurance.yml) | 0 | 0 | 96 |
 | [`a4b`](services/a4b.yml) | 0 | 0 | 96 |
+| [`continuum`](services/continuum.yml) | 0 | 0 | 89 |
 | [`amplifygen3`](services/amplifygen3.yml) | 0 | 0 | 89 |
 | [`iotmanagedintegrations`](services/iotmanagedintegrations.yml) | 0 | 0 | 83 |
 | [`aws-external-anthropic`](services/aws-external-anthropic.yml) | 0 | 0 | 83 |
@@ -381,7 +382,6 @@ The following table summarises the AWS APIs.
 | [`health-agent`](services/health-agent.yml) | 0 | 0 | 56 |
 | [`route53globalresolver`](services/route53globalresolver.yml) | 0 | 0 | 54 |
 | [`q`](services/q.yml) | 0 | 0 | 54 |
-| [`continuum`](services/continuum.yml) | 0 | 0 | 52 |
 | [`wickr`](services/wickr.yml) | 0 | 0 | 48 |
 | [`network-security-manager`](services/network-security-manager.yml) | 0 | 0 | 48 |
 | [`finops-agent`](services/finops-agent.yml) | 0 | 0 | 48 |
@@ -395,6 +395,7 @@ The following table summarises the AWS APIs.
 | [`neptune-graph`](services/neptune-graph.yml) | 0 | 0 | 38 |
 | [`bedrock-mantle`](services/bedrock-mantle.yml) | 0 | 0 | 38 |
 | [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 37 |
+| [`coda`](services/coda.yml) | 0 | 0 | 37 |
 | [`bcm-pricing-calculator`](services/bcm-pricing-calculator.yml) | 0 | 0 | 37 |
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
@@ -516,6 +517,7 @@ The following table summarises the AWS APIs.
 | [`inspector-scan`](services/inspector-scan.yml) | 0 | 0 | 1 |
 | [`elemental-support-content`](services/elemental-support-content.yml) | 0 | 0 | 1 |
 | [`codeguru`](services/codeguru.yml) | 0 | 0 | 1 |
+| [`coda-access`](services/coda-access.yml) | 0 | 0 | 1 |
 | [`bcm-recommended-actions`](services/bcm-recommended-actions.yml) | 0 | 0 | 1 |
 | [`arsenal`](services/arsenal.yml) | 0 | 0 | 1 |
 | [`agent-discovery`](services/agent-discovery.yml) | 0 | 0 | 1 |
@@ -525,14 +527,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4148 |
-| `Get` | 3773 |
-| `Delete` | 2775 |
-| `Create` | 2629 |
-| `Update` | 2292 |
+| `List` | 4168 |
+| `Get` | 3781 |
+| `Delete` | 2779 |
+| `Create` | 2636 |
+| `Update` | 2300 |
 | `Describe` | 2007 |
-| `Put` | 670 |
-| `Start` | 616 |
-| `Batch` | 356 |
-| `Tag` | 340 |
+| `Put` | 671 |
+| `Start` | 621 |
+| `Batch` | 366 |
+| `Tag` | 341 |
 
