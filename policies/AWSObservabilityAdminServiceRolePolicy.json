@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSObservabilityAdminServiceRolePolicy",
   "CreateDate": "2024-11-27T19:36:07Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4MSF2FZK2R",
   "PolicyName": "AWSObservabilityAdminServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-07-14T22:42:17Z",
+    "CreateDate": "2026-12-10T22:27:07Z",
     "Document": {
       "Statement": [
         {
@@ -33,7 +33,9 @@
           "Condition": {
             "StringEquals": {
               "iam:PassedToService": [
-                "config.amazonaws.com"
+                "config.amazonaws.com",
+                "config.amazonaws.com.cn",
+                "config.c2s.ic.gov"
               ]
             }
           },
@@ -109,7 +111,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-07-14T22:42:17Z"
+  "UpdateDate": "2026-12-10T22:27:07Z"
 }

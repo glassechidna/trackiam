@@ -17,10 +17,14 @@ Actions:
   - Name: neptune-db:StartMLModelTransformJob
 
   # actions with no corresponding API
+  - Name: neptune-db:CancelExportJob
+  - Name: neptune-db:CancelIndexRebuild
   - Name: neptune-db:CancelQuery
   - Name: neptune-db:DeleteDataViaQuery
   - Name: neptune-db:DeleteStatistics
+  - Name: neptune-db:GetExportJobStatus
   - Name: neptune-db:GetGraphSummary
+  - Name: neptune-db:GetIndexRebuildStatus
   - Name: neptune-db:GetLoaderJobStatus
   - Name: neptune-db:GetMLDataProcessingJobStatus
   - Name: neptune-db:GetMLEndpointStatus
@@ -28,10 +32,15 @@ Actions:
   - Name: neptune-db:GetMLModelTransformJobStatus
   - Name: neptune-db:GetQueryStatus
   - Name: neptune-db:GetStatisticsStatus
+  - Name: neptune-db:GetStorageInfo
   - Name: neptune-db:GetStreamRecords
+  - Name: neptune-db:ListExportJobs
+  - Name: neptune-db:ListIndexRebuilds
   - Name: neptune-db:ManageStatistics
   - Name: neptune-db:ReadDataViaQuery
   - Name: neptune-db:ResetDatabase
+  - Name: neptune-db:StartExportJob
+  - Name: neptune-db:StartIndexRebuild
   - Name: neptune-db:WriteDataViaQuery
   - Name: neptune-db:connect
 

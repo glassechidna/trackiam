@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess",
   "CreateDate": "2018-09-20T20:42:07Z",
-  "DefaultVersionId": "v10",
+  "DefaultVersionId": "v11",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAIDPMLA3IUIOQCISJ4",
   "PolicyName": "ElasticLoadBalancingFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-10-09T19:27:08Z",
+    "CreateDate": "2026-12-10T19:17:08Z",
     "Document": {
       "Statement": [
         {
@@ -29,6 +29,11 @@
           "Action": "elasticloadbalancing:*",
           "Effect": "Allow",
           "Resource": "*"
+        },
+        {
+          "Action": "secretsmanager:CreateSecret",
+          "Effect": "Allow",
+          "Resource": "arn:aws:secretsmanager:*:*:secret:elasticloadbalancing-nlb!*"
         },
         {
           "Action": [
@@ -66,7 +71,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v10"
+    "VersionId": "v11"
   },
-  "UpdateDate": "2026-10-09T19:27:08Z"
+  "UpdateDate": "2026-12-10T19:17:08Z"
 }

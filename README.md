@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 486
-* Unique actions: 24427
+* Unique actions: 24452
 * Managed policies: 1648
 
 Most common managed policy name prefixes:
@@ -67,7 +67,7 @@ The following table summarises the AWS APIs.
 | [`backup`](services/backup.yml) | 91 | 0 | 32 |
 | [`storagegateway`](services/storagegateway.yml) | 90 | 0 | 8 |
 | [`workspaces`](services/workspaces.yml) | 88 | 0 | 56 |
-| [`es`](services/es.yml) | 87 | 0 | 51 |
+| [`es`](services/es.yml) | 87 | 0 | 59 |
 | [`sms-voice`](services/sms-voice.yml) | 87 | 0 | 28 |
 | [`proton`](services/proton.yml) | 87 | 0 | 24 |
 | [`networkmanager`](services/networkmanager.yml) | 85 | 0 | 49 |
@@ -105,7 +105,7 @@ The following table summarises the AWS APIs.
 | [`forecast`](services/forecast.yml) | 65 | 0 | 5 |
 | [`autoscaling`](services/autoscaling.yml) | 65 | 0 | 3 |
 | [`appsync`](services/appsync.yml) | 64 | 0 | 23 |
-| [`lambda`](services/lambda.yml) | 63 | 3 | 93 |
+| [`lambda`](services/lambda.yml) | 63 | 3 | 97 |
 | [`ivs`](services/ivs.yml) | 63 | 0 | 20 |
 | [`directconnect`](services/directconnect.yml) | 63 | 0 | 10 |
 | [`auditmanager`](services/auditmanager.yml) | 62 | 0 | 0 |
@@ -272,7 +272,7 @@ The following table summarises the AWS APIs.
 | [`mediapackage-vod`](services/mediapackage-vod.yml) | 17 | 0 | 0 |
 | [`ivschat`](services/ivschat.yml) | 17 | 0 | 0 |
 | [`elastictranscoder`](services/elastictranscoder.yml) | 17 | 0 | 0 |
-| [`neptune-db`](services/neptune-db.yml) | 16 | 24 | 17 |
+| [`neptune-db`](services/neptune-db.yml) | 16 | 24 | 26 |
 | [`support`](services/support.yml) | 16 | 0 | 24 |
 | [`emr-serverless`](services/emr-serverless.yml) | 16 | 0 | 9 |
 | [`kafkaconnect`](services/kafkaconnect.yml) | 16 | 0 | 5 |
@@ -400,8 +400,8 @@ The following table summarises the AWS APIs.
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
 | [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 35 |
+| [`dsql`](services/dsql.yml) | 0 | 0 | 33 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
-| [`dsql`](services/dsql.yml) | 0 | 0 | 31 |
 | [`honeycode`](services/honeycode.yml) | 0 | 0 | 30 |
 | [`gameliftstreams`](services/gameliftstreams.yml) | 0 | 0 | 30 |
 | [`codecatalyst`](services/codecatalyst.yml) | 0 | 0 | 30 |
@@ -419,8 +419,8 @@ The following table summarises the AWS APIs.
 | [`arc-region-switch`](services/arc-region-switch.yml) | 0 | 0 | 25 |
 | [`agentaccess-mcp`](services/agentaccess-mcp.yml) | 0 | 0 | 25 |
 | [`vendor-insights`](services/vendor-insights.yml) | 0 | 0 | 24 |
+| [`s3vectors`](services/s3vectors.yml) | 0 | 0 | 24 |
 | [`evs`](services/evs.yml) | 0 | 0 | 24 |
-| [`s3vectors`](services/s3vectors.yml) | 0 | 0 | 22 |
 | [`backup-storage`](services/backup-storage.yml) | 0 | 0 | 21 |
 | [`signin`](services/signin.yml) | 0 | 0 | 20 |
 | [`pcs`](services/pcs.yml) | 0 | 0 | 20 |
@@ -527,14 +527,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4168 |
-| `Get` | 3781 |
-| `Delete` | 2779 |
-| `Create` | 2636 |
-| `Update` | 2300 |
+| `List` | 4172 |
+| `Get` | 3788 |
+| `Delete` | 2781 |
+| `Create` | 2640 |
+| `Update` | 2302 |
 | `Describe` | 2007 |
-| `Put` | 671 |
-| `Start` | 621 |
+| `Put` | 672 |
+| `Start` | 623 |
 | `Batch` | 366 |
 | `Tag` | 341 |
 
