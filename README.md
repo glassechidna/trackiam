@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 486
-* Unique actions: 24452
+* Unique actions: 24453
 * Managed policies: 1648
 
 Most common managed policy name prefixes:
@@ -41,7 +41,7 @@ The following table summarises the AWS APIs.
 | [`iot`](services/iot.yml) | 262 | 3 | 31 |
 | [`chime`](services/chime.yml) | 259 | 0 | 57 |
 | [`connect`](services/connect.yml) | 256 | 0 | 141 |
-| [`glue`](services/glue.yml) | 214 | 4 | 135 |
+| [`glue`](services/glue.yml) | 214 | 4 | 136 |
 | [`ses`](services/ses.yml) | 193 | 0 | 41 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 44 |
