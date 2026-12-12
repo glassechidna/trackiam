@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/CloudWatchOmniSpaceAccessPolicy",
   "CreateDate": "2026-09-22T01:47:07Z",
-  "DefaultVersionId": "v7",
+  "DefaultVersionId": "v8",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4PASQMIJJI",
   "PolicyName": "CloudWatchOmniSpaceAccessPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-12-10T20:47:07Z",
+    "CreateDate": "2026-12-11T23:27:08Z",
     "Document": {
       "Statement": [
         {
@@ -105,10 +105,8 @@
             "ArnLike": {
               "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
             },
-            "ForAnyValue:StringEquals": {
-              "aws:CalledVia": "cloudwatch.amazonaws.com"
-            },
             "StringEquals": {
+              "aws:CalledViaLast": "cloudwatch.amazonaws.com",
               "aws:ResourceAccount": "${aws:PrincipalAccount}"
             }
           },
@@ -122,10 +120,8 @@
             "ArnLike": {
               "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
             },
-            "ForAnyValue:StringEquals": {
-              "aws:CalledVia": "cloudwatch.amazonaws.com"
-            },
             "StringEquals": {
+              "aws:CalledViaLast": "cloudwatch.amazonaws.com",
               "aws:ResourceAccount": "${aws:PrincipalAccount}"
             }
           },
@@ -183,8 +179,8 @@
         {
           "Action": "iam:GetRoleTemplateVersion",
           "Condition": {
-            "ForAnyValue:StringEquals": {
-              "aws:CalledVia": "cloudwatch.amazonaws.com"
+            "StringEquals": {
+              "aws:CalledViaLast": "cloudwatch.amazonaws.com"
             }
           },
           "Effect": "Allow",
@@ -194,8 +190,8 @@
         {
           "Action": "iam:GetRoleTemplateVersion",
           "Condition": {
-            "ForAnyValue:StringEquals": {
-              "aws:CalledVia": "cloudwatch.amazonaws.com"
+            "StringEquals": {
+              "aws:CalledViaLast": "cloudwatch.amazonaws.com"
             }
           },
           "Effect": "Allow",
@@ -591,10 +587,8 @@
             "ArnLike": {
               "iam:RoleTemplateARN": "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchExternalAgentIntegrationRoleTemplate:*"
             },
-            "ForAnyValue:StringEquals": {
-              "aws:CalledVia": "cloudwatch.amazonaws.com"
-            },
             "StringEquals": {
+              "aws:CalledViaLast": "cloudwatch.amazonaws.com",
               "aws:ResourceAccount": "${aws:PrincipalAccount}"
             }
           },
@@ -1087,7 +1081,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v7"
+    "VersionId": "v8"
   },
-  "UpdateDate": "2026-12-10T20:47:07Z"
+  "UpdateDate": "2026-12-11T23:27:08Z"
 }
