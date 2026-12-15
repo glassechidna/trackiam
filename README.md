@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 486
-* Unique actions: 24453
+* Unique actions: 24456
 * Managed policies: 1648
 
 Most common managed policy name prefixes:
@@ -72,9 +72,9 @@ The following table summarises the AWS APIs.
 | [`proton`](services/proton.yml) | 87 | 0 | 24 |
 | [`networkmanager`](services/networkmanager.yml) | 85 | 0 | 49 |
 | [`comprehend`](services/comprehend.yml) | 85 | 0 | 0 |
-| [`iotsitewise`](services/iotsitewise.yml) | 84 | 0 | 67 |
+| [`iotsitewise`](services/iotsitewise.yml) | 84 | 0 | 69 |
 | [`workmail`](services/workmail.yml) | 84 | 0 | 42 |
-| [`omics`](services/omics.yml) | 82 | 0 | 26 |
+| [`omics`](services/omics.yml) | 82 | 0 | 27 |
 | [`cloudformation`](services/cloudformation.yml) | 82 | 0 | 25 |
 | [`waf-regional`](services/waf-regional.yml) | 81 | 0 | 0 |
 | [`macie2`](services/macie2.yml) | 81 | 0 | 0 |
@@ -529,7 +529,7 @@ Most common action prefixes:
 | ------ | ----- |
 | `List` | 4172 |
 | `Get` | 3788 |
-| `Delete` | 2781 |
+| `Delete` | 2782 |
 | `Create` | 2640 |
 | `Update` | 2302 |
 | `Describe` | 2007 |
