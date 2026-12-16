@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
   "CreateDate": "2026-11-06T00:37:07Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4NMVABALFW",
   "PolicyName": "AWSCompromisedKeyQuarantineV4",
   "PolicyVersion": {
-    "CreateDate": "2026-11-09T22:27:07Z",
+    "CreateDate": "2026-12-15T18:07:08Z",
     "Document": {
       "Statement": [
         {
@@ -39,10 +39,22 @@
             "autoscaling:DeleteAutoScalingGroup",
             "autoscaling:SetDesiredCapacity",
             "autoscaling:UpdateAutoScalingGroup",
+            "aws-external-anthropic:AssumeConsole",
+            "aws-external-anthropic:CallWithBearerToken",
+            "aws-external-anthropic:CreateBatchInference",
+            "aws-external-anthropic:CreateInference",
             "aws-marketplace:AcceptAgreementApprovalRequest",
+            "aws-marketplace:AcceptAgreementCancellationRequest",
+            "aws-marketplace:AcceptAgreementPaymentRequest",
+            "aws-marketplace:CancelAgreement",
+            "aws-marketplace:RejectAgreementCancellationRequest",
+            "aws-marketplace:RejectAgreementPaymentRequest",
             "aws-marketplace:Subscribe",
+            "aws-marketplace:Unsubscribe",
+            "aws-marketplace:UpdatePurchaseOrders",
             "backup:DeleteBackupVault",
             "backup:DeleteRecoveryPoint",
+            "bedrock-agentcore:InvokeHarness",
             "bedrock-mantle:ArchiveProject",
             "bedrock-mantle:Associate*",
             "bedrock-mantle:CallWithBearerToken",
@@ -57,9 +69,13 @@
             "bedrock:CallWithBearerToken",
             "bedrock:CreateFoundationModelAgreement",
             "bedrock:CreateModelInvocationJob",
+            "bedrock:InvokeAgent",
+            "bedrock:InvokeFlow",
             "bedrock:InvokeModel",
             "bedrock:InvokeModelWithResponseStream",
             "bedrock:PutFoundationModelEntitlement",
+            "bedrock:RetrieveAndGenerate",
+            "bedrock:StartFlowExecution",
             "cloudformation:DeleteStack",
             "cloudtrail:DeleteTrail",
             "cloudtrail:LookupEvents",
@@ -248,7 +264,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-11-09T22:27:07Z"
+  "UpdateDate": "2026-12-15T18:07:08Z"
 }

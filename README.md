@@ -11,9 +11,9 @@ having this idea and being gracious about me shamelessly ripping it off.
 	
 # Stats
 
-* Unique services: 486
-* Unique actions: 24456
-* Managed policies: 1648
+* Unique services: 487
+* Unique actions: 24571
+* Managed policies: 1649
 
 Most common managed policy name prefixes:
 
@@ -21,7 +21,7 @@ Most common managed policy name prefixes:
 | ------ | ----- |
 | `arn:aws:iam::aws:policy/AWS*` | 438 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
-| `arn:aws:iam::aws:policy/aws-service-role/*` | 382 |
+| `arn:aws:iam::aws:policy/aws-service-role/*` | 383 |
 | `arn:aws:iam::aws:policy/service-role/*` | 236 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
@@ -121,7 +121,7 @@ The following table summarises the AWS APIs.
 | [`elasticmapreduce`](services/elasticmapreduce.yml) | 56 | 0 | 34 |
 | [`eks`](services/eks.yml) | 56 | 0 | 18 |
 | [`globalaccelerator`](services/globalaccelerator.yml) | 56 | 0 | 0 |
-| [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 82 |
+| [`resiliencehub`](services/resiliencehub.yml) | 55 | 0 | 87 |
 | [`qbusiness`](services/qbusiness.yml) | 55 | 0 | 38 |
 | [`redshift-serverless`](services/redshift-serverless.yml) | 55 | 0 | 20 |
 | [`organizations`](services/organizations.yml) | 55 | 0 | 9 |
@@ -247,7 +247,7 @@ The following table summarises the AWS APIs.
 | [`connect-campaigns`](services/connect-campaigns.yml) | 22 | 0 | 18 |
 | [`migrationhub-strategy`](services/migrationhub-strategy.yml) | 22 | 0 | 9 |
 | [`lookoutvision`](services/lookoutvision.yml) | 22 | 0 | 3 |
-| [`aws-marketplace`](services/aws-marketplace.yml) | 21 | 1 | 96 |
+| [`aws-marketplace`](services/aws-marketplace.yml) | 21 | 1 | 98 |
 | [`mgh`](services/mgh.yml) | 21 | 0 | 25 |
 | [`resource-explorer-2`](services/resource-explorer-2.yml) | 21 | 0 | 16 |
 | [`qldb`](services/qldb.yml) | 21 | 0 | 14 |
@@ -364,6 +364,7 @@ The following table summarises the AWS APIs.
 | [`partnercentral`](services/partnercentral.yml) | 0 | 0 | 211 |
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 113 |
+| [`q`](services/q.yml) | 0 | 0 | 103 |
 | [`odb`](services/odb.yml) | 0 | 0 | 98 |
 | [`assurance`](services/assurance.yml) | 0 | 0 | 96 |
 | [`a4b`](services/a4b.yml) | 0 | 0 | 96 |
@@ -381,7 +382,7 @@ The following table summarises the AWS APIs.
 | [`sso-directory`](services/sso-directory.yml) | 0 | 0 | 57 |
 | [`health-agent`](services/health-agent.yml) | 0 | 0 | 56 |
 | [`route53globalresolver`](services/route53globalresolver.yml) | 0 | 0 | 54 |
-| [`q`](services/q.yml) | 0 | 0 | 54 |
+| [`appmonetization`](services/appmonetization.yml) | 0 | 0 | 49 |
 | [`wickr`](services/wickr.yml) | 0 | 0 | 48 |
 | [`network-security-manager`](services/network-security-manager.yml) | 0 | 0 | 48 |
 | [`finops-agent`](services/finops-agent.yml) | 0 | 0 | 48 |
@@ -389,9 +390,9 @@ The following table summarises the AWS APIs.
 | [`apiportal`](services/apiportal.yml) | 0 | 0 | 46 |
 | [`notifications`](services/notifications.yml) | 0 | 0 | 44 |
 | [`rtbfabric`](services/rtbfabric.yml) | 0 | 0 | 43 |
+| [`social-messaging`](services/social-messaging.yml) | 0 | 0 | 41 |
 | [`payments`](services/payments.yml) | 0 | 0 | 40 |
 | [`appmesh-preview`](services/appmesh-preview.yml) | 0 | 0 | 39 |
-| [`social-messaging`](services/social-messaging.yml) | 0 | 0 | 38 |
 | [`neptune-graph`](services/neptune-graph.yml) | 0 | 0 | 38 |
 | [`bedrock-mantle`](services/bedrock-mantle.yml) | 0 | 0 | 38 |
 | [`elemental-inference`](services/elemental-inference.yml) | 0 | 0 | 37 |
@@ -400,6 +401,7 @@ The following table summarises the AWS APIs.
 | [`networkflowmonitor`](services/networkflowmonitor.yml) | 0 | 0 | 36 |
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
 | [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 35 |
+| [`end-user-messaging`](services/end-user-messaging.yml) | 0 | 0 | 34 |
 | [`dsql`](services/dsql.yml) | 0 | 0 | 33 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
 | [`honeycode`](services/honeycode.yml) | 0 | 0 | 30 |
@@ -409,7 +411,6 @@ The following table summarises the AWS APIs.
 | [`one`](services/one.yml) | 0 | 0 | 28 |
 | [`transform`](services/transform.yml) | 0 | 0 | 27 |
 | [`invoicing`](services/invoicing.yml) | 0 | 0 | 27 |
-| [`end-user-messaging`](services/end-user-messaging.yml) | 0 | 0 | 27 |
 | [`aco-automation`](services/aco-automation.yml) | 0 | 0 | 27 |
 | [`s3-object-lambda`](services/s3-object-lambda.yml) | 0 | 0 | 26 |
 | [`user-subscriptions`](services/user-subscriptions.yml) | 0 | 0 | 25 |
@@ -527,14 +528,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4172 |
-| `Get` | 3788 |
-| `Delete` | 2782 |
-| `Create` | 2640 |
-| `Update` | 2302 |
+| `List` | 4194 |
+| `Get` | 3815 |
+| `Delete` | 2796 |
+| `Create` | 2656 |
+| `Update` | 2314 |
 | `Describe` | 2007 |
-| `Put` | 672 |
+| `Put` | 677 |
 | `Start` | 623 |
 | `Batch` | 366 |
-| `Tag` | 341 |
+| `Tag` | 342 |
 

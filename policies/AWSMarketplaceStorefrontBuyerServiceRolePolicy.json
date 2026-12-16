@@ -1,0 +1,317 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplaceStorefrontBuyerServiceRolePolicy",
+  "CreateDate": "2026-12-15T19:07:08Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/aws-service-role/",
+  "PolicyId": "ANPAZKAPJZG4BDPSSKYQQ",
+  "PolicyName": "AWSMarketplaceStorefrontBuyerServiceRolePolicy",
+  "PolicyVersion": {
+    "CreateDate": "2026-12-15T19:07:08Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "aws-marketplace:StartChangeSet",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "catalog:ChangeType": [
+                "AllowProductProcurement",
+                "AssociateAudience",
+                "CreateBrandingSettings",
+                "CreateExperience",
+                "CreateProcurementPolicy",
+                "DenyProductProcurement",
+                "DisassociateAudience",
+                "RestrictExperience",
+                "ReviveExperience",
+                "UpdateBrandingSettings",
+                "UpdateExperience",
+                "UpdateProcurementPolicy"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*"
+          ],
+          "Sid": "PrivateMarketplaceChangeSetWrite"
+        },
+        {
+          "Action": "bcm-data-exports:CreateExport",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:bcm-data-exports:*:*:export/*",
+            "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+            "arn:aws:billing::*:billingview/*"
+          ],
+          "Sid": "BillingConnectorExportCreate"
+        },
+        {
+          "Action": "bcm-data-exports:GetTable",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+          "Sid": "BillingConnectorExportTableRead"
+        },
+        {
+          "Action": "bcm-data-exports:UpdateExport",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:bcm-data-exports:*:*:export/awsmarketplacestorefront-cur*",
+            "arn:aws:bcm-data-exports:*:*:table/COST_AND_USAGE_REPORT",
+            "arn:aws:billing::*:billingview/*"
+          ],
+          "Sid": "BillingConnectorExportUpdate"
+        },
+        {
+          "Action": [
+            "aws-marketplace:AcceptAgreementRequest",
+            "aws-marketplace:CreateAgreementRequest",
+            "aws-marketplace:GetAgreementApproval",
+            "aws-marketplace:GetAgreementRequest",
+            "aws-marketplace:GetAgreementRequestApprovalPlans",
+            "aws-marketplace:StartAgreementApprovals",
+            "aws-marketplace:UpdatePurchaseOrders"
+          ],
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws-marketplace:AgreementType": [
+                "PurchaseAgreement"
+              ]
+            },
+            "Null": {
+              "aws-marketplace:AgreementType": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BuyerAgreementWrite"
+        },
+        {
+          "Action": [
+            "aws-marketplace:DescribeAgreement",
+            "aws-marketplace:GetAgreementTerms",
+            "aws-marketplace:SearchAgreements"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws-marketplace:PartyType": "Acceptor"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BuyerAgreementRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:DescribeChangeSet"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace/ChangeSet/*",
+          "Sid": "PrivateMarketplaceChangeSetRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:DescribeEntity"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/Audience/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/BrandingSettings/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/ProcurementPolicy/*"
+          ],
+          "Sid": "PrivateMarketplaceEntityRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:DescribeEntity"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceOrgID": "${aws:PrincipalOrgID}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/Audience/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/BrandingSettings/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/Experience/*",
+            "arn:aws:aws-marketplace:*:*:AWSMarketplace/ProcurementPolicy/*"
+          ],
+          "Sid": "PrivateMarketplaceOrgSharedEntityRead"
+        },
+        {
+          "Action": [
+            "bcm-data-exports:DeleteExport",
+            "bcm-data-exports:GetExport"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:bcm-data-exports:*:*:export/awsmarketplacestorefront-cur*",
+          "Sid": "BillingConnectorExportReadDelete"
+        },
+        {
+          "Action": [
+            "bcm-data-exports:ListExports",
+            "ce:GetCostAndUsage",
+            "ce:ListCostAllocationTags",
+            "cur:PutReportDefinition",
+            "ec2:DescribeInstances",
+            "ec2:DescribeSnapshots",
+            "ec2:DescribeVolumes",
+            "ecs:DescribeTaskDefinition",
+            "ecs:ListClusters",
+            "ecs:ListTasks",
+            "eks:ListClusters",
+            "organizations:DescribeOrganization",
+            "organizations:ListAccounts"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BillingConnectorSameAccount"
+        },
+        {
+          "Action": [
+            "ecs:DescribeContainerInstances",
+            "ecs:DescribeTasks"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:ecs:*:*:container-instance/*",
+            "arn:aws:ecs:*:*:task/*"
+          ],
+          "Sid": "BillingConnectorECSInventoryRead"
+        },
+        {
+          "Action": [
+            "eks:DescribeAddon",
+            "eks:ListAddons"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:eks:*:*:addon/*/*/*",
+            "arn:aws:eks:*:*:cluster/*"
+          ],
+          "Sid": "BillingConnectorEKSAddonRead"
+        },
+        {
+          "Action": [
+            "events:DeleteRule",
+            "events:PutRule",
+            "events:PutTargets",
+            "events:RemoveTargets"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "events:ManagedBy": "storefront.marketplace.amazonaws.com",
+              "events:creatorAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerAgreementEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerDiscoveryEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerPrivateMarketplaceEvents"
+          ],
+          "Sid": "BuyerManagedRuleWrite"
+        },
+        {
+          "Action": [
+            "events:DescribeRule",
+            "events:ListTargetsByRule"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "events:creatorAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerAgreementEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerDiscoveryEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-BuyerPrivateMarketplaceEvents"
+          ],
+          "Sid": "BuyerManagedRuleRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:GetOffer",
+            "aws-marketplace:GetOfferSet",
+            "aws-marketplace:GetOfferTerms",
+            "aws-marketplace:GetProduct",
+            "aws-marketplace:ListPurchaseOptions"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+          ],
+          "Sid": "BuyerDiscoveryRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:ListEntities"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PrivateMarketplaceEntityList"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-12-15T19:07:08Z"
+}

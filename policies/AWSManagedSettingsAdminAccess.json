@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSManagedSettingsAdminAccess",
   "CreateDate": "2026-07-22T01:27:25Z",
-  "DefaultVersionId": "v10",
+  "DefaultVersionId": "v11",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4GA3LE2K77",
   "PolicyName": "AWSManagedSettingsAdminAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-18T18:57:08Z",
+    "CreateDate": "2026-12-15T20:27:07Z",
     "Document": {
       "Statement": [
         {
@@ -64,6 +64,17 @@
           "Effect": "Allow",
           "Resource": "arn:aws:iam::*:role/managed/AWSManagedBudgetsSpendLimitManagementRole",
           "Sid": "AWSSettingsIAMPassRole"
+        },
+        {
+          "Action": "servicequotas:GetServiceQuota",
+          "Condition": {
+            "StringEquals": {
+              "aws:CalledViaLast": "account.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:servicequotas:*:*:organizations/L-E619E033",
+          "Sid": "ActivateAdvancedServiceQuotasReadAccess"
         },
         {
           "Action": "sts:AssumeRole",
@@ -463,7 +474,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v10"
+    "VersionId": "v11"
   },
-  "UpdateDate": "2026-11-18T18:57:08Z"
+  "UpdateDate": "2026-12-15T20:27:07Z"
 }

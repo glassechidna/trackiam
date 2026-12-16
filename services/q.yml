@@ -1,7 +1,10 @@
 Actions:
 
   # actions with no corresponding API
+  - Name: q:AssignSeats
   - Name: q:AssociateConnectorResource
+  - Name: q:AssociateCrewAccess
+  - Name: q:AssociateEnterpriseManagementResource
   - Name: q:AssociateLoginDomain
   - Name: q:BatchDescribeGroups
   - Name: q:BatchDescribeUsers
@@ -10,38 +13,79 @@ Actions:
   - Name: q:CreateArtifact
   - Name: q:CreateAssignment
   - Name: q:CreateAuthGrant
+  - Name: q:CreateCrewApiKey
+  - Name: q:CreateCrewIdentity
+  - Name: q:CreateEnterpriseManagementResource
   - Name: q:CreateOAuthAppConnection
   - Name: q:CreatePlugin
+  - Name: q:CreatePrivateConnection
   - Name: q:CreateScimAccessToken
+  - Name: q:CreateVpcConnection
   - Name: q:DeleteAssignment
   - Name: q:DeleteConversation
+  - Name: q:DeleteCrewApiKey
+  - Name: q:DeleteCrewIdentity
+  - Name: q:DeleteEnterpriseManagementResource
+  - Name: q:DeleteEnterpriseManagementResourceDraft
+  - Name: q:DeleteEnterpriseManagementResourceFile
   - Name: q:DeleteOAuthAppConnection
   - Name: q:DeletePlugin
+  - Name: q:DeletePrivateConnection
   - Name: q:DeleteScimAccessToken
+  - Name: q:DeleteSeats
+  - Name: q:DeleteVpcConnection
+  - Name: q:DisassociateCrewAccess
+  - Name: q:DisassociateEnterpriseManagementResource
   - Name: q:DisassociateLoginDomain
+  - Name: q:DiscoverVpc
   - Name: q:GenerateCodeFromCommands
   - Name: q:GenerateCodeRecommendations
   - Name: q:GetArtifact
   - Name: q:GetArtifactActionResult
   - Name: q:GetConnector
   - Name: q:GetConversation
+  - Name: q:GetCrewIdentity
+  - Name: q:GetEffectiveEnterpriseManagementResource
+  - Name: q:GetEnterpriseManagementResource
+  - Name: q:GetEnterpriseManagementResourceFile
   - Name: q:GetIdentityMetadata
+  - Name: q:GetPaymentModelEligibility
   - Name: q:GetPlugin
+  - Name: q:GetPrivateConnection
+  - Name: q:GetPrivateConnectionOptions
   - Name: q:GetTroubleshootingResults
+  - Name: q:GetVpcConnection
+  - Name: q:ListAssignments
   - Name: q:ListConversations
+  - Name: q:ListCreditPurchases
+  - Name: q:ListCrewAccess
+  - Name: q:ListCrewApiKeys
+  - Name: q:ListCrewIdentities
   - Name: q:ListDashboardMetrics
+  - Name: q:ListEnterpriseManagementResourceFiles
+  - Name: q:ListEnterpriseManagementResourceRevisions
+  - Name: q:ListEnterpriseManagementResources
   - Name: q:ListGroups
   - Name: q:ListLoginDomains
   - Name: q:ListPluginProviders
   - Name: q:ListPlugins
+  - Name: q:ListPrivateConnections
   - Name: q:ListScimAccessTokens
   - Name: q:ListTagsForResource
+  - Name: q:ListUsageLimits
   - Name: q:ListUsers
+  - Name: q:ListVpcConnections
   - Name: q:PassRequest
   - Name: q:PerformArtifactAction
+  - Name: q:PublishEnterpriseManagementResource
+  - Name: q:PurchaseCredits
+  - Name: q:PutEnterpriseManagementResourceFiles
   - Name: q:RejectConnector
+  - Name: q:RestoreEnterpriseManagementResource
+  - Name: q:RotateCrewApiKey
   - Name: q:SendEvent
   - Name: q:SendMessage
+  - Name: q:SetUsageLimit
   - Name: q:StartConversation
   - Name: q:StartTroubleshootingAnalysis
   - Name: q:StartTroubleshootingResolutionExplanation
@@ -50,8 +94,13 @@ Actions:
   - Name: q:UpdateAssignment
   - Name: q:UpdateAuthGrant
   - Name: q:UpdateConversation
+  - Name: q:UpdateCrewIdentity
+  - Name: q:UpdateCrewWorkloadIdentity
+  - Name: q:UpdateEnterpriseManagementResource
   - Name: q:UpdateOAuthAppConnection
   - Name: q:UpdatePlugin
+  - Name: q:UpdatePrivateConnectionCertificate
   - Name: q:UpdateTroubleshootingCommandResult
   - Name: q:UsePlugin
+  - Name: q:ValidateEnterpriseManagementResource
   - Name: q:VerifyOAuthAppConnection

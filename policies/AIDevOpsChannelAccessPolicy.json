@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/AIDevOpsChannelAccessPolicy",
   "CreateDate": "2026-08-26T21:07:07Z",
-  "DefaultVersionId": "v2",
+  "DefaultVersionId": "v3",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAZKAPJZG4LFYJ5QTSC",
   "PolicyName": "AIDevOpsChannelAccessPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-10-26T22:17:07Z",
+    "CreateDate": "2026-12-15T21:17:07Z",
     "Document": {
       "Statement": [
         {
@@ -19,6 +19,7 @@
             "aidevops:DeleteAsset",
             "aidevops:DeleteAssetFile",
             "aidevops:DeleteTrigger",
+            "aidevops:GetAgentSpace",
             "aidevops:GetAsset",
             "aidevops:GetAssetContent",
             "aidevops:GetAssetFile",
@@ -65,12 +66,30 @@
           "Effect": "Allow",
           "Resource": "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
           "Sid": "AllowChatActions"
+        },
+        {
+          "Action": [
+            "support:CreateCase",
+            "support:DescribeCases",
+            "support:DescribeSupportedLanguages"
+          ],
+          "Condition": {
+            "Null": {
+              "aws:PrincipalTag/AgentSpaceId": "false"
+            },
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AllowSupportCaseActions"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v2"
+    "VersionId": "v3"
   },
-  "UpdateDate": "2026-10-26T22:17:07Z"
+  "UpdateDate": "2026-12-15T21:17:07Z"
 }

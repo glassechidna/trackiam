@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions",
   "CreateDate": "2015-02-06T18:40:32Z",
-  "DefaultVersionId": "v11",
+  "DefaultVersionId": "v12",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJRDW2WIFN7QLUAKBQ",
   "PolicyName": "AWSMarketplaceManageSubscriptions",
   "PolicyVersion": {
-    "CreateDate": "2026-12-04T19:27:07Z",
+    "CreateDate": "2026-12-15T22:27:06Z",
     "Document": {
       "Statement": [
         {
@@ -131,6 +131,8 @@
             "aws-marketplace:GetOffer",
             "aws-marketplace:GetOfferSet",
             "aws-marketplace:GetOfferTerms",
+            "aws-marketplace:GetPrincipalOffer",
+            "aws-marketplace:GetPrincipalOfferTerms",
             "aws-marketplace:GetProduct",
             "aws-marketplace:ListFulfillmentOptions",
             "aws-marketplace:ListListingAttributes",
@@ -143,6 +145,7 @@
             "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
             "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
             "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*",
             "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
             "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
           ]
@@ -202,7 +205,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v11"
+    "VersionId": "v12"
   },
-  "UpdateDate": "2026-12-04T19:27:07Z"
+  "UpdateDate": "2026-12-15T22:27:06Z"
 }

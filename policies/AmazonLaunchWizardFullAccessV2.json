@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AmazonLaunchWizardFullAccessV2",
   "CreateDate": "2023-09-01T17:14:56Z",
-  "DefaultVersionId": "v4",
+  "DefaultVersionId": "v5",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4BVNZXUELJ",
   "PolicyName": "AmazonLaunchWizardFullAccessV2",
   "PolicyVersion": {
-    "CreateDate": "2026-11-23T20:37:07Z",
+    "CreateDate": "2026-12-15T18:07:07Z",
     "Document": {
       "Statement": [
         {
@@ -507,8 +507,7 @@
         },
         {
           "Action": [
-            "ssm:CreateAssociation",
-            "ssm:DeleteAssociation"
+            "ssm:CreateAssociation"
           ],
           "Condition": {
             "ForAnyValue:StringEquals": {
@@ -521,6 +520,21 @@
             "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage"
           ],
           "Sid": "SsmActions7"
+        },
+        {
+          "Action": [
+            "ssm:DeleteAssociation"
+          ],
+          "Condition": {
+            "ForAnyValue:StringEquals": {
+              "aws:CalledVia": "launchwizard.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:ssm:*:*:association/*"
+          ],
+          "Sid": "SsmActions7b"
         },
         {
           "Action": [
@@ -952,7 +966,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v4"
+    "VersionId": "v5"
   },
-  "UpdateDate": "2026-11-23T20:37:07Z"
+  "UpdateDate": "2026-12-15T18:07:07Z"
 }
