@@ -1,0 +1,344 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplaceStorefrontSellerServiceRolePolicy",
+  "CreateDate": "2026-12-17T14:41:30Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/aws-service-role/",
+  "PolicyId": "ANPAZKAPJZG4CBB5OGU65",
+  "PolicyName": "AWSMarketplaceStorefrontSellerServiceRolePolicy",
+  "PolicyVersion": {
+    "CreateDate": "2026-12-17T14:41:30Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": [
+            "aws-marketplace:DescribeAgreement",
+            "aws-marketplace:GetAgreementTerms",
+            "aws-marketplace:SearchAgreements"
+          ],
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws-marketplace:AgreementType": [
+                "PurchaseAgreement"
+              ]
+            },
+            "StringEquals": {
+              "aws-marketplace:PartyType": "Proposer"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "SellerAgreementRead"
+        },
+        {
+          "Action": [
+            "events:DeleteRule",
+            "events:PutRule",
+            "events:PutTargets",
+            "events:RemoveTargets"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "events:ManagedBy": "storefront.marketplace.amazonaws.com",
+              "events:creatorAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerAgreementEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerCatalogEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerPartnerCentralEvents"
+          ],
+          "Sid": "SellerManagedRuleWrite"
+        },
+        {
+          "Action": [
+            "events:DescribeRule",
+            "events:ListTargetsByRule"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "events:creatorAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerAgreementEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerCatalogEvents",
+            "arn:aws:events:*:*:rule/AWSMarketplaceStorefront-SellerPartnerCentralEvents"
+          ],
+          "Sid": "SellerManagedRuleRead"
+        },
+        {
+          "Action": [
+            "kms:CreateAlias"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/AWSMarketplaceStorefrontManaged": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "SellerDataFeedKeyAliasTarget"
+        },
+        {
+          "Action": [
+            "kms:CreateKey"
+          ],
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "AWSMarketplaceStorefrontManaged"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestTag/AWSMarketplaceStorefrontManaged": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "SellerDataFeedKeyCreate"
+        },
+        {
+          "Action": [
+            "kms:Decrypt"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
+              "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::feenix-df-s3-*",
+              "kms:ViaService": "s3.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "SellerDataFeedLegacyDecrypt"
+        },
+        {
+          "Action": [
+            "kms:Decrypt"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
+              "kms:EncryptionContext:aws:s3:arn": [
+                "arn:aws:s3:::awsstorefront-df-s3-${aws:PrincipalAccount}",
+                "arn:aws:s3:::awsstorefront-df-s3-${aws:PrincipalAccount}/*"
+              ],
+              "kms:ViaService": "s3.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "SellerDataFeedDecrypt"
+        },
+        {
+          "Action": [
+            "kms:TagResource"
+          ],
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "AWSMarketplaceStorefrontManaged"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestTag/AWSMarketplaceStorefrontManaged": "true",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/AWSMarketplaceStorefrontManaged": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:key/*",
+          "Sid": "SellerDataFeedKeyTag"
+        },
+        {
+          "Action": [
+            "partnercentral:AssociateOpportunity",
+            "partnercentral:DisassociateOpportunity"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "partnercentral:Catalog": [
+                "AWS",
+                "Sandbox"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PartnerCentralOpportunityLink"
+        },
+        {
+          "Action": [
+            "partnercentral:CreateEngagement",
+            "partnercentral:CreateResourceSnapshot",
+            "partnercentral:CreateResourceSnapshotJob",
+            "partnercentral:StartEngagementFromOpportunityTask",
+            "partnercentral:StartResourceSnapshotJob",
+            "partnercentral:SubmitOpportunity"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "partnercentral:Catalog": [
+                "AWS",
+                "Sandbox"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PartnerCentralEngagementTask"
+        },
+        {
+          "Action": [
+            "partnercentral:CreateEngagementInvitation",
+            "partnercentral:GetEngagement"
+          ],
+          "Condition": {
+            "Bool": {
+              "aws:ViaAWSService": "true"
+            },
+            "StringEquals": {
+              "partnercentral:Catalog": [
+                "AWS",
+                "Sandbox"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PartnerCentralEngagementTaskViaService"
+        },
+        {
+          "Action": [
+            "partnercentral:CreateOpportunity",
+            "partnercentral:GetAwsOpportunitySummary",
+            "partnercentral:GetOpportunity",
+            "partnercentral:ListEngagementFromOpportunityTasks",
+            "partnercentral:ListOpportunities",
+            "partnercentral:ListSolutions",
+            "partnercentral:UpdateOpportunity"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "partnercentral:Catalog": [
+                "AWS",
+                "Sandbox"
+              ]
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "PartnerCentralOpportunityAndInvitation"
+        },
+        {
+          "Action": [
+            "s3:CreateBucket",
+            "s3:PutBucketPolicy",
+            "s3:PutBucketVersioning",
+            "s3:PutEncryptionConfiguration"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:s3:::awsstorefront-df-s3-${aws:PrincipalAccount}",
+          "Sid": "SellerDataFeedBucketSetup"
+        },
+        {
+          "Action": [
+            "s3:GetObject",
+            "s3:ListBucket"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:s3:::awsstorefront-df-s3-${aws:PrincipalAccount}",
+            "arn:aws:s3:::awsstorefront-df-s3-${aws:PrincipalAccount}/*",
+            "arn:aws:s3:::feenix-df-s3-*",
+            "arn:aws:s3:::feenix-df-s3-*/*"
+          ],
+          "Sid": "SellerDataFeedBucketRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:BatchMeterUsage",
+            "aws-marketplace:GetEntitlements",
+            "aws-marketplace:ListChangeSets",
+            "aws-marketplace:ListEntities",
+            "aws-marketplace:MeterUsage",
+            "aws-marketplace:ResolveCustomer",
+            "invoicing:GetInvoicePDF",
+            "invoicing:ListInvoiceSummaries"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "SellerActionsWithNoResourceType"
+        },
+        {
+          "Action": [
+            "aws-marketplace:DescribeChangeSet",
+            "aws-marketplace:DescribeEntity",
+            "aws-marketplace:StartChangeSet"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:aws-marketplace:*:*:AWSMarketplace*/*",
+          "Sid": "SellerCatalogAccess"
+        },
+        {
+          "Action": [
+            "aws-marketplace:GetListing",
+            "aws-marketplace:GetOffer",
+            "aws-marketplace:GetOfferTerms",
+            "aws-marketplace:GetProduct",
+            "aws-marketplace:ListPurchaseOptions",
+            "aws-marketplace:SearchListings"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
+            "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+          ],
+          "Sid": "SellerDiscoveryRead"
+        },
+        {
+          "Action": [
+            "kms:CreateAlias"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:kms:*:*:alias/AWSMarketplaceDataFeeds-awsstorefront-df-s3-${aws:PrincipalAccount}",
+          "Sid": "SellerDataFeedKeyAlias"
+        },
+        {
+          "Action": [
+            "sns:ConfirmSubscription",
+            "sns:Subscribe"
+          ],
+          "Effect": "Allow",
+          "Resource": "arn:aws:sns:*:*:aws-mp-*",
+          "Sid": "SellerNotificationTopicSubscribe"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-12-17T14:41:30Z"
+}

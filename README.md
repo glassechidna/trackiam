@@ -13,7 +13,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 
 * Unique services: 487
 * Unique actions: 24577
-* Managed policies: 1649
+* Managed policies: 1650
 
 Most common managed policy name prefixes:
 
@@ -21,7 +21,7 @@ Most common managed policy name prefixes:
 | ------ | ----- |
 | `arn:aws:iam::aws:policy/AWS*` | 438 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
-| `arn:aws:iam::aws:policy/aws-service-role/*` | 384 |
+| `arn:aws:iam::aws:policy/aws-service-role/*` | 385 |
 | `arn:aws:iam::aws:policy/service-role/*` | 235 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
