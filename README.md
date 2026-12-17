@@ -12,8 +12,8 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24572
-* Managed policies: 1650
+* Unique actions: 24577
+* Managed policies: 1649
 
 Most common managed policy name prefixes:
 
@@ -22,7 +22,7 @@ Most common managed policy name prefixes:
 | `arn:aws:iam::aws:policy/AWS*` | 438 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
 | `arn:aws:iam::aws:policy/aws-service-role/*` | 384 |
-| `arn:aws:iam::aws:policy/service-role/*` | 236 |
+| `arn:aws:iam::aws:policy/service-role/*` | 235 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
 
@@ -105,7 +105,7 @@ The following table summarises the AWS APIs.
 | [`forecast`](services/forecast.yml) | 65 | 0 | 5 |
 | [`autoscaling`](services/autoscaling.yml) | 65 | 0 | 3 |
 | [`appsync`](services/appsync.yml) | 64 | 0 | 23 |
-| [`lambda`](services/lambda.yml) | 63 | 3 | 97 |
+| [`lambda`](services/lambda.yml) | 63 | 3 | 101 |
 | [`ivs`](services/ivs.yml) | 63 | 0 | 20 |
 | [`directconnect`](services/directconnect.yml) | 63 | 0 | 10 |
 | [`auditmanager`](services/auditmanager.yml) | 62 | 0 | 0 |
@@ -427,9 +427,9 @@ The following table summarises the AWS APIs.
 | [`pcs`](services/pcs.yml) | 0 | 0 | 20 |
 | [`osm`](services/osm.yml) | 0 | 0 | 20 |
 | [`freertos`](services/freertos.yml) | 0 | 0 | 20 |
+| [`codewhisperer`](services/codewhisperer.yml) | 0 | 0 | 20 |
 | [`kafka-cluster`](services/kafka-cluster.yml) | 0 | 0 | 19 |
 | [`credentialbroker`](services/credentialbroker.yml) | 0 | 0 | 19 |
-| [`codewhisperer`](services/codewhisperer.yml) | 0 | 0 | 19 |
 | [`monitron`](services/monitron.yml) | 0 | 0 | 18 |
 | [`elemental-support-cases`](services/elemental-support-cases.yml) | 0 | 0 | 17 |
 | [`ds-data`](services/ds-data.yml) | 0 | 0 | 17 |
@@ -528,14 +528,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4195 |
-| `Get` | 3815 |
+| `List` | 4196 |
+| `Get` | 3816 |
 | `Delete` | 2796 |
 | `Create` | 2656 |
 | `Update` | 2314 |
 | `Describe` | 2007 |
 | `Put` | 677 |
-| `Start` | 623 |
+| `Start` | 624 |
 | `Batch` | 366 |
 | `Tag` | 342 |
 

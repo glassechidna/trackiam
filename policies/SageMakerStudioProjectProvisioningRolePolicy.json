@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioProjectProvisioningRolePolicy",
   "CreateDate": "2024-11-20T21:58:39Z",
-  "DefaultVersionId": "v86",
+  "DefaultVersionId": "v87",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAZKAPJZG4NQZUIPVLH",
   "PolicyName": "SageMakerStudioProjectProvisioningRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-17T21:17:09Z",
+    "CreateDate": "2026-12-16T22:27:07Z",
     "Document": {
       "Statement": [
         {
@@ -487,7 +487,7 @@
           },
           "Effect": "Allow",
           "Resource": "*",
-          "Sid": "ResourceTagsUnTagPermissions"
+          "Sid": "UntagRes"
         },
         {
           "Action": [
@@ -510,8 +510,13 @@
           "Action": [
             "aoss:CreateCollection",
             "aoss:DeleteCollection",
+            "aoss:ListTagsForResource",
             "aoss:TagResource",
-            "aoss:UpdateCollection"
+            "aoss:UpdateCollection",
+            "emr-serverless:DeleteApplication",
+            "emr-serverless:GetApplication",
+            "emr-serverless:StopApplication",
+            "emr-serverless:UpdateApplication"
           ],
           "Condition": {
             "Null": {
@@ -523,7 +528,7 @@
           },
           "Effect": "Allow",
           "Resource": "*",
-          "Sid": "AossCollections"
+          "Sid": "ProjectPermission"
         },
         {
           "Action": [
@@ -1039,25 +1044,6 @@
             "*"
           ],
           "Sid": "EmrSCreate"
-        },
-        {
-          "Action": [
-            "emr-serverless:DeleteApplication",
-            "emr-serverless:GetApplication",
-            "emr-serverless:StopApplication",
-            "emr-serverless:UpdateApplication"
-          ],
-          "Condition": {
-            "Null": {
-              "aws:ResourceTag/AmazonDataZoneProject": "false"
-            },
-            "StringEquals": {
-              "aws:ResourceAccount": "${aws:PrincipalAccount}"
-            }
-          },
-          "Effect": "Allow",
-          "Resource": "*",
-          "Sid": "EmrSMng"
         },
         {
           "Action": [
@@ -1858,6 +1844,19 @@
         },
         {
           "Action": [
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringLike": {
+              "kms:ViaService": "athena.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AthenaKms"
+        },
+        {
+          "Action": [
             "lakeformation:GetDataAccess"
           ],
           "Condition": {
@@ -2124,7 +2123,7 @@
           "Resource": [
             "arn:aws:quicksight:*:*:*"
           ],
-          "Sid": "QuickSightResources"
+          "Sid": "QSResources"
         },
         {
           "Action": [
@@ -2218,6 +2217,7 @@
             "redshift-serverless:CreateWorkgroup",
             "redshift-serverless:DeleteNamespace",
             "redshift-serverless:DeleteWorkgroup",
+            "redshift-serverless:GetExpressConfiguration",
             "redshift-serverless:GetNamespace",
             "redshift-serverless:GetWorkgroup",
             "redshift-serverless:ListSnapshotCopyConfigurations",
@@ -2307,7 +2307,7 @@
           "Resource": [
             "arn:aws:redshift:*:*:datashare:*/*"
           ],
-          "Sid": "RedshiftDataShare"
+          "Sid": "RSDataShare"
         },
         {
           "Action": [
@@ -2564,7 +2564,7 @@
           },
           "Effect": "Allow",
           "Resource": "arn:aws:sagemaker:*:*:mlflow-app/*",
-          "Sid": "MLFlowServerlessDescribeDelete"
+          "Sid": "MLFlowSlsDescDel"
         },
         {
           "Action": [
@@ -2856,7 +2856,7 @@
           ],
           "Effect": "Allow",
           "Resource": "*",
-          "Sid": "DataZoneEnvironmentResources"
+          "Sid": "DZEnvResources"
         },
         {
           "Action": [
@@ -2884,6 +2884,23 @@
         },
         {
           "Action": [
+            "ec2:DeleteNetworkInterface",
+            "ec2:DescribeAccountAttributes",
+            "ec2:DescribeAvailabilityZones",
+            "ec2:DescribeNatGateways",
+            "ec2:DescribeNetworkInterfaces",
+            "ec2:DescribeRouteTables",
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVpcs",
+            "ec2:DetachNetworkInterface"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "EC2Mng"
+        },
+        {
+          "Action": [
             "ec2:DeleteSecurityGroup",
             "ec2:RevokeSecurityGroupEgress",
             "ec2:RevokeSecurityGroupIngress"
@@ -2893,20 +2910,6 @@
             "arn:aws:ec2:*:*:security-group/*"
           ],
           "Sid": "SGMng"
-        },
-        {
-          "Action": [
-            "ec2:DescribeAccountAttributes",
-            "ec2:DescribeAvailabilityZones",
-            "ec2:DescribeNatGateways",
-            "ec2:DescribeRouteTables",
-            "ec2:DescribeSecurityGroups",
-            "ec2:DescribeSubnets",
-            "ec2:DescribeVpcs"
-          ],
-          "Effect": "Allow",
-          "Resource": "*",
-          "Sid": "EC2Mng"
         },
         {
           "Action": [
@@ -3047,7 +3050,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v86"
+    "VersionId": "v87"
   },
-  "UpdateDate": "2026-11-17T21:17:09Z"
+  "UpdateDate": "2026-12-16T22:27:07Z"
 }

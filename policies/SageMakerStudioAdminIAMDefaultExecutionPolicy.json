@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMDefaultExecutionPolicy",
   "CreateDate": "2025-08-18T17:19:07Z",
-  "DefaultVersionId": "v30",
+  "DefaultVersionId": "v31",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4NZY6YGCPE",
   "PolicyName": "SageMakerStudioAdminIAMDefaultExecutionPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-17T21:17:08Z",
+    "CreateDate": "2026-12-16T22:15:11Z",
     "Document": {
       "Statement": [
         {
@@ -579,6 +579,19 @@
         },
         {
           "Action": [
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringLike": {
+              "kms:ViaService": "athena.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AthenaKms"
+        },
+        {
+          "Action": [
             "ram:AcceptResourceShareInvitation",
             "ram:AssociateResourceShare",
             "ram:DeleteResourceShare",
@@ -885,6 +898,7 @@
         },
         {
           "Action": [
+            "airflow-serverless:CreateAirflowUiUrl",
             "airflow-serverless:CreateWorkflow",
             "airflow-serverless:DeleteWorkflow",
             "airflow-serverless:Get*",
@@ -1242,6 +1256,7 @@
             "redshift-serverless:*Resource",
             "redshift-serverless:*Workgroup",
             "redshift-serverless:GetCredentials",
+            "redshift-serverless:GetExpressConfiguration",
             "redshift-serverless:List*",
             "redshift:AssociateDataShareConsumer",
             "redshift:AuthorizeDataShare",
@@ -1467,7 +1482,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v30"
+    "VersionId": "v31"
   },
-  "UpdateDate": "2026-11-17T21:17:08Z"
+  "UpdateDate": "2026-12-16T22:15:11Z"
 }

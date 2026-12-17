@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMPermissiveExecutionPolicy",
   "CreateDate": "2025-08-18T17:19:07Z",
-  "DefaultVersionId": "v27",
+  "DefaultVersionId": "v28",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4DPB4UTXYO",
   "PolicyName": "SageMakerStudioAdminIAMPermissiveExecutionPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-17T18:07:08Z",
+    "CreateDate": "2026-12-16T22:32:11Z",
     "Document": {
       "Statement": [
         {
@@ -536,6 +536,19 @@
         },
         {
           "Action": [
+            "kms:GenerateDataKey"
+          ],
+          "Condition": {
+            "StringLike": {
+              "kms:ViaService": "athena.*.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AthenaKms"
+        },
+        {
+          "Action": [
             "ram:AssociateResourceShare",
             "ram:DeleteResourceShare",
             "ram:DisassociateResourceShare"
@@ -944,7 +957,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v27"
+    "VersionId": "v28"
   },
-  "UpdateDate": "2026-11-17T18:07:08Z"
+  "UpdateDate": "2026-12-16T22:32:11Z"
 }

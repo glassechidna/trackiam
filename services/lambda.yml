@@ -66,6 +66,7 @@ Actions:
   # actions with no corresponding API
   - Name: lambda:AssociateRuntimeAlias
   - Name: lambda:AssociateRuntimeVersion
+  - Name: lambda:CancelDurableExecutionJob
   - Name: lambda:CheckpointDurableExecution
   - Name: lambda:ConnectMicrovm
   - Name: lambda:CreateCapacityProvider
@@ -98,6 +99,7 @@ Actions:
   - Name: lambda:GetCapacityProvider
   - Name: lambda:GetDurableExecution
   - Name: lambda:GetDurableExecutionHistory
+  - Name: lambda:GetDurableExecutionJob
   - Name: lambda:GetDurableExecutionState
   - Name: lambda:GetFunctionRecursionConfig
   - Name: lambda:GetFunctionScalingConfig
@@ -119,6 +121,7 @@ Actions:
   - Name: lambda:InvokeFunctionUrl
   - Name: lambda:InvokeWebFunctionEndpoint
   - Name: lambda:ListCapacityProviders
+  - Name: lambda:ListDurableExecutionJobs
   - Name: lambda:ListDurableExecutionsByFunction
   - Name: lambda:ListFunctionVersionsByCapacityProvider
   - Name: lambda:ListManagedMicrovmImageVersions
@@ -149,6 +152,7 @@ Actions:
   - Name: lambda:SendDurableExecutionCallbackHeartbeat
   - Name: lambda:SendDurableExecutionCallbackSuccess
   - Name: lambda:StopDurableExecution
+  - Name: lambda:StopDurableExecutionsByFunction
   - Name: lambda:SuspendMicrovm
   - Name: lambda:TerminateMicrovm
   - Name: lambda:UpdateCapacityProvider
