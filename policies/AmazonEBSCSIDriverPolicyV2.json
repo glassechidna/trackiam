@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicyV2",
   "CreateDate": "2026-04-16T17:27:15Z",
-  "DefaultVersionId": "v1",
+  "DefaultVersionId": "v2",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4FFRTSYDTQ",
   "PolicyName": "AmazonEBSCSIDriverPolicyV2",
   "PolicyVersion": {
-    "CreateDate": "2026-04-16T17:27:15Z",
+    "CreateDate": "2026-12-17T19:20:10Z",
     "Document": {
       "Statement": [
         {
@@ -15,6 +15,7 @@
             "ec2:AttachVolume",
             "ec2:DeleteVolume",
             "ec2:DetachVolume",
+            "ec2:FailoverVolumes",
             "ec2:ModifyVolume"
           ],
           "Condition": {
@@ -197,7 +198,8 @@
             "ec2:DescribeSnapshots",
             "ec2:DescribeVolumeStatus",
             "ec2:DescribeVolumes",
-            "ec2:DescribeVolumesModifications"
+            "ec2:DescribeVolumesModifications",
+            "ec2:GetAwsNetworkPerformanceData"
           ],
           "Effect": "Allow",
           "Resource": "*",
@@ -207,7 +209,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v1"
+    "VersionId": "v2"
   },
-  "UpdateDate": "2026-04-16T17:27:15Z"
+  "UpdateDate": "2026-12-17T19:20:10Z"
 }
