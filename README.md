@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24604
+* Unique actions: 24606
 * Managed policies: 1650
 
 Most common managed policy name prefixes:
@@ -46,7 +46,7 @@ The following table summarises the AWS APIs.
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 44 |
 | [`lightsail`](services/lightsail.yml) | 161 | 0 | 0 |
-| [`iam`](services/iam.yml) | 159 | 0 | 67 |
+| [`iam`](services/iam.yml) | 159 | 0 | 68 |
 | [`ssm`](services/ssm.yml) | 140 | 0 | 26 |
 | [`lex`](services/lex.yml) | 139 | 2 | 13 |
 | [`redshift`](services/redshift.yml) | 133 | 0 | 35 |
@@ -409,8 +409,8 @@ The following table summarises the AWS APIs.
 | [`codecatalyst`](services/codecatalyst.yml) | 0 | 0 | 30 |
 | [`s3express`](services/s3express.yml) | 0 | 0 | 28 |
 | [`one`](services/one.yml) | 0 | 0 | 28 |
+| [`invoicing`](services/invoicing.yml) | 0 | 0 | 28 |
 | [`transform`](services/transform.yml) | 0 | 0 | 27 |
-| [`invoicing`](services/invoicing.yml) | 0 | 0 | 27 |
 | [`aco-automation`](services/aco-automation.yml) | 0 | 0 | 27 |
 | [`user-subscriptions`](services/user-subscriptions.yml) | 0 | 0 | 26 |
 | [`s3-object-lambda`](services/s3-object-lambda.yml) | 0 | 0 | 26 |
@@ -528,7 +528,7 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4202 |
+| `List` | 4203 |
 | `Get` | 3825 |
 | `Delete` | 2799 |
 | `Create` | 2659 |
