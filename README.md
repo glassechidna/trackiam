@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24592
+* Unique actions: 24604
 * Managed policies: 1650
 
 Most common managed policy name prefixes:
@@ -78,7 +78,7 @@ The following table summarises the AWS APIs.
 | [`cloudformation`](services/cloudformation.yml) | 82 | 0 | 25 |
 | [`waf-regional`](services/waf-regional.yml) | 81 | 0 | 0 |
 | [`macie2`](services/macie2.yml) | 81 | 0 | 0 |
-| [`securityhub`](services/securityhub.yml) | 79 | 0 | 62 |
+| [`securityhub`](services/securityhub.yml) | 79 | 0 | 74 |
 | [`codecommit`](services/codecommit.yml) | 79 | 0 | 12 |
 | [`personalize`](services/personalize.yml) | 78 | 0 | 5 |
 | [`waf`](services/waf.yml) | 77 | 0 | 0 |
@@ -528,14 +528,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4200 |
-| `Get` | 3823 |
-| `Delete` | 2797 |
-| `Create` | 2657 |
-| `Update` | 2315 |
+| `List` | 4202 |
+| `Get` | 3825 |
+| `Delete` | 2799 |
+| `Create` | 2659 |
+| `Update` | 2317 |
 | `Describe` | 2007 |
-| `Put` | 678 |
-| `Start` | 624 |
+| `Put` | 679 |
+| `Start` | 625 |
 | `Batch` | 366 |
 | `Tag` | 342 |
 
