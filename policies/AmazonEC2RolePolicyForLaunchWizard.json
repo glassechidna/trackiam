@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AmazonEC2RolePolicyForLaunchWizard",
   "CreateDate": "2019-11-13T08:05:53Z",
-  "DefaultVersionId": "v12",
+  "DefaultVersionId": "v13",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4CBGI56NFS",
   "PolicyName": "AmazonEC2RolePolicyForLaunchWizard",
   "PolicyVersion": {
-    "CreateDate": "2026-08-18T19:27:15Z",
+    "CreateDate": "2026-12-17T23:14:31Z",
     "Document": {
       "Statement": [
         {
@@ -197,6 +197,7 @@
           ],
           "Effect": "Allow",
           "Resource": [
+            "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
             "arn:aws:ssm:*:*:document/AWSSAP-InstallBackint",
             "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup"
           ]
@@ -205,7 +206,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v12"
+    "VersionId": "v13"
   },
-  "UpdateDate": "2026-08-18T19:27:15Z"
+  "UpdateDate": "2026-12-17T23:14:31Z"
 }
