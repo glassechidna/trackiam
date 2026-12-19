@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess",
   "CreateDate": "2026-11-29T19:07:08Z",
-  "DefaultVersionId": "v1",
+  "DefaultVersionId": "v2",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4BSKSZNF34",
   "PolicyName": "AmazonSageMakerAICoreAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-11-29T19:07:08Z",
+    "CreateDate": "2026-12-18T23:54:22Z",
     "Document": {
       "Statement": [
         {
@@ -285,6 +285,44 @@
         },
         {
           "Action": [
+            "aws-catalog:GetCatalogDiscovery",
+            "glue:BatchGetIterableForms",
+            "glue:GetAsset",
+            "glue:GetFormType",
+            "glue:GetGlossary",
+            "glue:GetGlossaryTerm",
+            "glue:GetLineageNode",
+            "glue:ListFormTypes",
+            "glue:ListGlossaries",
+            "glue:ListGlossaryTerms",
+            "glue:ListIterableForms",
+            "glue:SearchAssets"
+          ],
+          "Condition": {
+            "StringEqualsIfExists": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "DataCatalogAssetRead"
+        },
+        {
+          "Action": [
+            "aws-marketplace:Subscribe",
+            "aws-marketplace:ViewSubscriptions"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:CalledViaLast": "bedrock.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "BedrockMarketplace"
+        },
+        {
+          "Action": [
             "bedrock:GetFoundationModel",
             "bedrock:GetModelInvocationLoggingConfiguration",
             "bedrock:ListFoundationModels",
@@ -382,29 +420,6 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "DeploymentLookups"
-        },
-        {
-          "Action": [
-            "glue:BatchGetIterableForms",
-            "glue:GetAsset",
-            "glue:GetFormType",
-            "glue:GetGlossary",
-            "glue:GetGlossaryTerm",
-            "glue:GetLineageNode",
-            "glue:ListFormTypes",
-            "glue:ListGlossaries",
-            "glue:ListGlossaryTerms",
-            "glue:ListIterableForms",
-            "glue:SearchAssets"
-          ],
-          "Condition": {
-            "StringEqualsIfExists": {
-              "aws:ResourceAccount": "${aws:PrincipalAccount}"
-            }
-          },
-          "Effect": "Allow",
-          "Resource": "*",
-          "Sid": "DataCatalogAssetRead"
         },
         {
           "Action": [
@@ -542,7 +557,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v1"
+    "VersionId": "v2"
   },
-  "UpdateDate": "2026-11-29T19:07:08Z"
+  "UpdateDate": "2026-12-18T23:54:22Z"
 }

@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
   "CreateDate": "2017-11-29T13:07:59Z",
-  "DefaultVersionId": "v29",
+  "DefaultVersionId": "v30",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAJZ5IWYMXO5QDB4QOG",
   "PolicyName": "AmazonSageMakerFullAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-02-12T17:58:32Z",
+    "CreateDate": "2026-12-18T23:51:50Z",
     "Document": {
       "Statement": [
         {
@@ -209,6 +209,24 @@
         },
         {
           "Action": [
+            "sagemaker:CreateConversation",
+            "sagemaker:DeleteConversation",
+            "sagemaker:GetConversation",
+            "sagemaker:InvokeAgent",
+            "sagemaker:SendTurnAction",
+            "sagemaker:UpdateConversation"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+          "Sid": "AgentConversations"
+        },
+        {
+          "Action": [
             "sagemaker:CreateSpace",
             "sagemaker:DeleteSpace",
             "sagemaker:UpdateSpace"
@@ -242,6 +260,21 @@
           "Effect": "Allow",
           "Resource": "arn:aws:sagemaker:*:*:space/${sagemaker:DomainId}/*",
           "Sid": "AllowMutatingActionsOnSharedSpacesWithoutOwner"
+        },
+        {
+          "Action": [
+            "sagemaker:GetAgentSession",
+            "sagemaker:StartAgentSession",
+            "sagemaker:UpdateAgentSession"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}",
+          "Sid": "AgentSession"
         },
         {
           "Action": [
@@ -720,7 +753,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v29"
+    "VersionId": "v30"
   },
-  "UpdateDate": "2026-02-12T17:58:32Z"
+  "UpdateDate": "2026-12-18T23:51:50Z"
 }
