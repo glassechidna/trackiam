@@ -1,17 +1,18 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy",
   "CreateDate": "2026-03-26T03:42:13Z",
-  "DefaultVersionId": "v14",
+  "DefaultVersionId": "v15",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4ELWEUAH5T",
   "PolicyName": "AIDevOpsOperatorAppAccessPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-12-10T19:17:07Z",
+    "CreateDate": "2026-12-19T20:15:22Z",
     "Document": {
       "Statement": [
         {
           "Action": [
+            "aidevops:CompleteUserAssociation",
             "aidevops:CreateAccessToken",
             "aidevops:CreateAsset",
             "aidevops:CreateAssetFile",
@@ -23,6 +24,7 @@
             "aidevops:DeleteAssetFile",
             "aidevops:DeleteKnowledgeItem",
             "aidevops:DeleteTrigger",
+            "aidevops:DeleteUserAssociation",
             "aidevops:DescribeServices",
             "aidevops:DescribeSupportLevel",
             "aidevops:DiscoverTopology",
@@ -40,7 +42,9 @@
             "aidevops:GetPlan",
             "aidevops:GetRecommendation",
             "aidevops:GetTrigger",
+            "aidevops:GetUserAssociation",
             "aidevops:InitiateChatForCase",
+            "aidevops:InitiateUserAssociation",
             "aidevops:ListAccessTokens",
             "aidevops:ListAgentSpaceMetrics",
             "aidevops:ListAssetChanges",
@@ -59,6 +63,7 @@
             "aidevops:ListPendingMessages",
             "aidevops:ListRecommendations",
             "aidevops:ListTriggers",
+            "aidevops:ListUserAssociations",
             "aidevops:ListWebhooks",
             "aidevops:RevokeAccessToken",
             "aidevops:RotateAccessToken",
@@ -73,7 +78,8 @@
             "aidevops:UpdateGoal",
             "aidevops:UpdateKnowledgeItem",
             "aidevops:UpdateRecommendation",
-            "aidevops:UpdateTrigger"
+            "aidevops:UpdateTrigger",
+            "aidevops:UpdateUserAssociation"
           ],
           "Condition": {
             "StringEquals": {
@@ -154,7 +160,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v14"
+    "VersionId": "v15"
   },
-  "UpdateDate": "2026-12-10T19:17:07Z"
+  "UpdateDate": "2026-12-19T20:15:22Z"
 }
