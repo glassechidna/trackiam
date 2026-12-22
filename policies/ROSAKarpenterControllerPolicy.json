@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/ROSAKarpenterControllerPolicy",
   "CreateDate": "2026-07-27T16:42:18Z",
-  "DefaultVersionId": "v1",
+  "DefaultVersionId": "v2",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAZKAPJZG4B2BQBU263",
   "PolicyName": "ROSAKarpenterControllerPolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-07-27T16:42:18Z",
+    "CreateDate": "2026-12-21T21:57:08Z",
     "Document": {
       "Statement": [
         {
@@ -147,6 +147,7 @@
         {
           "Action": [
             "ec2:DeleteLaunchTemplate",
+            "ec2:RebootInstances",
             "ec2:TerminateInstances"
           ],
           "Condition": {
@@ -224,8 +225,10 @@
           "Effect": "Allow",
           "Resource": [
             "arn:aws:ec2:*:*:capacity-reservation/*",
+            "arn:aws:ec2:*:*:placement-group/*",
             "arn:aws:ec2:*:*:security-group/*",
-            "arn:aws:ec2:*:*:subnet/*"
+            "arn:aws:ec2:*:*:subnet/*",
+            "arn:aws:ec2:*::snapshot/*"
           ],
           "Sid": "CreateEC2Resources"
         },
@@ -233,11 +236,14 @@
           "Action": [
             "ec2:DescribeAvailabilityZones",
             "ec2:DescribeCapacityReservations",
+            "ec2:DescribeDhcpOptions",
             "ec2:DescribeImages",
+            "ec2:DescribeInstanceStatus",
             "ec2:DescribeInstanceTypeOfferings",
             "ec2:DescribeInstanceTypes",
             "ec2:DescribeInstances",
             "ec2:DescribeLaunchTemplates",
+            "ec2:DescribePlacementGroups",
             "ec2:DescribeSecurityGroups",
             "ec2:DescribeSnapshots",
             "ec2:DescribeSpotPriceHistory",
@@ -281,7 +287,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v1"
+    "VersionId": "v2"
   },
-  "UpdateDate": "2026-07-27T16:42:18Z"
+  "UpdateDate": "2026-12-21T21:57:08Z"
 }

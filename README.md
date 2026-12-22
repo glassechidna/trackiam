@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24606
+* Unique actions: 24608
 * Managed policies: 1650
 
 Most common managed policy name prefixes:
@@ -289,7 +289,7 @@ The following table summarises the AWS APIs.
 | [`codeguru-reviewer`](services/codeguru-reviewer.yml) | 14 | 0 | 3 |
 | [`serverlessrepo`](services/serverlessrepo.yml) | 14 | 0 | 1 |
 | [`iotdeviceadvisor`](services/iotdeviceadvisor.yml) | 14 | 0 | 0 |
-| [`healthlake`](services/healthlake.yml) | 13 | 0 | 55 |
+| [`healthlake`](services/healthlake.yml) | 13 | 0 | 57 |
 | [`cloud9`](services/cloud9.yml) | 13 | 0 | 16 |
 | [`braket`](services/braket.yml) | 13 | 0 | 7 |
 | [`codeguru-security`](services/codeguru-security.yml) | 13 | 0 | 2 |
@@ -533,9 +533,9 @@ Most common action prefixes:
 | `Delete` | 2799 |
 | `Create` | 2659 |
 | `Update` | 2317 |
-| `Describe` | 2007 |
+| `Describe` | 2008 |
 | `Put` | 679 |
-| `Start` | 625 |
+| `Start` | 626 |
 | `Batch` | 366 |
 | `Tag` | 342 |
 

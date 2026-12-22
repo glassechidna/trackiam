@@ -1,19 +1,20 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy",
   "CreateDate": "2022-10-25T20:35:29Z",
-  "DefaultVersionId": "v63",
+  "DefaultVersionId": "v64",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAZKAPJZG4K2H54PAUL",
   "PolicyName": "AWSResourceExplorerServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-12-10T18:57:07Z",
+    "CreateDate": "2026-12-22T00:34:42Z",
     "Document": {
       "Statement": [
         {
           "Action": "apigateway:GET",
           "Effect": "Allow",
           "Resource": [
+            "arn:aws:apigateway:*::/account",
             "arn:aws:apigateway:*::/apis",
             "arn:aws:apigateway:*::/apis/*",
             "arn:aws:apigateway:*::/apis/*/integrations",
@@ -22,6 +23,10 @@
             "arn:aws:apigateway:*::/apis/*/routes/*",
             "arn:aws:apigateway:*::/apis/*/stages",
             "arn:aws:apigateway:*::/apis/*/stages/*",
+            "arn:aws:apigateway:*::/clientcertificates",
+            "arn:aws:apigateway:*::/clientcertificates/*",
+            "arn:aws:apigateway:*::/domainnames",
+            "arn:aws:apigateway:*::/domainnames/*",
             "arn:aws:apigateway:*::/restapis",
             "arn:aws:apigateway:*::/restapis/*",
             "arn:aws:apigateway:*::/restapis/*/deployments",
@@ -29,8 +34,17 @@
             "arn:aws:apigateway:*::/restapis/*/resources",
             "arn:aws:apigateway:*::/restapis/*/resources/*",
             "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*",
+            "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*/integration",
             "arn:aws:apigateway:*::/restapis/*/stages",
             "arn:aws:apigateway:*::/restapis/*/stages/*",
+            "arn:aws:apigateway:*::/usageplans",
+            "arn:aws:apigateway:*::/usageplans/*",
+            "arn:aws:apigateway:*::/v2/apis",
+            "arn:aws:apigateway:*::/v2/apis/*",
+            "arn:aws:apigateway:*::/v2/apis/*/integrations",
+            "arn:aws:apigateway:*::/v2/apis/*/integrations/*",
+            "arn:aws:apigateway:*::/v2/apis/*/routes",
+            "arn:aws:apigateway:*::/v2/apis/*/routes/*",
             "arn:aws:apigateway:*::/vpclinks"
           ],
           "Sid": "ApiGatewayAccess"
@@ -3724,7 +3738,9 @@
             "kinesis:DescribeChannel",
             "kinesis:ListChannels",
             "kinesisanalytics:DescribeApplicationSnapshot",
+            "kinesisanalytics:DescribeSnapshot",
             "kinesisanalytics:ListApplicationSnapshots",
+            "kinesisanalytics:ListSnapshots",
             "kinesisvideo:DescribeStreamStorageConfiguration",
             "lakeformation:GetResourceLFTags",
             "lambda:GetCapacityProvider",
@@ -3985,6 +4001,7 @@
             "s3tables:GetNamespace",
             "s3tables:GetTableBucketLogging",
             "s3tables:GetTablePolicy",
+            "s3vectors:GetVectorBucketLogging",
             "sagemaker:DescribeAIBenchmarkJob",
             "sagemaker:DescribeAIRecommendationJob",
             "sagemaker:DescribeAIWorkloadConfig",
@@ -4163,7 +4180,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v63"
+    "VersionId": "v64"
   },
-  "UpdateDate": "2026-12-10T18:57:07Z"
+  "UpdateDate": "2026-12-22T00:34:42Z"
 }
