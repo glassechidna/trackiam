@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyServiceRolePolicy",
   "CreateDate": "2017-11-28T20:12:59Z",
-  "DefaultVersionId": "v13",
+  "DefaultVersionId": "v14",
   "IsAttachable": true,
   "Path": "/aws-service-role/",
   "PolicyId": "ANPAIHZREZOWNSSA6FWQO",
   "PolicyName": "AmazonGuardDutyServiceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-09-09T21:27:07Z",
+    "CreateDate": "2026-12-22T18:30:31Z",
     "Document": {
       "Statement": [
         {
@@ -290,6 +290,16 @@
         },
         {
           "Action": [
+            "lambda:GetWebFunctionRevision"
+          ],
+          "Effect": "Allow",
+          "Resource": [
+            "arn:aws:lambda:*:*:web-function/*/revision/*"
+          ],
+          "Sid": "LambdaGetWebFunctionRevisionPermission"
+        },
+        {
+          "Action": [
             "ssm:CreateAssociation",
             "ssm:UpdateAssociation"
           ],
@@ -301,7 +311,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v13"
+    "VersionId": "v14"
   },
-  "UpdateDate": "2026-09-09T21:27:07Z"
+  "UpdateDate": "2026-12-22T18:30:31Z"
 }

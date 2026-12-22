@@ -12,8 +12,8 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24608
-* Managed policies: 1650
+* Unique actions: 24625
+* Managed policies: 1651
 
 Most common managed policy name prefixes:
 
@@ -21,7 +21,7 @@ Most common managed policy name prefixes:
 | ------ | ----- |
 | `arn:aws:iam::aws:policy/AWS*` | 438 |
 | `arn:aws:iam::aws:policy/Amazon*` | 397 |
-| `arn:aws:iam::aws:policy/aws-service-role/*` | 385 |
+| `arn:aws:iam::aws:policy/aws-service-role/*` | 386 |
 | `arn:aws:iam::aws:policy/service-role/*` | 235 |
 | `arn:aws:iam::aws:policy/job-function/*` | 15 |
 | Other | 180 |
@@ -40,7 +40,7 @@ The following table summarises the AWS APIs.
 | [`sagemaker`](services/sagemaker.yml) | 351 | 0 | 167 |
 | [`iot`](services/iot.yml) | 262 | 3 | 31 |
 | [`chime`](services/chime.yml) | 259 | 0 | 57 |
-| [`connect`](services/connect.yml) | 256 | 0 | 141 |
+| [`connect`](services/connect.yml) | 256 | 0 | 155 |
 | [`glue`](services/glue.yml) | 214 | 4 | 136 |
 | [`ses`](services/ses.yml) | 193 | 0 | 46 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
@@ -299,7 +299,7 @@ The following table summarises the AWS APIs.
 | [`snow-device-management`](services/snow-device-management.yml) | 13 | 0 | 0 |
 | [`codestar-notifications`](services/codestar-notifications.yml) | 13 | 0 | 0 |
 | [`launchwizard`](services/launchwizard.yml) | 12 | 0 | 28 |
-| [`account`](services/account.yml) | 12 | 0 | 8 |
+| [`account`](services/account.yml) | 12 | 0 | 11 |
 | [`scheduler`](services/scheduler.yml) | 12 | 0 | 1 |
 | [`pca-connector-scep`](services/pca-connector-scep.yml) | 12 | 0 | 0 |
 | [`networkmonitor`](services/networkmonitor.yml) | 12 | 0 | 0 |
@@ -528,13 +528,13 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4203 |
-| `Get` | 3825 |
-| `Delete` | 2799 |
-| `Create` | 2659 |
-| `Update` | 2317 |
-| `Describe` | 2008 |
-| `Put` | 679 |
+| `List` | 4205 |
+| `Get` | 3826 |
+| `Delete` | 2802 |
+| `Create` | 2661 |
+| `Update` | 2321 |
+| `Describe` | 2010 |
+| `Put` | 680 |
 | `Start` | 626 |
 | `Batch` | 366 |
 | `Tag` | 342 |

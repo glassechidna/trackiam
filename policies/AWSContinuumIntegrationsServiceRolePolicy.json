@@ -1,0 +1,94 @@
+{
+  "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSContinuumIntegrationsServiceRolePolicy",
+  "CreateDate": "2026-12-22T18:53:22Z",
+  "DefaultVersionId": "v1",
+  "IsAttachable": true,
+  "Path": "/aws-service-role/",
+  "PolicyId": "ANPAZKAPJZG4CVXOOBG4U",
+  "PolicyName": "AWSContinuumIntegrationsServiceRolePolicy",
+  "PolicyVersion": {
+    "CreateDate": "2026-12-22T18:53:22Z",
+    "Document": {
+      "Statement": [
+        {
+          "Action": "iam:CreateServiceLinkedRole",
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            },
+            "StringLike": {
+              "iam:AWSServiceName": "vpc-lattice.amazonaws.com"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:iam::*:role/aws-service-role/vpc-lattice.amazonaws.com/AWSServiceRoleForVpcLattice",
+          "Sid": "CreateVpcLatticeServiceLinkedRole"
+        },
+        {
+          "Action": "vpc-lattice:CreateResourceGateway",
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "AWSContinuumManaged"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestTag/AWSContinuumManaged": "true",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+          "Sid": "CreateTaggedResourceGateways"
+        },
+        {
+          "Action": "vpc-lattice:TagResource",
+          "Condition": {
+            "ForAllValues:StringEquals": {
+              "aws:TagKeys": [
+                "AWSContinuumManaged"
+              ]
+            },
+            "StringEquals": {
+              "aws:RequestTag/AWSContinuumManaged": "true",
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/AWSContinuumManaged": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+          "Sid": "TagResourceGatewaysOnCreate"
+        },
+        {
+          "Action": [
+            "vpc-lattice:DeleteResourceGateway",
+            "vpc-lattice:GetResourceGateway"
+          ],
+          "Condition": {
+            "StringEquals": {
+              "aws:ResourceAccount": "${aws:PrincipalAccount}",
+              "aws:ResourceTag/AWSContinuumManaged": "true"
+            }
+          },
+          "Effect": "Allow",
+          "Resource": "arn:aws:vpc-lattice:*:*:resourcegateway/*",
+          "Sid": "ManageTaggedResourceGateways"
+        },
+        {
+          "Action": [
+            "ec2:DescribeSecurityGroups",
+            "ec2:DescribeSubnets",
+            "ec2:DescribeVpcs"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "DescribeNetworking"
+        }
+      ],
+      "Version": "2012-10-17"
+    },
+    "IsDefaultVersion": true,
+    "VersionId": "v1"
+  },
+  "UpdateDate": "2026-12-22T18:53:22Z"
+}
