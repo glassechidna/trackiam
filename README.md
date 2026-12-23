@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24625
+* Unique actions: 24635
 * Managed policies: 1651
 
 Most common managed policy name prefixes:
@@ -365,10 +365,10 @@ The following table summarises the AWS APIs.
 | [`securityagent`](services/securityagent.yml) | 0 | 0 | 123 |
 | [`aidevops`](services/aidevops.yml) | 0 | 0 | 113 |
 | [`q`](services/q.yml) | 0 | 0 | 103 |
+| [`continuum`](services/continuum.yml) | 0 | 0 | 99 |
 | [`odb`](services/odb.yml) | 0 | 0 | 98 |
 | [`assurance`](services/assurance.yml) | 0 | 0 | 96 |
 | [`a4b`](services/a4b.yml) | 0 | 0 | 96 |
-| [`continuum`](services/continuum.yml) | 0 | 0 | 89 |
 | [`amplifygen3`](services/amplifygen3.yml) | 0 | 0 | 89 |
 | [`iotmanagedintegrations`](services/iotmanagedintegrations.yml) | 0 | 0 | 83 |
 | [`aws-external-anthropic`](services/aws-external-anthropic.yml) | 0 | 0 | 83 |
@@ -528,14 +528,14 @@ Most common action prefixes:
 
 | Prefix | Count |
 | ------ | ----- |
-| `List` | 4205 |
-| `Get` | 3826 |
-| `Delete` | 2802 |
-| `Create` | 2661 |
-| `Update` | 2321 |
+| `List` | 4206 |
+| `Get` | 3829 |
+| `Delete` | 2803 |
+| `Create` | 2662 |
+| `Update` | 2322 |
 | `Describe` | 2010 |
 | `Put` | 680 |
-| `Start` | 626 |
+| `Start` | 627 |
 | `Batch` | 366 |
 | `Tag` | 342 |
 

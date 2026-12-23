@@ -19,12 +19,14 @@ Actions:
   - Name: continuum:CreateIntegration
   - Name: continuum:CreatePackageDecision
   - Name: continuum:CreatePentest
+  - Name: continuum:CreatePrivateConnection
   - Name: continuum:CreateSupplyChainPolicy
   - Name: continuum:CreateSupplyChainPolicyException
   - Name: continuum:CreateTargetDomain
   - Name: continuum:DeleteCollector
   - Name: continuum:DeleteEnvironment
   - Name: continuum:DeleteIntegration
+  - Name: continuum:DeletePrivateConnection
   - Name: continuum:DeleteSupplyChainPolicy
   - Name: continuum:DeleteSupplyChainPolicyException
   - Name: continuum:DeleteTargetDomain
@@ -38,6 +40,9 @@ Actions:
   - Name: continuum:GetEnvironment
   - Name: continuum:GetIntegration
   - Name: continuum:GetPackageDecision
+  - Name: continuum:GetPentestEstimate
+  - Name: continuum:GetPrivateConnection
+  - Name: continuum:GetProviderRegistrationManifest
   - Name: continuum:GetResourcePolicy
   - Name: continuum:GetSupplyChainManagedPolicy
   - Name: continuum:GetSupplyChainPolicy
@@ -65,16 +70,20 @@ Actions:
   - Name: continuum:ListPentestThreatModelRuns
   - Name: continuum:ListPentestThreats
   - Name: continuum:ListPentests
+  - Name: continuum:ListPrivateConnections
   - Name: continuum:ListSupplyChainPolicies
   - Name: continuum:ListSupplyChainPolicyExceptions
   - Name: continuum:ListTagsForResource
   - Name: continuum:ListTargetDomains
   - Name: continuum:PutResourcePolicy
+  - Name: continuum:ResumePentestJob
   - Name: continuum:StartIntegrationAuthorization
   - Name: continuum:StartPentestCodeRemediation
+  - Name: continuum:StartPentestEstimationRun
   - Name: continuum:StartPentestJob
   - Name: continuum:StartPentestLoginValidationRun
   - Name: continuum:StartPentestThreatModelRun
+  - Name: continuum:StopPentestEstimationRun
   - Name: continuum:StopPentestJob
   - Name: continuum:StopPentestThreatModelRun
   - Name: continuum:TagResource
@@ -86,6 +95,7 @@ Actions:
   - Name: continuum:UpdatePentestDiscoveredDomains
   - Name: continuum:UpdatePentestFinding
   - Name: continuum:UpdatePentestIntegratedResources
+  - Name: continuum:UpdatePrivateConnectionCertificate
   - Name: continuum:UpdateSupplyChainPolicy
   - Name: continuum:UpdateSupplyChainPolicyException
   - Name: continuum:UpdateTargetDomain
