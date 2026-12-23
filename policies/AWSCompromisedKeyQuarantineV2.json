@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV2",
   "CreateDate": "2021-04-21T22:30:59Z",
-  "DefaultVersionId": "v5",
+  "DefaultVersionId": "v6",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4PFYMROIMI",
   "PolicyName": "AWSCompromisedKeyQuarantineV2",
   "PolicyVersion": {
-    "CreateDate": "2024-10-02T16:41:39Z",
+    "CreateDate": "2026-12-23T03:03:02Z",
     "Document": {
       "Statement": [
         {
@@ -58,6 +58,7 @@
             "iam:UpdateAssumeRolePolicy",
             "iam:UpdateLoginProfile",
             "iam:UpdateUser",
+            "invoicing:*",
             "lambda:AddLayerVersionPermission",
             "lambda:AddPermission",
             "lambda:CreateFunction",
@@ -78,6 +79,7 @@
             "organizations:CreateAccount",
             "organizations:CreateOrganization",
             "organizations:InviteAccountToOrganization",
+            "payments:*",
             "s3:CreateBucket",
             "s3:DeleteBucket",
             "s3:DeleteBucketPolicy",
@@ -100,7 +102,21 @@
             "ses:ListIdentities",
             "sns:GetSMSAttributes",
             "sts:GetFederationToken",
-            "sts:GetSessionToken"
+            "sts:GetSessionToken",
+            "tax:BatchDeleteTaxRegistration",
+            "tax:BatchPutTaxRegistration",
+            "tax:DeleteSupplementalTaxRegistration",
+            "tax:DeleteTaxRegistration",
+            "tax:GetExemptions",
+            "tax:GetTaxInheritance",
+            "tax:GetTaxRegistration",
+            "tax:GetTaxRegistrationDocument",
+            "tax:ListSupplementalTaxRegistrations",
+            "tax:ListTaxRegistrations",
+            "tax:PutSupplementalTaxRegistration",
+            "tax:PutTaxInheritance",
+            "tax:PutTaxRegistration",
+            "tax:UpdateExemptions"
           ],
           "Effect": "Deny",
           "Resource": [
@@ -111,7 +127,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v5"
+    "VersionId": "v6"
   },
-  "UpdateDate": "2024-10-02T16:41:39Z"
+  "UpdateDate": "2026-12-23T03:03:02Z"
 }

@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
   "CreateDate": "2026-11-06T00:37:07Z",
-  "DefaultVersionId": "v3",
+  "DefaultVersionId": "v4",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4NMVABALFW",
   "PolicyName": "AWSCompromisedKeyQuarantineV4",
   "PolicyVersion": {
-    "CreateDate": "2026-12-15T18:07:08Z",
+    "CreateDate": "2026-12-23T03:03:13Z",
     "Document": {
       "Statement": [
         {
@@ -136,6 +136,7 @@
             "iam:UpdateLoginProfile",
             "iam:UpdateServiceSpecificCredential",
             "iam:UpdateUser",
+            "invoicing:*",
             "kms:Cancel*",
             "kms:Connect*",
             "kms:CreateAlias",
@@ -188,6 +189,7 @@
             "organizations:CreateOrganization",
             "organizations:InviteAccountToOrganization",
             "organizations:LeaveOrganization",
+            "payments:*",
             "rds:DeleteDBSnapshot",
             "s3:CreateBucket",
             "s3:DeleteBucket",
@@ -253,6 +255,20 @@
             "sts:AssumeRole",
             "sts:GetFederationToken",
             "sts:GetSessionToken",
+            "tax:BatchDeleteTaxRegistration",
+            "tax:BatchPutTaxRegistration",
+            "tax:DeleteSupplementalTaxRegistration",
+            "tax:DeleteTaxRegistration",
+            "tax:GetExemptions",
+            "tax:GetTaxInheritance",
+            "tax:GetTaxRegistration",
+            "tax:GetTaxRegistrationDocument",
+            "tax:ListSupplementalTaxRegistrations",
+            "tax:ListTaxRegistrations",
+            "tax:PutSupplementalTaxRegistration",
+            "tax:PutTaxInheritance",
+            "tax:PutTaxRegistration",
+            "tax:UpdateExemptions",
             "xray:CallWithBearerToken"
           ],
           "Effect": "Deny",
@@ -264,7 +280,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v3"
+    "VersionId": "v4"
   },
-  "UpdateDate": "2026-12-15T18:07:08Z"
+  "UpdateDate": "2026-12-23T03:03:13Z"
 }

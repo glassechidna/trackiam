@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantine",
   "CreateDate": "2020-08-11T18:04:13Z",
-  "DefaultVersionId": "v1",
+  "DefaultVersionId": "v2",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4PLD3NKX4L",
   "PolicyName": "AWSCompromisedKeyQuarantine",
   "PolicyVersion": {
-    "CreateDate": "2020-08-11T18:04:13Z",
+    "CreateDate": "2026-12-23T03:01:31Z",
     "Document": {
       "Statement": [
         {
@@ -30,6 +30,7 @@
             "iam:UpdateAccessKey",
             "iam:UpdateAccountPasswordPolicy",
             "iam:UpdateUser",
+            "invoicing:*",
             "lambda:CreateFunction",
             "lightsail:Create*",
             "lightsail:Delete*",
@@ -39,7 +40,22 @@
             "lightsail:Update*",
             "organizations:CreateAccount",
             "organizations:CreateOrganization",
-            "organizations:InviteAccountToOrganization"
+            "organizations:InviteAccountToOrganization",
+            "payments:*",
+            "tax:BatchDeleteTaxRegistration",
+            "tax:BatchPutTaxRegistration",
+            "tax:DeleteSupplementalTaxRegistration",
+            "tax:DeleteTaxRegistration",
+            "tax:GetExemptions",
+            "tax:GetTaxInheritance",
+            "tax:GetTaxRegistration",
+            "tax:GetTaxRegistrationDocument",
+            "tax:ListSupplementalTaxRegistrations",
+            "tax:ListTaxRegistrations",
+            "tax:PutSupplementalTaxRegistration",
+            "tax:PutTaxInheritance",
+            "tax:PutTaxRegistration",
+            "tax:UpdateExemptions"
           ],
           "Effect": "Deny",
           "Resource": [
@@ -50,7 +66,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v1"
+    "VersionId": "v2"
   },
-  "UpdateDate": "2020-08-11T18:04:13Z"
+  "UpdateDate": "2026-12-23T03:01:31Z"
 }
