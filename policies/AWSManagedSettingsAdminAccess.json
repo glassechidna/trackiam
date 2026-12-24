@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/AWSManagedSettingsAdminAccess",
   "CreateDate": "2026-07-22T01:27:25Z",
-  "DefaultVersionId": "v11",
+  "DefaultVersionId": "v12",
   "IsAttachable": true,
   "Path": "/",
   "PolicyId": "ANPAZKAPJZG4GA3LE2K77",
   "PolicyName": "AWSManagedSettingsAdminAccess",
   "PolicyVersion": {
-    "CreateDate": "2026-12-15T20:27:07Z",
+    "CreateDate": "2026-12-23T23:17:48Z",
     "Document": {
       "Statement": [
         {
@@ -229,6 +229,19 @@
           "Effect": "Allow",
           "Resource": "*",
           "Sid": "ActivateAdvancedDelegatedAdminAccess"
+        },
+        {
+          "Action": [
+            "account-resolution-center:CreateCase",
+            "account-resolution-center:GetAction",
+            "account-resolution-center:ListActions",
+            "account-resolution-center:ListCases",
+            "account-resolution-center:ListDocuments",
+            "account-resolution-center:StartAccountResolution"
+          ],
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "AWSSettingsAccountResolutionCenterAccess"
         },
         {
           "Action": [
@@ -474,7 +487,7 @@
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v11"
+    "VersionId": "v12"
   },
-  "UpdateDate": "2026-12-15T20:27:07Z"
+  "UpdateDate": "2026-12-23T23:17:48Z"
 }
