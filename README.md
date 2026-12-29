@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24635
+* Unique actions: 24636
 * Managed policies: 1651
 
 Most common managed policy name prefixes:
@@ -66,7 +66,7 @@ The following table summarises the AWS APIs.
 | [`config`](services/config.yml) | 92 | 0 | 11 |
 | [`backup`](services/backup.yml) | 91 | 0 | 32 |
 | [`storagegateway`](services/storagegateway.yml) | 90 | 0 | 8 |
-| [`workspaces`](services/workspaces.yml) | 88 | 0 | 56 |
+| [`workspaces`](services/workspaces.yml) | 88 | 0 | 57 |
 | [`es`](services/es.yml) | 87 | 0 | 59 |
 | [`sms-voice`](services/sms-voice.yml) | 87 | 0 | 28 |
 | [`proton`](services/proton.yml) | 87 | 0 | 24 |
