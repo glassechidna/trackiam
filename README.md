@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24636
+* Unique actions: 24637
 * Managed policies: 1651
 
 Most common managed policy name prefixes:
@@ -402,7 +402,7 @@ The following table summarises the AWS APIs.
 | [`backup-external`](services/backup-external.yml) | 0 | 0 | 35 |
 | [`agent-registry`](services/agent-registry.yml) | 0 | 0 | 35 |
 | [`end-user-messaging`](services/end-user-messaging.yml) | 0 | 0 | 34 |
-| [`dsql`](services/dsql.yml) | 0 | 0 | 33 |
+| [`dsql`](services/dsql.yml) | 0 | 0 | 34 |
 | [`aiops`](services/aiops.yml) | 0 | 0 | 33 |
 | [`honeycode`](services/honeycode.yml) | 0 | 0 | 30 |
 | [`gameliftstreams`](services/gameliftstreams.yml) | 0 | 0 | 30 |
@@ -532,7 +532,7 @@ Most common action prefixes:
 | `Get` | 3829 |
 | `Delete` | 2803 |
 | `Create` | 2662 |
-| `Update` | 2322 |
+| `Update` | 2323 |
 | `Describe` | 2010 |
 | `Put` | 680 |
 | `Start` | 627 |
