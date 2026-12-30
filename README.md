@@ -12,7 +12,7 @@ having this idea and being gracious about me shamelessly ripping it off.
 # Stats
 
 * Unique services: 487
-* Unique actions: 24637
+* Unique actions: 24643
 * Managed policies: 1651
 
 Most common managed policy name prefixes:
@@ -45,7 +45,7 @@ The following table summarises the AWS APIs.
 | [`ses`](services/ses.yml) | 193 | 0 | 46 |
 | [`quicksight`](services/quicksight.yml) | 174 | 3 | 197 |
 | [`rds`](services/rds.yml) | 162 | 0 | 44 |
-| [`lightsail`](services/lightsail.yml) | 161 | 0 | 0 |
+| [`lightsail`](services/lightsail.yml) | 161 | 0 | 5 |
 | [`iam`](services/iam.yml) | 159 | 0 | 68 |
 | [`ssm`](services/ssm.yml) | 140 | 0 | 26 |
 | [`lex`](services/lex.yml) | 139 | 2 | 13 |
@@ -438,8 +438,8 @@ The following table summarises the AWS APIs.
 | [`nova-act`](services/nova-act.yml) | 0 | 0 | 16 |
 | [`groundtruthlabeling`](services/groundtruthlabeling.yml) | 0 | 0 | 16 |
 | [`airflow-serverless`](services/airflow-serverless.yml) | 0 | 0 | 16 |
+| [`workspaces-instances`](services/workspaces-instances.yml) | 0 | 0 | 15 |
 | [`bcm-dashboards`](services/bcm-dashboards.yml) | 0 | 0 | 15 |
-| [`workspaces-instances`](services/workspaces-instances.yml) | 0 | 0 | 14 |
 | [`ssm-quicksetup`](services/ssm-quicksetup.yml) | 0 | 0 | 14 |
 | [`purchase-orders`](services/purchase-orders.yml) | 0 | 0 | 14 |
 | [`elemental-appliances-software`](services/elemental-appliances-software.yml) | 0 | 0 | 14 |
@@ -529,10 +529,10 @@ Most common action prefixes:
 | Prefix | Count |
 | ------ | ----- |
 | `List` | 4206 |
-| `Get` | 3829 |
-| `Delete` | 2803 |
-| `Create` | 2662 |
-| `Update` | 2323 |
+| `Get` | 3830 |
+| `Delete` | 2804 |
+| `Create` | 2663 |
+| `Update` | 2324 |
 | `Describe` | 2010 |
 | `Put` | 680 |
 | `Start` | 627 |

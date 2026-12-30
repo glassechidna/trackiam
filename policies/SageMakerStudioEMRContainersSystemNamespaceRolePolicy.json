@@ -1,13 +1,13 @@
 {
   "Arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRContainersSystemNamespaceRolePolicy",
   "CreateDate": "2025-10-23T18:34:06Z",
-  "DefaultVersionId": "v7",
+  "DefaultVersionId": "v8",
   "IsAttachable": true,
   "Path": "/service-role/",
   "PolicyId": "ANPAZKAPJZG4OYAGQIVA2",
   "PolicyName": "SageMakerStudioEMRContainersSystemNamespaceRolePolicy",
   "PolicyVersion": {
-    "CreateDate": "2026-11-13T21:17:07Z",
+    "CreateDate": "2026-12-30T18:00:29Z",
     "Document": {
       "Statement": [
         {
@@ -96,12 +96,18 @@
             "arn:aws:iam::*:role/datazone_usr_role_*"
           ],
           "Sid": "TagSessionProjectRoles"
+        },
+        {
+          "Action": "emr-containers:CreateCertificate",
+          "Effect": "Allow",
+          "Resource": "*",
+          "Sid": "EmrEksCert"
         }
       ],
       "Version": "2012-10-17"
     },
     "IsDefaultVersion": true,
-    "VersionId": "v7"
+    "VersionId": "v8"
   },
-  "UpdateDate": "2026-11-13T21:17:07Z"
+  "UpdateDate": "2026-12-30T18:00:29Z"
 }
